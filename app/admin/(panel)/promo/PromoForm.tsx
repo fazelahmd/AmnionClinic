@@ -21,7 +21,7 @@ import { Button } from '@/components/ui/Button'
 import { FormAlerts } from '@/components/admin/FormAlerts'
 import { FormField } from '@/components/admin/FormField'
 import { FormHeader } from '@/components/admin/FormHeader'
-import { useAdminFormSubmit } from '@/lib/hooks/useAdminFormSubmit'
+import { useApiFormSubmit } from '@/lib/hooks/useApiFormSubmit'
 import { useImageUpload } from '@/lib/hooks/useImageUpload'
 import styles from '@/styles/components/admin/DoctorForm.module.css'
 import photoStyles from '@/styles/components/admin/PromoPhotoManager.module.css'
@@ -77,7 +77,7 @@ export function PromoForm({ initial, mode }: PromoFormProps) {
     setFormError,
     clearFieldError,
     submit,
-  } = useAdminFormSubmit<{ id: string }>({
+  } = useApiFormSubmit<{ id: string }>({
     defaultErrorMessage: 'Gagal menyimpan promo.',
   })
 

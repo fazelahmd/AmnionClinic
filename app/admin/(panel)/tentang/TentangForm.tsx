@@ -22,7 +22,7 @@ import type {
   PublicAboutContent,
   TrustStat,
 } from '@/lib/about-defaults'
-import { useAdminFormSubmit } from '@/lib/hooks/useAdminFormSubmit'
+import { useApiFormSubmit } from '@/lib/hooks/useApiFormSubmit'
 import formStyles from '@/styles/components/admin/DoctorForm.module.css'
 import styles from '@/styles/components/admin/AboutForm.module.css'
 
@@ -64,7 +64,7 @@ export function TentangForm({ initial }: TentangFormProps) {
     success,
     setSubmitting,
     submit,
-  } = useAdminFormSubmit({ defaultErrorMessage: 'Gagal menyimpan.' })
+  } = useApiFormSubmit({ defaultErrorMessage: 'Gagal menyimpan.' })
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()

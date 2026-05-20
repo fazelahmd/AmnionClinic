@@ -35,14 +35,14 @@ interface Options {
 }
 
 /**
- * Hook untuk submit form admin via JSON POST/PATCH ke API route.
+ * Hook untuk submit form via JSON ke API route (admin maupun publik).
  *
  * Mengelola state: submitting, formError (top-level alert), fieldErrors
  * (per-field), success (alert hijau). Pada response error, otomatis flip
  * submitting=false. Pada success, biarkan submitting=true agar tombol tetap
- * "Menyimpan…" sampai caller navigasi atau panggil setSubmitting(false).
+ * di state loading sampai caller navigasi atau panggil setSubmitting(false).
  */
-export function useAdminFormSubmit<TData = unknown>(opts: Options = {}) {
+export function useApiFormSubmit<TData = unknown>(opts: Options = {}) {
   const defaultErrorMessage = opts.defaultErrorMessage ?? 'Gagal menyimpan perubahan.'
 
   const [submitting, setSubmitting] = useState(false)

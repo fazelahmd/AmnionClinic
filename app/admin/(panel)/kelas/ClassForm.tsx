@@ -18,7 +18,7 @@ import { Button } from '@/components/ui/Button'
 import { FormAlerts } from '@/components/admin/FormAlerts'
 import { FormField } from '@/components/admin/FormField'
 import { FormHeader } from '@/components/admin/FormHeader'
-import { useAdminFormSubmit } from '@/lib/hooks/useAdminFormSubmit'
+import { useApiFormSubmit } from '@/lib/hooks/useApiFormSubmit'
 import { useImageUpload } from '@/lib/hooks/useImageUpload'
 import { formatRupiah } from '@/lib/utils'
 import styles from '@/styles/components/admin/DoctorForm.module.css'
@@ -76,7 +76,7 @@ export function ClassForm({ initial, mode }: ClassFormProps) {
     setFormError,
     clearFieldError,
     submit,
-  } = useAdminFormSubmit<{ id: string }>({
+  } = useApiFormSubmit<{ id: string }>({
     defaultErrorMessage: 'Gagal menyimpan kelas.',
   })
 

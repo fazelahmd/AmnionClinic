@@ -12,6 +12,7 @@ import {
   WarningCircle,
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/Button'
+import { useApiFormSubmit } from '@/lib/hooks/useApiFormSubmit'
 import styles from '@/styles/components/AdminLogin.module.css'
 
 interface LoginFormProps {
@@ -23,38 +24,23 @@ export function LoginForm({ next }: LoginFormProps) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const [submitting, setSubmitting] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+
+  const { submitting, formError, submit } = useApiFormSubmit<{ id: string }>({
+    defaultErrorMessage: 'Gagal masuk. Silakan coba lagi.',
+  })
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (submitting) return
-    setError(null)
-    setSubmitting(true)
 
-    try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
-      })
-      const json = (await res.json().catch(() => ({}))) as {
-        error?: string
-        data?: { id: string }
-      }
+    const result = await submit({
+      url: '/api/auth/login',
+      body: { email, password },
+    })
+    if (!result.ok) return
 
-      if (!res.ok || !json.data) {
-        setError(json.error ?? 'Gagal masuk. Silakan coba lagi.')
-        setSubmitting(false)
-        return
-      }
-
-      router.replace(next ?? '/admin/dashboard')
-      router.refresh()
-    } catch {
-      setError('Tidak dapat menghubungi server. Periksa koneksi Anda.')
-      setSubmitting(false)
-    }
+    router.replace(next ?? '/admin/dashboard')
+    router.refresh()
   }
 
   return (
@@ -125,10 +111,10 @@ export function LoginForm({ next }: LoginFormProps) {
             </span>
           </label>
 
-          {error ? (
+          {formError ? (
             <div className={styles.error} role="alert">
               <WarningCircle weight="fill" />
-              <span>{error}</span>
+              <span>{formError}</span>
             </div>
           ) : null}
 

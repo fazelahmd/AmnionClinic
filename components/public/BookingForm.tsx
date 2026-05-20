@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { CheckCircle, Circle, PaperPlaneTilt, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
+import { useApiFormSubmit } from '@/lib/hooks/useApiFormSubmit'
 import { cn, whatsappUrl } from '@/lib/utils'
 import styles from '@/styles/components/BookingForm.module.css'
 
@@ -53,47 +54,34 @@ export function BookingForm() {
   const [notes, setNotes] = useState('')
 
   const [errors, setErrors] = useState<FormErrors>({})
-  const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
-  const [serverError, setServerError] = useState<string | null>(null)
+
+  const { submitting, formError, submit } = useApiFormSubmit({
+    defaultErrorMessage: 'Gagal mengirim booking.',
+  })
 
   const waNumber = process.env.NEXT_PUBLIC_WA_NUMBER ?? '6287778108320'
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setServerError(null)
 
     const v = validate(name, phone, service)
     setErrors(v)
     if (Object.keys(v).length > 0) return
 
-    setSubmitting(true)
-    try {
-      const res = await fetch('/api/booking', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          phone: phone.trim(),
-          email: email.trim() || undefined,
-          service,
-          preferredDate: preferredDate || undefined,
-          preferredTime: preferredTime || undefined,
-          notes: notes.trim() || undefined,
-        }),
-      })
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}))
-        throw new Error(data?.error ?? 'Gagal mengirim booking.')
-      }
-      setSubmitted(true)
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Gagal mengirim booking.'
-      setServerError(message)
-    } finally {
-      setSubmitting(false)
-    }
+    const result = await submit({
+      url: '/api/booking',
+      body: {
+        name: name.trim(),
+        phone: phone.trim(),
+        email: email.trim() || undefined,
+        service,
+        preferredDate: preferredDate || undefined,
+        preferredTime: preferredTime || undefined,
+        notes: notes.trim() || undefined,
+      },
+    })
+    if (result.ok) setSubmitted(true)
   }
 
   const waFallback = whatsappUrl(
@@ -294,7 +282,7 @@ export function BookingForm() {
                 />
               </div>
 
-              {serverError && <span className={styles.fieldError}>{serverError}</span>}
+              {formError && <span className={styles.fieldError}>{formError}</span>}
 
               <div className={styles.actions}>
                 <Button

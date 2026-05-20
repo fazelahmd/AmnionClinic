@@ -22,7 +22,7 @@ import { FormAlerts } from '@/components/admin/FormAlerts'
 import { FormField } from '@/components/admin/FormField'
 import { FormHeader } from '@/components/admin/FormHeader'
 import { SPEC_CONFIG, SPEC_TYPES } from '@/lib/data/doctor-spec'
-import { useAdminFormSubmit } from '@/lib/hooks/useAdminFormSubmit'
+import { useApiFormSubmit } from '@/lib/hooks/useApiFormSubmit'
 import { useImageUpload } from '@/lib/hooks/useImageUpload'
 import { slugify } from '@/lib/utils'
 import styles from '@/styles/components/admin/DoctorForm.module.css'
@@ -122,7 +122,7 @@ export function DoctorForm({ initial, mode }: DoctorFormProps) {
     setFormError,
     clearFieldError,
     submit,
-  } = useAdminFormSubmit<{ id: string }>({
+  } = useApiFormSubmit<{ id: string }>({
     defaultErrorMessage: 'Gagal menyimpan dokter.',
   })
 

@@ -20,7 +20,7 @@ import { FormAlerts } from '@/components/admin/FormAlerts'
 import { FormField } from '@/components/admin/FormField'
 import { FormHeader } from '@/components/admin/FormHeader'
 import { RichTextEditor } from '@/components/admin/RichTextEditor'
-import { useAdminFormSubmit } from '@/lib/hooks/useAdminFormSubmit'
+import { useApiFormSubmit } from '@/lib/hooks/useApiFormSubmit'
 import { useImageUpload } from '@/lib/hooks/useImageUpload'
 import { slugify } from '@/lib/utils'
 import styles from '@/styles/components/admin/DoctorForm.module.css'
@@ -87,7 +87,7 @@ export function BlogForm({ initial, mode }: BlogFormProps) {
     setFormError,
     clearFieldError,
     submit,
-  } = useAdminFormSubmit<{ slug: string }>({
+  } = useApiFormSubmit<{ slug: string }>({
     defaultErrorMessage: 'Gagal menyimpan artikel.',
   })
 

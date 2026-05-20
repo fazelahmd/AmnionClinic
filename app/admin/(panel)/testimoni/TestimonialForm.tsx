@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { FormAlerts } from '@/components/admin/FormAlerts'
 import { FormField } from '@/components/admin/FormField'
 import { FormHeader } from '@/components/admin/FormHeader'
-import { useAdminFormSubmit } from '@/lib/hooks/useAdminFormSubmit'
+import { useApiFormSubmit } from '@/lib/hooks/useApiFormSubmit'
 import { getInitials } from '@/lib/utils'
 import styles from '@/styles/components/admin/DoctorForm.module.css'
 
@@ -47,7 +47,7 @@ export function TestimonialForm({ initial, mode }: TestimonialFormProps) {
     success,
     setSubmitting,
     submit,
-  } = useAdminFormSubmit<{ id: string }>({
+  } = useApiFormSubmit<{ id: string }>({
     defaultErrorMessage: 'Gagal menyimpan testimoni.',
   })
 
