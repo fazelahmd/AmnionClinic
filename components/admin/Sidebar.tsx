@@ -15,6 +15,7 @@ import {
   Megaphone,
   Stethoscope,
   UsersThree,
+  X,
 } from '@phosphor-icons/react'
 import { cn } from '@/lib/utils'
 import styles from '@/styles/components/admin/Sidebar.module.css'
@@ -61,9 +62,11 @@ const NAV_GROUPS: NavGroup[] = [
 
 interface SidebarProps {
   pendingBookings?: number
+  mobileOpen?: boolean
+  onMobileClose?: () => void
 }
 
-export function Sidebar({ pendingBookings }: SidebarProps) {
+export function Sidebar({ pendingBookings, mobileOpen = false, onMobileClose }: SidebarProps) {
   const pathname = usePathname()
 
   function isActive(href: string) {
@@ -72,7 +75,10 @@ export function Sidebar({ pendingBookings }: SidebarProps) {
   }
 
   return (
-    <aside className={styles.sidebar} aria-label="Navigasi admin">
+    <aside
+      className={cn(styles.sidebar, mobileOpen && styles.sidebarOpen)}
+      aria-label="Navigasi admin"
+    >
       <div className={styles.brand}>
         <Image
           src="/images/amnion-logo.webp"
@@ -83,6 +89,16 @@ export function Sidebar({ pendingBookings }: SidebarProps) {
           priority
         />
         <span className={styles.brandSubtitle}>Admin Panel</span>
+        {onMobileClose ? (
+          <button
+            type="button"
+            className={styles.closeBtn}
+            onClick={onMobileClose}
+            aria-label="Tutup navigasi"
+          >
+            <X weight="regular" />
+          </button>
+        ) : null}
       </div>
 
       <nav className={styles.nav}>

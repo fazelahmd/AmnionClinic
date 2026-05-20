@@ -12,6 +12,30 @@
   border-bottom: 1px solid var(--line);
 }
 
+.menuBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink2);
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background var(--dur-base) var(--ease-out);
+}
+
+.menuBtn:hover {
+  background: var(--bg2);
+}
+
+.menuBtn svg {
+  width: 20px;
+  height: 20px;
+}
+
 .left {
   display: flex;
   flex-direction: column;
@@ -146,6 +170,12 @@
 .logout svg {
   width: 16px;
   height: 16px;
+}
+
+@media (max-width: 960px) {
+  .menuBtn {
+    display: inline-flex;
+  }
 }
 
 @media (max-width: 720px) {

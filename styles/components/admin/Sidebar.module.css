@@ -13,11 +13,38 @@
 }
 
 .brand {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--s2);
   padding: 0 var(--s2);
+}
+
+.closeBtn {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink2);
+  cursor: pointer;
+  transition: background var(--dur-base) var(--ease-out);
+}
+
+.closeBtn:hover {
+  background: var(--bg2);
+}
+
+.closeBtn svg {
+  width: 16px;
+  height: 16px;
 }
 
 .brandLogo {
@@ -160,9 +187,19 @@
 @media (max-width: 960px) {
   .sidebar {
     position: fixed;
-    z-index: 60;
+    top: 0;
+    left: 0;
+    z-index: 70;
     transform: translateX(-100%);
     box-shadow: var(--shadow-lg);
     transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .sidebar.sidebarOpen {
+    transform: translateX(0);
+  }
+
+  .closeBtn {
+    display: inline-flex;
   }
 }

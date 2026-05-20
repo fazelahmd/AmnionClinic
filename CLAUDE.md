@@ -1,7 +1,7 @@
 # CLAUDE.md — Amnion Clinic Website
 
 > Implementation guide for Claude Code. Read this entire file before touching any code.
-> Last updated: 2026-05-19
+> Last updated: 2026-05-20
 
 ---
 
@@ -62,77 +62,88 @@ amnion-clinic/
 │   │   │   └── [slug]/page.tsx      # /blog/[judul]
 │   │   └── kontak/page.tsx          # /kontak
 │   ├── admin/                       # Admin panel — auth protected
-│   │   ├── login/page.tsx           # /admin/login — TIDAK ada link publik ke sini
-│   │   ├── layout.tsx               # Sidebar + TopBar (hanya untuk /admin/*)
-│   │   ├── dashboard/page.tsx
-│   │   ├── dokter/page.tsx
-│   │   ├── layanan/page.tsx
-│   │   ├── kelas/page.tsx
-│   │   ├── booking/page.tsx
-│   │   ├── blog/page.tsx
-│   │   ├── testimoni/page.tsx
-│   │   ├── chatbot/page.tsx
-│   │   └── settings/page.tsx
+│   │   ├── login/                   # /admin/login — TIDAK ada link publik ke sini
+│   │   │   ├── page.tsx
+│   │   │   └── LoginForm.tsx
+│   │   └── (panel)/                 # Route group — semua sub-halaman admin (di-protect middleware)
+│   │       ├── layout.tsx           # AdminShellChrome (Sidebar + TopBar + mobile drawer)
+│   │       ├── dashboard/page.tsx
+│   │       ├── booking/             # list + detail + actions
+│   │       ├── promo/               # CRUD promo + PromoForm
+│   │       ├── tentang/             # single-page edit (TentangForm)
+│   │       ├── dokter/              # CRUD dokter + DoctorForm
+│   │       ├── layanan/             # edit konten 3 pilar
+│   │       ├── kelas/               # CRUD kelas + ClassForm
+│   │       ├── blog/                # CRUD artikel + BlogForm
+│   │       ├── testimoni/           # CRUD testimoni + TestimonialForm
+│   │       └── settings/page.tsx
 │   └── api/
-│       ├── auth/login/route.ts
-│       ├── auth/logout/route.ts
-│       ├── auth/me/route.ts
+│       ├── about/route.ts
+│       ├── auth/{login,logout,me}/route.ts
+│       ├── blog/route.ts
+│       ├── blog/[slug]/route.ts
 │       ├── booking/route.ts
 │       ├── booking/[id]/route.ts
+│       ├── chatbot/knowledge/route.ts
+│       ├── chatbot/knowledge/[id]/route.ts
 │       ├── dokter/route.ts
 │       ├── dokter/[id]/route.ts
 │       ├── dokter/[id]/jadwal/route.ts
-│       ├── layanan/route.ts
-│       ├── layanan/[slug]/route.ts
 │       ├── kelas/route.ts
 │       ├── kelas/[id]/route.ts
 │       ├── kelas/[id]/register/route.ts
-│       ├── blog/route.ts
-│       ├── blog/[slug]/route.ts
+│       ├── layanan/route.ts
+│       ├── layanan/[slug]/route.ts
+│       ├── promo/route.ts
+│       ├── promo/[id]/route.ts
+│       ├── settings/route.ts
 │       ├── testimoni/route.ts
 │       ├── testimoni/[id]/route.ts
-│       ├── chatbot/knowledge/route.ts
-│       ├── chatbot/knowledge/[id]/route.ts
-│       ├── settings/route.ts
 │       ├── upload/route.ts
 │       └── health/route.ts
 ├── components/
-│   ├── ui/                          # Primitives — Button, Badge, Avatar, Modal, Toast
-│   ├── public/                      # Public page components
-│   │   ├── Navbar.tsx
-│   │   ├── Footer.tsx
-│   │   ├── HeroSlider.tsx           # Background-driven image slider
-│   │   ├── MarqueeStrip.tsx         # Scrolling service labels — dark bg
-│   │   ├── PillarCard.tsx           # 3 pilar service cards
-│   │   ├── DoctorCard.tsx
-│   │   ├── ClassCard.tsx
-│   │   ├── TestimonialCard.tsx
-│   │   ├── BookingForm.tsx
-│   │   ├── AmbienceGallery.tsx      # Photo gallery section
-│   │   └── WhatsAppFab.tsx
+│   ├── ui/                          # Primitives — Button, Badge, Avatar
+│   ├── public/                      # Public page components — lihat tree aktual via `ls`
 │   ├── admin/
-│   │   ├── Sidebar.tsx
-│   │   ├── TopBar.tsx
-│   │   ├── DataTable.tsx
+│   │   ├── AdminShellChrome.tsx     # Client wrapper — mobile drawer state, backdrop, Escape
+│   │   ├── Sidebar.tsx              # Sticky desktop / drawer mobile
+│   │   ├── TopBar.tsx               # Header + hamburger (mobile)
+│   │   ├── FormField.tsx            # Label + control + error/hint wrapper (lihat Form Patterns)
+│   │   ├── FormAlerts.tsx           # Error + success alert pair
+│   │   ├── FormHeader.tsx           # Back button + eyebrow + title untuk form create/edit
+│   │   ├── LogoutButton.tsx
+│   │   ├── RichTextEditor.tsx       # Tiptap editor untuk blog & layanan
 │   │   ├── StatsCard.tsx
-│   │   └── ConfirmModal.tsx
+│   │   └── StatusBadge.tsx          # BookingStatus → warna badge
 │   └── ChatWidget.tsx               # AI chatbot inject point — baca bagian AI Chatbot
 ├── lib/
-│   ├── auth.ts                      # JWT helper + requireAdmin middleware
-│   ├── db.ts                        # Prisma client singleton
+│   ├── auth.ts                      # JWT helper + getAdminFromCookies
+│   ├── db.ts                        # Prisma client singleton (getPrisma)
 │   ├── sanitize.ts                  # Input sanitization — wajib dipakai di semua API route
-│   └── utils.ts
+│   ├── api-handler.ts               # Wrapper API route: ApiError, requireAdmin, error mapping
+│   ├── revalidate.ts                # Helper revalidatePath per-resource (lihat Form Patterns)
+│   ├── storage.ts                   # Supabase Storage upload (bucket `amnion-uploads`)
+│   ├── utils.ts                     # cn, whatsappUrl, getInitials, dll
+│   ├── about-defaults.ts            # Default content untuk /tentang-klinik
+│   ├── about-icons.tsx              # Map nama → Phosphor icon untuk About
+│   ├── data/                        # Seed/static data (services, doctors, classes, articles)
+│   ├── queries/                     # Server-only fetchers untuk public pages (cached + revalidatable)
+│   └── hooks/                       # Client hooks (lihat Form Patterns)
+│       ├── useApiFormSubmit.ts
+│       └── useImageUpload.ts
 ├── prisma/
 │   ├── schema.prisma
 │   └── seed.ts
 ├── styles/
 │   ├── globals.css                  # CSS variables (design tokens) + reset
 │   └── components/                  # CSS Modules per component
+│       ├── admin/                   # Module CSS khusus admin (AdminShell, Sidebar, *Form, dll)
 │       ├── Navbar.module.css
 │       ├── Hero.module.css
 │       └── ...dst
 ├── middleware.ts                     # Proteksi semua route /admin/* kecuali /admin/login
-├── next.config.ts
+├── next.config.mjs
+├── prisma.config.ts
 ├── tsconfig.json
 ├── ecosystem.config.js              # PM2 config untuk VPS
 └── .env.example
@@ -431,16 +442,28 @@ export function middleware(request: NextRequest) {
 Dashboard
 Booking (badge: jumlah pending)
 ─── Konten ───
+Promo
+Tentang Klinik
 Dokter
 Layanan
 Kelas
 Blog
 Testimoni
 ─── Sistem ───
-Chatbot KB
-Settings
-─── [Tombol Keluar] ───
+Pengaturan
+─── [Tombol Keluar di TopBar] ───
 ```
+
+### Admin Shell — Desktop & Mobile
+
+Layout admin (`app/admin/(panel)/layout.tsx`) memakai **`<AdminShellChrome>`** (client wrapper) — bukan render Sidebar + TopBar langsung. Alasan: butuh state untuk drawer mobile.
+
+- **Desktop (≥960px):** Sidebar sticky 260px di kiri, TopBar sticky di atas konten.
+- **Mobile (<960px):** Sidebar berubah jadi drawer `position: fixed` (off-screen via `translateX(-100%)`). TopBar memunculkan tombol hamburger (`List` icon). Klik hamburger → `mobileOpen = true` → sidebar slide-in + backdrop muncul (z-index: backdrop 65, sidebar 70).
+- **Auto-close:** route change (`usePathname` effect), klik backdrop, tombol X di brand sidebar, atau key `Escape`.
+- **Body scroll lock** aktif selama drawer terbuka.
+
+Kalau menambah halaman admin baru, cukup taruh di `(panel)/<resource>/` — chrome otomatis.
 
 ---
 
@@ -665,6 +688,83 @@ export async function DELETE(request: NextRequest, { params }: { params: { id: s
   // ... logika hapus
 }
 ```
+
+### Revalidate setelah mutasi
+
+Semua mutation API route (POST/PATCH/DELETE) yang menyentuh data publik **wajib** memanggil helper di `lib/revalidate.ts` setelah commit DB berhasil — agar ISR public pages langsung refresh tanpa menunggu fallback `revalidate = 300`.
+
+| Resource | Helper | Halaman yang di-revalidate |
+|----------|--------|----------------------------|
+| Dokter | `revalidatePublicDoctors(slug?)` | `/`, `/dokter`, `/dokter/[slug]` |
+| Kelas | `revalidatePublicClasses()` | `/`, `/kelas` |
+| Layanan | `revalidatePublicServices(slug?)` | `/`, `/layanan`, `/layanan/[slug]` |
+| Artikel | `revalidatePublicArticles(slug?)` | `/blog`, `/blog/[slug]` |
+| Promo | `revalidatePublicPromos()` | `/` |
+| Testimoni | `revalidatePublicTestimonials()` | `/` |
+| About | `revalidatePublicAbout()` | `/tentang-klinik` |
+| Settings | `revalidatePublicSettings()` | seluruh `/` layout (Navbar/Footer/TopBar) |
+
+Helper di-mark `import 'server-only'` — jangan import dari client.
+
+---
+
+## Form Patterns (Admin)
+
+Semua admin form (`DoctorForm`, `ClassForm`, `BlogForm`, `PromoForm`, `TentangForm`, `TestimonialForm`) harus pakai pola berikut. Form publik (LoginForm, BookingForm) saat ini belum migrasi — boleh raw `fetch` sementara.
+
+### Hooks
+
+**`useApiFormSubmit<TData>({ defaultErrorMessage? })`** — `lib/hooks/useApiFormSubmit.ts`
+- Mengelola state: `submitting`, `formError`, `fieldErrors`, `success`.
+- API: `submit({ url, method?, body? })` → `Promise<SubmitResult<TData>>` (discriminated union `{ ok: true, data, message } | { ok: false, error, fieldErrors? }`).
+- Pada error: auto flip `submitting = false`. Pada success: **biarkan `submitting = true`** sampai caller navigasi atau panggil `setSubmitting(false)` — mencegah tombol "double-click" antara success dan redirect.
+- Map response `{ error, errors: { field: msg } }` → `formError` + `fieldErrors`. Gunakan `clearFieldError(key)` saat user mengetik untuk feedback live.
+
+**`useImageUpload({ folder, onSuccess?, onError?, onBeforeUpload? })`** — `lib/hooks/useImageUpload.ts`
+- POST `FormData` ke `/api/upload` (Supabase Storage via `lib/storage.ts`).
+- API: `uploadFromEvent(e)` untuk `<input type="file" onChange>` single-file (kasus dominan), `uploadOne(file)` untuk caller multi-file, `withUploading(async fn)` untuk wrap loop multi-file biar overlay "Mengunggah…" tidak flicker.
+- Tidak meng-handle alert sendiri — pipe error ke `setFormError` lewat opsi `onError`.
+
+### Komponen primitif
+
+| Komponen | Tujuan |
+|----------|--------|
+| `<FormHeader backHref eyebrow title />` | Tombol "Kembali" + judul untuk form create/edit. Skip kalau form single-page (TentangForm). |
+| `<FormField label hint? error? required?>{control}</FormField>` | Wrapper label + control + error/hint. Error mengalahkan hint. |
+| `<FormAlerts formError success />` | Pasangan alert merah + hijau. Tidak render kalau keduanya null. |
+
+Ketiganya import style dari `styles/components/admin/DoctorForm.module.css` — shared module untuk semua admin form. Jangan duplikat `.field`/`.alert`/`.label` di module lain.
+
+### Pola wiring penuh
+
+```tsx
+const { submitting, formError, fieldErrors, success, submit, clearFieldError, setFormError }
+  = useApiFormSubmit<{ id: string }>({ defaultErrorMessage: 'Gagal menyimpan dokter.' })
+
+const { uploading, fileInputRef, openPicker, uploadFromEvent }
+  = useImageUpload({
+      folder: 'doctors',
+      onSuccess: (url) => setPhotoUrl(url),
+      onError: (msg) => setFormError(msg),
+      onBeforeUpload: () => { setFormError(null); clearFieldError('photoUrl') },
+    })
+
+async function onSubmit(e: FormEvent) {
+  e.preventDefault()
+  const result = await submit({
+    url: isEdit ? `/api/dokter/${id}` : '/api/dokter',
+    method: isEdit ? 'PATCH' : 'POST',
+    body: { name, title, /* ... */ },
+  })
+  if (result.ok) router.push('/admin/dokter')
+}
+```
+
+### Saat **tidak** pakai hook
+
+Boleh raw `fetch` kalau form punya state khusus yang tidak fit hook:
+- Multi-action di satu komponen (mis. `BookingActions` punya `busy: 'status' | 'notes'` — discriminated string, bukan boolean).
+- Form publik dengan side-effect bukan-navigasi (LoginForm dan BookingForm sudah migrasi — keduanya kombinasikan `submit()` dengan caller-side post-success: `router.replace`/`refresh` untuk LoginForm, set `submitted=true` untuk BookingForm).
 
 ---
 
