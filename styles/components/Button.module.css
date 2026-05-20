@@ -1,0 +1,169 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  font-family: var(--f-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--r-md);
+  border: 1.5px solid transparent;
+  padding: 13px 22px;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+  white-space: nowrap;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Variants ──────────────────────────────────── */
+.primary {
+  background: var(--rose);
+  color: #fff;
+  border-color: var(--rose);
+  box-shadow: 0 2px 16px rgba(200, 147, 138, 0.28);
+}
+.primary:hover {
+  background: var(--rose-d);
+  border-color: var(--rose-d);
+  box-shadow: var(--shadow-rose);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--rose);
+  border-color: var(--rose);
+}
+.secondary:hover {
+  background: var(--rose-s);
+  border-color: var(--rose-d);
+  color: var(--rose-d);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ink3);
+}
+.ghost:hover {
+  background: var(--bg2);
+  color: var(--ink);
+}
+
+.champagne {
+  background: var(--champagne);
+  color: var(--ink);
+  border-color: var(--champagne);
+}
+.champagne:hover {
+  background: var(--champagne-d);
+  border-color: var(--champagne-d);
+}
+
+.surface {
+  background: var(--surface);
+  color: var(--ink2);
+  border-color: var(--line2);
+  box-shadow: var(--shadow-xs);
+}
+.surface:hover {
+  border-color: var(--rose-l);
+  color: var(--rose);
+  box-shadow: var(--shadow-sm);
+}
+
+.ivory {
+  background: rgba(250, 248, 245, 0.10);
+  color: #faf8f5;
+  border-color: rgba(250, 248, 245, 0.25);
+}
+.ivory:hover {
+  background: rgba(250, 248, 245, 0.18);
+  border-color: rgba(250, 248, 245, 0.45);
+}
+
+.ivorySolid {
+  background: #faf8f5;
+  color: var(--ink);
+  border-color: #faf8f5;
+}
+.ivorySolid:hover {
+  background: #fff;
+}
+
+.whatsapp {
+  background: #25d366;
+  color: #fff;
+  border-color: #25d366;
+}
+.whatsapp:hover {
+  background: #1daa55;
+  border-color: #1daa55;
+}
+
+.success {
+  background: var(--success);
+  color: #fff;
+  border-color: var(--success);
+}
+.success:hover {
+  background: var(--success-d);
+  border-color: var(--success-d);
+}
+
+.danger {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+}
+.danger:hover {
+  background: var(--danger-d);
+  border-color: var(--danger-d);
+}
+
+/* ── Sizes ─────────────────────────────────────── */
+.sm {
+  font-size: 13px;
+  padding: 9px 16px;
+}
+.md {
+  /* default — matches .btn */
+}
+.lg {
+  font-size: 15px;
+  padding: 15px 28px;
+  border-radius: var(--r-lg);
+}
+.xl {
+  font-size: 16px;
+  padding: 18px 36px;
+  border-radius: var(--r-lg);
+}
+
+.iconOnly {
+  padding: 10px;
+}
+
+.pill {
+  border-radius: var(--r-pill);
+}
+
+.full {
+  width: 100%;
+}

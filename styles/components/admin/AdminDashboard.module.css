@@ -1,0 +1,142 @@
+.dbWarning {
+  padding: var(--s4) var(--s5);
+  background: var(--warning-s);
+  border: 1px solid var(--warning);
+  border-radius: var(--r-md);
+  color: var(--ink2);
+  font-family: var(--f-body);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.dbWarning code {
+  background: rgba(255, 255, 255, 0.6);
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  font-size: 12.5px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s4);
+  flex-wrap: wrap;
+}
+
+.sectionTitle {
+  font-family: var(--f-heading);
+  font-size: 26px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink);
+}
+
+.sectionDesc {
+  font-family: var(--f-body);
+  font-size: 14px;
+  color: var(--ink3);
+  margin: var(--s1) 0 0;
+}
+
+.tableWrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--f-body);
+}
+
+.table thead th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  padding: var(--s4) var(--s5);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.table tbody td {
+  font-size: 14px;
+  color: var(--ink2);
+  padding: var(--s4) var(--s5);
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background: var(--surface2);
+}
+
+.nameCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.phone {
+  font-size: 12px;
+  color: var(--ink3);
+}
+
+.dateCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+}
+
+.dim {
+  font-size: 12px;
+  color: var(--ink3);
+}
+
+.empty {
+  padding: var(--s10) var(--s5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--ink3);
+  font-family: var(--f-body);
+  font-size: 14px;
+}
+
+.empty p {
+  margin: 0;
+}
+
+.emptyLink {
+  color: var(--rose-d);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid var(--rose-l);
+}
+
+.emptyLink:hover {
+  color: var(--rose);
+}

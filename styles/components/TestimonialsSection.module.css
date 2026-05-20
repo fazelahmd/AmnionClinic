@@ -1,0 +1,132 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s5);
+}
+
+.card {
+  background: rgba(250, 248, 245, 0.04);
+  border: 1px solid rgba(250, 248, 245, 0.10);
+  border-radius: var(--r-xl);
+  padding: var(--s8) var(--s6);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+
+.quoteMark {
+  font-family: var(--f-heading);
+  font-size: 96px;
+  font-weight: 300;
+  line-height: 0.6;
+  color: rgba(200, 147, 138, 0.30);
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+  color: var(--gold-l);
+  font-size: 14px;
+}
+
+.text {
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(250, 248, 245, 0.78);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-top: auto;
+  padding-top: var(--s4);
+  border-top: 1px solid rgba(250, 248, 245, 0.08);
+}
+
+.av {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.avRose      { background: var(--rose-s);      color: var(--rose-d); }
+.avSage      { background: var(--sage-s);      color: var(--sage-d); }
+.avChampagne { background: var(--champagne-s); color: var(--champagne-d); }
+
+.authorName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #faf8f5;
+}
+
+.authorRole {
+  font-size: 12px;
+  color: rgba(250, 248, 245, 0.45);
+  margin-top: 2px;
+}
+
+/* ── Stats strip ─────────────────────────────────── */
+.statsStrip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(250, 248, 245, 0.10);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  margin-top: var(--s12);
+}
+
+.stat {
+  background: var(--ink);
+  padding: var(--s8) var(--s6);
+  text-align: center;
+}
+
+.statValue {
+  font-family: var(--f-heading);
+  font-size: 56px;
+  font-weight: 700;
+  color: #faf8f5;
+  line-height: 1;
+}
+
+.statValue .gold {
+  color: var(--gold-l);
+}
+
+.statLabel {
+  font-size: 13px;
+  color: rgba(250, 248, 245, 0.50);
+  margin-top: var(--s2);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .statsStrip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .statValue {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .stat {
+    padding: var(--s6) var(--s4);
+  }
+  .statValue {
+    font-size: 36px;
+  }
+}

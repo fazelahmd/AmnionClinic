@@ -1,0 +1,201 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s5);
+}
+
+.card {
+  background:
+    linear-gradient(180deg, rgba(251, 244, 243, 0.18), rgba(255, 255, 255, 0) 48%),
+    var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--rose-l);
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Spec-based background layers ──
+   Layer 1 (top): branded image (file di /public/images/doctor-backgrounds/).
+   Layer 2 (bottom): gradient — fallback bila file belum dibuat / 404. */
+
+.specObgyn {
+  background:
+    url('/images/doctor-backgrounds/obgyn.webp') center / cover no-repeat,
+    linear-gradient(160deg, var(--rose-ss) 0%, var(--rose-l) 100%);
+}
+
+.specLaktasi {
+  background:
+    url('/images/doctor-backgrounds/laktasi.webp') center / cover no-repeat,
+    linear-gradient(160deg, var(--rose-ss) 0%, var(--rose-s) 100%);
+}
+
+.specDokterAnak {
+  background:
+    url('/images/doctor-backgrounds/dokter-anak.webp') center / cover no-repeat,
+    linear-gradient(160deg, var(--sage-s) 0%, var(--sage-l) 100%);
+}
+
+.specPsikolog {
+  background:
+    url('/images/doctor-backgrounds/psikolog.webp') center / cover no-repeat,
+    linear-gradient(160deg, var(--sage-s) 0%, rgba(184, 205, 181, 0.55) 100%);
+}
+
+.specEstetika {
+  background:
+    url('/images/doctor-backgrounds/estetika.webp') center / cover no-repeat,
+    linear-gradient(160deg, var(--champagne-s) 0%, var(--champagne-l) 100%);
+}
+
+.specWellness {
+  background:
+    url('/images/doctor-backgrounds/wellness.webp') center / cover no-repeat,
+    linear-gradient(160deg, var(--champagne-s) 0%, rgba(221, 208, 188, 0.6) 100%);
+}
+
+/* Frame foto dokter — menempati ~92% area card.
+   8% top reserve = margin tipis supaya kepala dokter tidak menyentuh
+   sisi atas background brand. Selebihnya, ruang kosong di sekitar dokter
+   berasal dari area transparan PNG itu sendiri — admin sebaiknya
+   meng-crop PNG dengan padding atas yang cukup. */
+.portraitFrame {
+  position: absolute;
+  inset: 12% 0 0 0;
+  z-index: 1;
+}
+
+.portrait {
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.stripes {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18) 0,
+    rgba(255, 255, 255, 0.18) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+  pointer-events: none;
+}
+
+.silhouette {
+  position: absolute;
+  bottom: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 200px;
+  color: rgba(255, 255, 255, 0.40);
+}
+
+.photoLabel {
+  position: relative;
+  background: rgba(250, 248, 245, 0.72);
+  color: var(--ink3);
+  font-family: 'SF Mono', monospace;
+  font-size: 10px;
+  padding: 6px 10px;
+  border-radius: var(--r-xs);
+  letter-spacing: 0.06em;
+  margin-bottom: var(--s5);
+}
+
+.body {
+  padding: var(--s5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  flex: 1;
+}
+
+.bodyHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.name {
+  font-family: var(--f-heading);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.role {
+  font-size: 13px;
+  color: var(--ink4);
+}
+
+.scheduleGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: var(--r-xs);
+  background: var(--sage-s);
+  border: 1px solid var(--sage-l);
+  gap: 2px;
+}
+
+.chip .day {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--sage-d);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.chip .time {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink3);
+}
+
+.bodyCta {
+  margin-top: auto;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--s4);
+  }
+}

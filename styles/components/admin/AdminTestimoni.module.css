@@ -1,0 +1,144 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--s5);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--s5);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.av {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--surface);
+  flex: 0 0 auto;
+}
+
+.avRose      { background: linear-gradient(135deg, var(--rose), var(--rose-d)); }
+.avSage      { background: linear-gradient(135deg, var(--sage), var(--sage-d)); }
+.avChampagne { background: linear-gradient(135deg, var(--champagne), var(--champagne-d)); }
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.name {
+  font-family: var(--f-heading);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.role {
+  font-family: var(--f-body);
+  font-size: 12px;
+  color: var(--ink3);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.statusBadge {
+  position: absolute;
+  top: var(--s3);
+  right: var(--s3);
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  font-family: var(--f-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cardWrap {
+  position: relative;
+}
+
+.draftBadge {
+  background: var(--bg2);
+  color: var(--ink3);
+}
+
+.publishedBadge {
+  background: var(--success-s);
+  color: var(--success-d);
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+  color: var(--gold);
+}
+
+.stars svg {
+  width: 14px;
+  height: 14px;
+}
+
+.stars .dim {
+  color: var(--ink5);
+}
+
+.quote {
+  position: relative;
+  font-family: var(--f-body);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink2);
+  margin: 0;
+  padding-left: var(--s4);
+  border-left: 3px solid var(--rose);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.meta {
+  display: flex;
+  gap: var(--s4);
+  font-family: var(--f-body);
+  font-size: 11px;
+  color: var(--ink3);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}

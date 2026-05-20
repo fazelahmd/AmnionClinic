@@ -1,0 +1,232 @@
+.shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s8) var(--s4);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, var(--rose-ss), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, var(--champagne-s), transparent 60%),
+    var(--bg);
+  gap: var(--s6);
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-lg);
+  padding: var(--s10) var(--s8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s8);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s4);
+}
+
+.logo {
+  width: 220px;
+  height: auto;
+  display: block;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.eyebrow {
+  font-family: var(--f-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+.title {
+  font-family: var(--f-heading);
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+.desc {
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink3);
+  margin: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.label {
+  font-family: var(--f-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink2);
+  letter-spacing: 0.02em;
+}
+
+.inputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  transition: border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.inputWrap:focus-within {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 4px var(--rose-ss);
+}
+
+.icon {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: var(--ink3);
+  margin: 0 var(--s3);
+}
+
+.input {
+  flex: 1 1 auto;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  padding: var(--s3) 0;
+  padding-right: var(--s3);
+  font-family: var(--f-body);
+  font-size: 15px;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.input::placeholder {
+  color: var(--ink4);
+}
+
+.input:disabled {
+  color: var(--ink4);
+  cursor: not-allowed;
+}
+
+.toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: var(--s2);
+  border: 0;
+  background: transparent;
+  color: var(--ink3);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+.toggle:hover:not(:disabled) {
+  background: var(--bg2);
+  color: var(--ink);
+}
+
+.toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  padding: var(--s3) var(--s4);
+  background: var(--danger-s);
+  border: 1px solid var(--danger);
+  border-radius: var(--r-md);
+  color: var(--danger-d);
+  font-family: var(--f-body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.error svg {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.hint {
+  font-family: var(--f-body);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink3);
+  margin: 0;
+  text-align: center;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  color: var(--ink3);
+  font-family: var(--f-body);
+  font-size: 13px;
+}
+
+.footerLink {
+  color: var(--ink2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line2);
+  transition: color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+
+.footerLink:hover {
+  color: var(--rose-d);
+  border-color: var(--rose);
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: var(--s8) var(--s5);
+  }
+
+  .title {
+    font-size: 28px;
+  }
+}

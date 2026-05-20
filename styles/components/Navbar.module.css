@@ -1,0 +1,217 @@
+/* ── TopBar ────────────────────────────────────── */
+.topbar {
+  background: var(--ink);
+  padding: 9px var(--s8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s6);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+.topbarItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topbarItem svg {
+  font-size: 13px;
+  color: var(--rose-l);
+  flex-shrink: 0;
+}
+
+.topbarDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ── Navbar ────────────────────────────────────── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: rgba(250, 248, 245, 0.93);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--s8);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.logo img {
+  height: 48px;
+  width: auto;
+}
+
+/* ── Links ─────────────────────────────────────── */
+.links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink3);
+  padding: var(--s2) var(--s4);
+  border-radius: var(--r-sm);
+  transition:
+    color var(--dur-fast),
+    background var(--dur-fast);
+}
+
+.links a:hover,
+.links a.active {
+  color: var(--rose);
+  background: var(--rose-s);
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+/* ── Mobile toggle ─────────────────────────────── */
+.mobileToggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  color: var(--ink2);
+  font-size: 24px;
+  transition: background var(--dur-fast);
+}
+
+.mobileToggle:hover {
+  background: var(--bg2);
+}
+
+/* ── Mobile drawer ─────────────────────────────── */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-sticky) + 1);
+  background: rgba(45, 41, 38, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.drawerOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawerPanel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(320px, 86vw);
+  height: 100%;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  padding: var(--s8) var(--s6);
+  gap: var(--s5);
+  transform: translateX(100%);
+  transition: transform var(--dur-slow) var(--ease-out);
+  box-shadow: var(--shadow-xl);
+}
+
+.drawerOpen .drawerPanel {
+  transform: translateX(0);
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+
+.drawerLinks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.drawerLinks a {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink2);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-sm);
+}
+
+.drawerLinks a:hover,
+.drawerLinks a.active {
+  color: var(--rose);
+  background: var(--rose-s);
+}
+
+.drawerCta {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+/* ── Responsive ────────────────────────────────── */
+@media (max-width: 1024px) {
+  .topbar {
+    padding: 9px var(--s5);
+    gap: var(--s4);
+    font-size: 10px;
+  }
+  .topbarItem:nth-child(n + 5) {
+    display: none;
+  }
+
+  .inner {
+    height: 70px;
+    padding: 0 var(--s5);
+  }
+
+  .links,
+  .cta {
+    display: none;
+  }
+
+  .mobileToggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    display: none;
+  }
+}

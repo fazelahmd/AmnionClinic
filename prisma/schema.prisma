@@ -1,0 +1,270 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model AdminUser {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  lastLogin    DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@map("admin_users")
+}
+
+model Doctor {
+  id             String           @id @default(uuid())
+  slug           String           @unique
+  name           String
+  title          String
+  specialization String
+  pilar          Pilar
+  specType       SpecType         @default(OBGYN)
+  bio            String           @db.Text
+  photoUrl       String?
+  isActive       Boolean          @default(true)
+  displayOrder   Int              @default(0)
+  schedules      DoctorSchedule[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@map("doctors")
+}
+
+model DoctorSchedule {
+  id          String    @id @default(uuid())
+  doctorId    String
+  doctor      Doctor    @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  dayOfWeek   DayOfWeek
+  timeStart   String
+  timeEnd     String
+  isAvailable Boolean   @default(true)
+
+  @@map("doctor_schedules")
+}
+
+model Service {
+  id           String   @id @default(uuid())
+  slug         String   @unique
+  pilar        Pilar
+  title        String
+  description  String   @db.Text
+  content      String   @db.Text
+  iconName     String?
+  isActive     Boolean  @default(true)
+  displayOrder Int      @default(0)
+  updatedAt    DateTime @updatedAt
+
+  @@map("services")
+}
+
+model Class {
+  id              String              @id @default(uuid())
+  title           String
+  description     String              @db.Text
+  scheduleDay     String
+  scheduleTime    String
+  price           Int
+  priceOld        Int?
+  quota           Int
+  registeredCount Int                 @default(0)
+  isActive        Boolean             @default(true)
+  nextSession     DateTime?
+  photoUrl        String?
+  registrations   ClassRegistration[]
+  updatedAt       DateTime            @updatedAt
+
+  @@map("classes")
+}
+
+model ClassRegistration {
+  id           String   @id @default(uuid())
+  classId      String
+  class        Class    @relation(fields: [classId], references: [id], onDelete: Cascade)
+  name         String
+  phone        String
+  email        String?
+  registeredAt DateTime @default(now())
+
+  @@map("class_registrations")
+}
+
+model Booking {
+  id            String        @id @default(uuid())
+  name          String
+  phone         String
+  email         String?
+  service       String
+  doctorId      String?
+  preferredDate DateTime?
+  preferredTime String?
+  notes         String?       @db.Text
+  status        BookingStatus @default(PENDING)
+  adminNotes    String?       @db.Text
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@map("bookings")
+}
+
+model Article {
+  id          String          @id @default(uuid())
+  slug        String          @unique
+  title       String
+  excerpt     String          @db.Text
+  content     String          @db.Text
+  coverUrl    String?
+  category    ArticleCategory
+  isPublished Boolean         @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@map("articles")
+}
+
+model Testimonial {
+  id             String   @id @default(uuid())
+  name           String
+  role           String?
+  content        String   @db.Text
+  rating         Int      @default(5)
+  avatarInitials String?
+  isPublished    Boolean  @default(false)
+  displayOrder   Int      @default(0)
+  createdAt      DateTime @default(now())
+
+  @@map("testimonials")
+}
+
+model ClinicSetting {
+  id        String     @id @default(uuid())
+  key       SettingKey @unique
+  value     String     @db.Text
+  updatedAt DateTime   @updatedAt
+
+  @@map("clinic_settings")
+}
+
+model AboutPage {
+  id                   String   @id
+  heroEyebrow          String
+  heroTitleLine1       String
+  heroTitleLine2       String
+  heroTitleAccent      String
+  heroDesc             String   @db.Text
+  trustStats           Json     // [{ value: string, label: string }]
+  philosophyEyebrow    String
+  philosophyTitleLine1 String
+  philosophyTitleLine2 String
+  philosophyDesc       String   @db.Text
+  philosophyItems      Json     // [{ iconKey, title, desc }]
+  visionEyebrow        String
+  visionTitleLine1     String
+  visionTitleLine2     String
+  visionDesc           String   @db.Text
+  visionFeatures       Json     // [{ iconKey, title, desc }]
+  updatedAt            DateTime @updatedAt
+
+  @@map("about_page")
+}
+
+model Promo {
+  id           String    @id @default(uuid())
+  title        String
+  caption      String    @db.Text
+  photos       String[]  @default([])
+  waMessage    String    @db.Text
+  ctaLabel     String?
+  eventDate    DateTime?
+  isActive     Boolean   @default(true)
+  displayOrder Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([isActive, displayOrder])
+  @@map("promos")
+}
+
+model ChatbotKnowledge {
+  id           String          @id @default(uuid())
+  category     ChatbotCategory
+  question     String
+  answer       String          @db.Text
+  isActive     Boolean         @default(true)
+  displayOrder Int             @default(0)
+  updatedAt    DateTime        @updatedAt
+
+  @@unique([category, question])
+  @@map("chatbot_knowledge")
+}
+
+enum Pilar {
+  KEHAMILAN
+  ANAK
+  BEAUTY_WELLNESS
+}
+
+enum SpecType {
+  OBGYN
+  LAKTASI_BIDAN
+  DOKTER_ANAK
+  PSIKOLOG_TERAPIS
+  ESTETIKA_DERMATO
+  WELLNESS_NUTRISI
+}
+
+enum DayOfWeek {
+  SENIN
+  SELASA
+  RABU
+  KAMIS
+  JUMAT
+  SABTU
+  MINGGU
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+  COMPLETED
+}
+
+enum ArticleCategory {
+  KEHAMILAN
+  ANAK
+  NUTRISI
+  BEAUTY
+  WELLNESS
+  PARENTING
+}
+
+enum ChatbotCategory {
+  LAYANAN
+  DOKTER
+  KELAS
+  BOOKING
+  LOKASI
+  HARGA
+  UMUM
+}
+
+enum SettingKey {
+  clinic_name
+  address
+  whatsapp_number
+  phone_number
+  hours_weekday
+  hours_weekend
+  instagram_url
+  maps_embed_url
+  maps_link
+  email
+}

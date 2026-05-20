@@ -15,18 +15,26 @@
 
 # production
 /build
+/dist
 
 # misc
 .DS_Store
 *.pem
+*.swp
+*.swo
+*~
 
 # debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+*.log
 
 # local env files
-.env*.local
+.env
+.env.*
+!.env.example
 
 # vercel
 .vercel
@@ -34,3 +42,25 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# editor / IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# AI assistants (local settings, session state)
+.claude/
+.cursor/
+
+# PM2 / deploy runtime
+.pm2/
+ecosystem.local.js
+
+# uploads (local dev only — production menulis ke /var/www/...)
+/uploads/
+
+# OS / system
+Thumbs.db
+ehthumbs.db
+Desktop.ini
