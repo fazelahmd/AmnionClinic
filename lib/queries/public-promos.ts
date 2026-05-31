@@ -1,5 +1,6 @@
 import 'server-only'
 import { getPrisma } from '@/lib/db'
+import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
 
 export interface PublicPromo {
   id: string
@@ -23,21 +24,23 @@ export async function getPublicPromos(options: Options = {}): Promise<PublicProm
   const { limit } = options
   try {
     const prisma = getPrisma()
-    const rows = await prisma.promo.findMany({
-      where: { isActive: true, photos: { isEmpty: false } },
-      orderBy: [{ displayOrder: 'asc' }, { createdAt: 'desc' }],
-      take: limit,
-      select: {
-        id: true,
-        title: true,
-        caption: true,
-        photos: true,
-        waMessage: true,
-        ctaLabel: true,
-        eventDate: true,
-        displayOrder: true,
-      },
-    })
+    const rows = await withPublicQueryTimeout(
+      prisma.promo.findMany({
+        where: { isActive: true, photos: { isEmpty: false } },
+        orderBy: [{ displayOrder: 'asc' }, { createdAt: 'desc' }],
+        take: limit,
+        select: {
+          id: true,
+          title: true,
+          caption: true,
+          photos: true,
+          waMessage: true,
+          ctaLabel: true,
+          eventDate: true,
+          displayOrder: true,
+        },
+      }),
+    )
 
     return rows.map((row) => ({
       id: row.id,

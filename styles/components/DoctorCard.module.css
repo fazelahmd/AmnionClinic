@@ -1,107 +1,103 @@
+/* ============================================================
+   DOCTOR CARD — Profile card with hover block animation
+   Inspired by Webflow Daily Interaction #108
+   
+   Default: photo + buttons only
+   Hover:   colored blocks slide in, revealing name/badge/schedule
+   ============================================================ */
+
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--s5);
 }
 
+/* ── Card wrapper ── */
 .card {
-  background:
-    linear-gradient(180deg, rgba(251, 244, 243, 0.18), rgba(255, 255, 255, 0) 48%),
-    var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  overflow: hidden;
-  transition:
-    transform var(--dur-base) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out),
-    border-color var(--dur-base) var(--ease-out);
+  position: relative;
+  overflow: visible;
   display: flex;
   flex-direction: column;
+  min-height: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--card-radius);
+  box-shadow: none;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--rose-l);
+  transform: translateY(-5px);
+  box-shadow: none;
 }
 
+/* Spec background classes (kept transparent on card level) */
+.specObgyn,
+.specLaktasi,
+.specDokterUmum,
+.specDokterAnak,
+.specPsikolog,
+.specEstetika,
+.specWellness {
+  background: transparent;
+}
+
+/* ── Image wrapper (contains photo + animated blocks + hover info) ── */
+.imageWrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+}
+
+/* ── Photo ── */
 .photo {
-  width: 100%;
-  aspect-ratio: 3 / 4;
+  position: relative;
+  height: 340px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  position: relative;
   overflow: hidden;
+  background: var(--rose-ss);
+  border-radius: var(--card-radius);
+  transition: border-color var(--dur-base) var(--ease-out);
 }
 
-/* ── Spec-based background layers ──
-   Layer 1 (top): branded image (file di /public/images/doctor-backgrounds/).
-   Layer 2 (bottom): gradient — fallback bila file belum dibuat / 404. */
-
-.specObgyn {
-  background:
-    url('/images/doctor-backgrounds/obgyn.webp') center / cover no-repeat,
-    linear-gradient(160deg, var(--rose-ss) 0%, var(--rose-l) 100%);
+.specObgyn .photo,
+.specLaktasi .photo {
+  background: var(--rose);
 }
 
-.specLaktasi {
-  background:
-    url('/images/doctor-backgrounds/laktasi.webp') center / cover no-repeat,
-    linear-gradient(160deg, var(--rose-ss) 0%, var(--rose-s) 100%);
+.specDokterUmum .photo,
+.specDokterAnak .photo,
+.specPsikolog .photo {
+  background: var(--sage);
 }
 
-.specDokterAnak {
-  background:
-    url('/images/doctor-backgrounds/dokter-anak.webp') center / cover no-repeat,
-    linear-gradient(160deg, var(--sage-s) 0%, var(--sage-l) 100%);
+.specEstetika .photo,
+.specWellness .photo {
+  background: var(--ink);
 }
 
-.specPsikolog {
-  background:
-    url('/images/doctor-backgrounds/psikolog.webp') center / cover no-repeat,
-    linear-gradient(160deg, var(--sage-s) 0%, rgba(184, 205, 181, 0.55) 100%);
-}
-
-.specEstetika {
-  background:
-    url('/images/doctor-backgrounds/estetika.webp') center / cover no-repeat,
-    linear-gradient(160deg, var(--champagne-s) 0%, var(--champagne-l) 100%);
-}
-
-.specWellness {
-  background:
-    url('/images/doctor-backgrounds/wellness.webp') center / cover no-repeat,
-    linear-gradient(160deg, var(--champagne-s) 0%, rgba(221, 208, 188, 0.6) 100%);
-}
-
-/* Frame foto dokter — menempati ~92% area card.
-   8% top reserve = margin tipis supaya kepala dokter tidak menyentuh
-   sisi atas background brand. Selebihnya, ruang kosong di sekitar dokter
-   berasal dari area transparan PNG itu sendiri — admin sebaiknya
-   meng-crop PNG dengan padding atas yang cukup. */
 .portraitFrame {
   position: absolute;
-  inset: 12% 0 0 0;
+  inset: 7% 0 0;
   z-index: 1;
 }
 
 .portrait {
   object-fit: contain;
   object-position: bottom center;
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover .portrait {
+  transform: scale(1.04);
 }
 
 .stripes {
   position: absolute;
   inset: 0;
-  background-image: repeating-linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.18) 0,
-    rgba(255, 255, 255, 0.18) 1px,
-    transparent 1px,
-    transparent 14px
-  );
-  pointer-events: none;
+  background-image: none;
 }
 
 .silhouette {
@@ -109,85 +105,152 @@
   bottom: -10%;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 200px;
-  color: rgba(255, 255, 255, 0.40);
+  font-size: 210px;
+  color: var(--surface);
 }
 
-.photoLabel {
-  position: relative;
-  background: rgba(250, 248, 245, 0.72);
-  color: var(--ink3);
-  font-family: 'SF Mono', monospace;
-  font-size: 10px;
-  padding: 6px 10px;
-  border-radius: var(--r-xs);
-  letter-spacing: 0.06em;
-  margin-bottom: var(--s5);
+/* ============================================================
+   ANIMATED COLOR BLOCKS (triangle shapes)
+   Hidden below by default, slide up diagonally on hover
+   ============================================================ */
+.block {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+  z-index: 2;
 }
 
-.body {
-  padding: var(--s5);
+.block1 {
+  background: var(--sage);
+  opacity: 0.92;
+  transform: translate(40%, 120%) rotate(45deg);
+}
+
+.block2 {
+  background: var(--rose);
+  opacity: 0.88;
+  transform: translate(-55%, 120%) rotate(-45deg);
+}
+
+.block3 {
+  background: var(--forest);
+  opacity: 0.92;
+  transform: translate(10%, 120%) rotate(-45deg);
+}
+
+/* On hover, blocks slide into view */
+.card:hover .block1 {
+  transform: translate(40%, 50%) rotate(45deg);
+}
+
+.card:hover .block2 {
+  transform: translate(-55%, 30%) rotate(-45deg);
+}
+
+.card:hover .block3 {
+  transform: translate(10%, 45%) rotate(-45deg);
+}
+
+/* ============================================================
+   HOVER INFO PANEL
+   Positioned at the bottom of the image, slides up on hover.
+   Contains badge, name, and schedule chips.
+   ============================================================ */
+.hoverInfo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
   display: flex;
   flex-direction: column;
-  gap: var(--s3);
-  flex: 1;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  
+  /* Hidden by default — slides + fades in */
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1) 0.1s,
+    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+  pointer-events: none;
 }
 
-.bodyHead {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s2);
+.card:hover .hoverInfo {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
-.name {
+.hoverName {
   font-family: var(--f-heading);
-  font-size: 21px;
-  font-weight: 600;
-  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
   line-height: 1.2;
+  color: var(--ivory);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
 }
 
-.role {
-  font-size: 13px;
-  color: var(--ink4);
-}
-
-.scheduleGrid {
+.hoverSchedule {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
-.chip {
+.hoverChip {
   display: inline-flex;
   flex-direction: column;
-  align-items: center;
-  padding: 6px 10px;
-  border-radius: var(--r-xs);
-  background: var(--sage-s);
-  border: 1px solid var(--sage-l);
-  gap: 2px;
+  gap: 1px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(250, 246, 241, 0.18);
+  backdrop-filter: blur(6px);
 }
 
-.chip .day {
-  font-size: 9px;
-  font-weight: 700;
-  color: var(--sage-d);
+.hoverDay {
+  font-size: 8px;
+  font-weight: 800;
+  color: var(--ivory);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.10em;
+  opacity: 0.85;
 }
 
-.chip .time {
+.hoverTime {
   font-size: 10px;
-  font-weight: 500;
-  color: var(--ink3);
+  font-weight: 600;
+  color: var(--ivory);
+}
+
+/* ── Caption area — only buttons now ── */
+.cap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 0;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s3) 0 0;
+  background: transparent;
 }
 
 .bodyCta {
-  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
 }
 
-@media (max-width: 1024px) {
+/* ── Responsive ── */
+@media (max-width: 1180px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -197,5 +260,35 @@
   .grid {
     grid-template-columns: 1fr;
     gap: var(--s4);
+  }
+
+  .card {
+    min-height: auto;
+  }
+
+  .photo {
+    height: 340px;
+  }
+
+  .bodyCta {
+    grid-template-columns: 1fr;
+  }
+
+  /* On mobile, show info by default since hover isn't reliable */
+  .hoverInfo {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    background: linear-gradient(0deg, rgba(0,0,0,0.55) 0%, transparent 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    transition: none;
+  }
+
+  .hoverInfo {
+    transition: none;
   }
 }

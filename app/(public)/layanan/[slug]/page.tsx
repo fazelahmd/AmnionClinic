@@ -2,12 +2,14 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ArrowRight, CalendarCheck } from '@phosphor-icons/react/dist/ssr'
 import { Hero } from '@/components/public/Hero'
+import { ContentTitle } from '@/components/public/ContentTitle'
 import { SectionHeader } from '@/components/public/SectionHeader'
 import { ServiceFacility } from '@/components/public/ServiceFacility'
 import { SubServiceCard, SubServiceGrid } from '@/components/public/SubServiceCard'
-import { BookingForm } from '@/components/public/BookingForm'
+import { CtaBanner } from '@/components/public/CtaBanner'
 import { Button } from '@/components/ui/Button'
 import { SERVICES, type ServiceSlug } from '@/lib/data/services'
+import { getPublicContent } from '@/lib/queries/public-content'
 import { getPublicServiceBySlug } from '@/lib/queries/public-services'
 import pageStyles from '@/styles/components/PublicPage.module.css'
 
@@ -36,32 +38,50 @@ const accentColor: Record<string, string> = {
   champagne: 'var(--champagne-d)',
 }
 
+const dbHeroBackgroundByPilar: Record<string, { src: string; alt: string }> = {
+  KEHAMILAN: {
+    src: '/images/Ruang-Obgyn.webp',
+    alt: 'Ruang obgyn Amnion Clinic dengan perangkat USG dan sofa pendamping',
+  },
+  ANAK: {
+    src: '/images/child-room-full-view.webp',
+    alt: 'Ruang pemeriksaan anak Amnion Clinic dengan dekorasi ramah anak',
+  },
+  BEAUTY_WELLNESS: {
+    src: '/images/nature-view-ambience.webp',
+    alt: 'Ruang treatment Amnion Clinic dengan pemandangan hijau',
+  },
+}
+
 export default async function ServiceDetailPage({ params }: { params: { slug: string } }) {
+  const [content, dbService] = await Promise.all([
+    getPublicContent(),
+    getPublicServiceBySlug(params.slug),
+  ])
   const staticService = SERVICES[params.slug as ServiceSlug]
-  const dbService = await getPublicServiceBySlug(params.slug)
   if (!staticService && !dbService) notFound()
 
   // Static service untuk struktur (hero hero title, sub-services, facility).
   // DB service untuk override description + render content HTML.
   const service = staticService
-  const overrideDescription = dbService?.description || service?.heroDesc
+  const editableService = service ? content.services[service.slug] : null
+  const overrideDescription = dbService?.description || editableService?.hero.desc || service?.heroDesc
 
   return (
     <>
       {service ? (
         <Hero
-          background={service.heroBackground}
-          eyebrow={service.heroEyebrow}
+          background={{
+            src: editableService?.hero.backgroundSrc ?? service.heroBackground.src,
+            alt: editableService?.hero.backgroundAlt ?? service.heroBackground.alt,
+          }}
+          eyebrow={editableService?.hero.eyebrow ?? service.heroEyebrow}
           title={
-            <>
-              {service.heroTitle.lines.map((line, i) => (
-                <span key={i}>
-                  {line}
-                  <br />
-                </span>
-              ))}
-              <span style={{ color: accentColor[service.tone] }}>{service.heroTitle.accent}</span>
-            </>
+            <ContentTitle
+              lines={editableService?.hero.titleLines ?? service.heroTitle.lines}
+              accent={editableService?.hero.accent ?? service.heroTitle.accent}
+              accentColor={accentColor[service.tone]}
+            />
           }
           desc={overrideDescription ?? service.heroDesc}
           primaryCta={{
@@ -74,13 +94,13 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
             label: 'Lihat Sub-layanan',
             icon: <ArrowRight weight="regular" />,
           }}
-          trust={service.heroTrust}
+          trust={editableService?.heroTrust ?? service.heroTrust}
         />
       ) : dbService ? (
         // Layanan baru di DB tanpa static struct — render hero minimal
         <Hero
-          background={{
-            src: '/images/nature-view-room.webp',
+          background={dbHeroBackgroundByPilar[dbService.pilar] ?? {
+            src: '/images/lounge-view.webp',
             alt: dbService.title,
           }}
           eyebrow={dbService.title}
@@ -101,22 +121,13 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
             <div className="container">
               <SectionHeader
                 layout="center"
-                eyebrow={service.detailEyebrow}
-                title={
-                  <>
-                    {service.detailTitle.lines.map((line, i) => (
-                      <span key={i}>
-                        {line}
-                        {i < service.detailTitle.lines.length - 1 && <br />}
-                      </span>
-                    ))}
-                  </>
-                }
-                desc={overrideDescription ?? service.detailDesc}
+                eyebrow={editableService?.detail.eyebrow ?? service.detailEyebrow}
+                title={<ContentTitle lines={editableService?.detail.titleLines ?? service.detailTitle.lines} />}
+                desc={overrideDescription ?? editableService?.detail.desc ?? service.detailDesc}
               />
 
               <SubServiceGrid>
-                {service.subServices.map((sub) => (
+                {(editableService?.subServices ?? service.subServices).map((sub) => (
                   <SubServiceCard
                     key={sub.title}
                     title={sub.title}
@@ -168,18 +179,21 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
         <section className={`section ${dbService?.content ? '' : 'section-alt'}`}>
           <div className="container">
             <ServiceFacility
-              eyebrow={service.facilityEyebrow}
-              title={service.facilityTitle}
-              desc={service.facilityDesc}
-              image={service.facilityImage}
-              features={service.facilityFeatures}
+              eyebrow={editableService?.facility.eyebrow ?? service.facilityEyebrow}
+              title={{ lines: editableService?.facility.titleLines ?? service.facilityTitle.lines }}
+              desc={editableService?.facility.desc ?? service.facilityDesc}
+              image={{
+                src: editableService?.facility.imageSrc ?? service.facilityImage.src,
+                alt: editableService?.facility.imageAlt ?? service.facilityImage.alt,
+              }}
+              features={editableService?.facility.features ?? service.facilityFeatures}
               tone={service.tone}
             />
           </div>
         </section>
       ) : null}
 
-      <BookingForm />
+      <CtaBanner content={content.global.ctaBanner} />
     </>
   )
 }

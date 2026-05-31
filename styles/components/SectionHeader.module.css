@@ -2,7 +2,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--s3);
-  margin-bottom: var(--s10);
+  margin-bottom: var(--s12);
+  min-width: 0;
 }
 
 .center {
@@ -10,14 +11,14 @@
   text-align: center;
   margin-left: auto;
   margin-right: auto;
-  max-width: 680px;
+  max-width: 760px;
 }
 
 .between {
-  flex-direction: row;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--s8);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.58fr);
+  align-items: end;
+  gap: var(--s12);
 }
 
 .between .left {
@@ -30,34 +31,37 @@
 .between .right {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: var(--s3);
-  max-width: 380px;
+  max-width: 420px;
 }
 
 .title {
   font-family: var(--f-heading);
-  font-size: 52px;
-  font-weight: 700;
-  color: var(--ink);
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--forest);
   line-height: 1.08;
   letter-spacing: 0;
   text-wrap: balance;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .titleIvory {
-  color: #faf8f5;
+  color: var(--ivory);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
 }
 
 .desc {
-  font-size: 16px;
-  line-height: 1.72;
+  font-size: 15px;
+  line-height: 1.8;
   color: var(--ink3);
   max-width: 560px;
 }
 
 .descIvory {
-  color: rgba(250, 248, 245, 0.65);
+  color: rgba(250, 246, 241, 0.72);
 }
 
 @media (max-width: 1024px) {
@@ -65,24 +69,36 @@
     margin-bottom: var(--s8);
   }
   .between {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     align-items: flex-start;
+    gap: var(--s5);
   }
   .between .right {
     align-items: flex-start;
     max-width: none;
   }
   .title {
-    font-size: 44px;
+    font-size: 38px;
     letter-spacing: 0;
   }
 }
 
 @media (max-width: 640px) {
   .title {
-    font-size: 36px;
+    font-size: 34px;
+    line-height: 1.08;
   }
   .desc {
-    font-size: 16px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 420px) {
+  .header {
+    margin-bottom: var(--s6);
+  }
+
+  .title {
+    font-size: 30px;
   }
 }

@@ -10,8 +10,10 @@ import {
   WhatsappLogo,
 } from '@phosphor-icons/react/dist/ssr'
 import { Hero } from '@/components/public/Hero'
+import { ContentTitle } from '@/components/public/ContentTitle'
 import { SectionHeader } from '@/components/public/SectionHeader'
 import { Button } from '@/components/ui/Button'
+import { getPublicContent } from '@/lib/queries/public-content'
 import { getPublicSettings } from '@/lib/queries/public-settings'
 import { whatsappUrl } from '@/lib/utils'
 import pageStyles from '@/styles/components/PublicPage.module.css'
@@ -35,7 +37,11 @@ function instagramHandle(url: string): string {
 }
 
 export default async function KontakPage() {
-  const settings = await getPublicSettings()
+  const [content, settings] = await Promise.all([
+    getPublicContent(),
+    getPublicSettings(),
+  ])
+  const kontak = content.kontak
   const waHref = whatsappUrl(
     settings.whatsappNumber,
     `Halo ${settings.clinicName}, saya ingin bertanya tentang jadwal dan layanan klinik.`,
@@ -46,18 +52,12 @@ export default async function KontakPage() {
     <>
       <Hero
         background={{
-          src: '/images/hero-main.webp',
-          alt: `Front desk ${settings.clinicName}`,
+          src: kontak.hero.backgroundSrc,
+          alt: kontak.hero.backgroundAlt,
         }}
-        eyebrow="Kontak Klinik"
-        title={
-          <>
-            Datang sesuai
-            <br />
-            appointment.
-          </>
-        }
-        desc={`${settings.address}. Kunjungan dikonfirmasi lebih dulu melalui WhatsApp.`}
+        eyebrow={kontak.hero.eyebrow}
+        title={<ContentTitle lines={kontak.hero.titleLines} accent={kontak.hero.accent} />}
+        desc={`${settings.address}. ${kontak.hero.desc}`}
         primaryCta={{
           href: waHref,
           label: 'WhatsApp Klinik',
@@ -79,15 +79,9 @@ export default async function KontakPage() {
         <div className="container">
           <SectionHeader
             layout="between"
-            eyebrow="Hubungi Kami"
-            title={
-              <>
-                Lokasi, jam,
-                <br />
-                dan kanal resmi.
-              </>
-            }
-            desc="Untuk kunjungan pertama, hubungi WhatsApp lebih dulu agar tim kami bisa mengarahkan layanan dan jadwal yang sesuai."
+            eyebrow={kontak.header.eyebrow}
+            title={<ContentTitle lines={kontak.header.titleLines} />}
+            desc={kontak.header.desc}
           />
 
           <div className={pageStyles.contactGrid}>
@@ -114,12 +108,12 @@ export default async function KontakPage() {
                         rel="noopener noreferrer"
                       >
                         <MapTrifold weight="regular" />
-                        Buka di Google Maps
+                        {kontak.mapButtonLabel}
                       </Button>
                     ) : null}
                     <Button href={waHref} variant="whatsapp" size="md" target="_blank" rel="noopener noreferrer">
                       <WhatsappLogo weight="fill" />
-                      WhatsApp
+                      {kontak.whatsappButtonLabel}
                     </Button>
                   </div>
                 </div>
@@ -129,7 +123,7 @@ export default async function KontakPage() {
                 <div>
                   <div className={pageStyles.mapTitle}>{settings.address}</div>
                   <p className={pageStyles.mapDesc}>
-                    Gunakan tombol peta untuk membuka navigasi langsung di perangkat Anda.
+                    {kontak.mapFallbackDesc}
                   </p>
                   <div className={pageStyles.ctaRow}>
                     {settings.mapsLink ? (
@@ -141,12 +135,12 @@ export default async function KontakPage() {
                         rel="noopener noreferrer"
                       >
                         <MapTrifold weight="regular" />
-                        Buka Peta
+                        {kontak.mapButtonLabel}
                       </Button>
                     ) : null}
                     <Button href={waHref} variant="whatsapp" size="lg" target="_blank" rel="noopener noreferrer">
                       <WhatsappLogo weight="fill" />
-                      WhatsApp
+                      {kontak.whatsappButtonLabel}
                     </Button>
                   </div>
                 </div>
@@ -160,7 +154,7 @@ export default async function KontakPage() {
                     <MapPin weight="regular" />
                   </span>
                   <div>
-                    <div className={pageStyles.listTitle}>Alamat</div>
+                    <div className={pageStyles.listTitle}>{kontak.addressLabel}</div>
                     <div className={pageStyles.listDesc}>{settings.address}</div>
                   </div>
                 </div>
@@ -170,7 +164,7 @@ export default async function KontakPage() {
                     <Phone weight="regular" />
                   </span>
                   <div>
-                    <div className={pageStyles.listTitle}>WhatsApp</div>
+                    <div className={pageStyles.listTitle}>{kontak.whatsappLabel}</div>
                     <div className={pageStyles.listDesc}>{settings.phoneNumber}</div>
                   </div>
                 </div>
@@ -180,7 +174,7 @@ export default async function KontakPage() {
                     <Clock weight="regular" />
                   </span>
                   <div>
-                    <div className={pageStyles.listTitle}>Jam Operasional</div>
+                    <div className={pageStyles.listTitle}>{kontak.hoursLabel}</div>
                     <div className={pageStyles.listDesc}>
                       {settings.hoursWeekday}. {settings.hoursWeekend}.
                     </div>
@@ -193,7 +187,7 @@ export default async function KontakPage() {
                       <InstagramLogo weight="regular" />
                     </span>
                     <div>
-                      <div className={pageStyles.listTitle}>Instagram</div>
+                      <div className={pageStyles.listTitle}>{kontak.instagramLabel}</div>
                       <div className={pageStyles.listDesc}>
                         <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer">
                           {igHandle}
@@ -209,7 +203,7 @@ export default async function KontakPage() {
                       <EnvelopeSimple weight="regular" />
                     </span>
                     <div>
-                      <div className={pageStyles.listTitle}>Email</div>
+                      <div className={pageStyles.listTitle}>{kontak.emailLabel}</div>
                       <div className={pageStyles.listDesc}>
                         <a href={`mailto:${settings.email}`}>{settings.email}</a>
                       </div>

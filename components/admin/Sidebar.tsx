@@ -11,6 +11,7 @@ import {
   Chats,
   FlowerLotus,
   Gear,
+  GlobeHemisphereWest,
   Info,
   Megaphone,
   Stethoscope,
@@ -44,6 +45,7 @@ const NAV_GROUPS: NavGroup[] = [
     title: 'Konten',
     items: [
       { href: '/admin/promo', label: 'Promo', icon: <Megaphone weight="regular" /> },
+      { href: '/admin/konten', label: 'Konten Publik', icon: <GlobeHemisphereWest weight="regular" /> },
       { href: '/admin/tentang', label: 'Tentang Klinik', icon: <Info weight="regular" /> },
       { href: '/admin/dokter', label: 'Dokter', icon: <Stethoscope weight="regular" /> },
       { href: '/admin/layanan', label: 'Layanan', icon: <FlowerLotus weight="regular" /> },

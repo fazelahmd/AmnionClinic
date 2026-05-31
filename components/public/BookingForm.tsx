@@ -106,13 +106,13 @@ export function BookingForm() {
             <div className={styles.imgTag}>
               <Badge variant="ivory">
                 <Circle weight="fill" style={{ fontSize: 8, color: 'var(--success)' }} />
-                Slot tersedia hari ini
+                Konfirmasi admin
               </Badge>
               <Badge variant="ivory">By Appointment Only</Badge>
             </div>
             <div className={styles.imgCaption}>
               <div className={styles.imgCaptionEyebrow}>Jadwalkan Kunjungan</div>
-              <h3 className={styles.imgCaptionTitle}>Mulai dari satu form sederhana.</h3>
+              <h3 className={styles.imgCaptionTitle}>Kami cek jadwal sebelum Anda datang.</h3>
             </div>
           </div>
 
@@ -130,7 +130,7 @@ export function BookingForm() {
                 <Button
                   href={waFallback}
                   variant="whatsapp"
-                  size="lg"
+                  size="md"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -145,8 +145,7 @@ export function BookingForm() {
                 <span className="eyebrow">Form Booking</span>
                 <h3>Kami hubungi balik dalam 1×24 jam.</h3>
                 <p>
-                  Isi data singkat di bawah — staf klinik kami akan mengonfirmasi jadwal via
-                  WhatsApp.
+                  Isi data inti saja. Admin akan menghubungi Anda via WhatsApp untuk mencocokkan jadwal.
                 </p>
               </div>
 
@@ -159,7 +158,7 @@ export function BookingForm() {
                     id="bf-name"
                     name="name"
                     className={cn(styles.input, errors.name && styles.error)}
-                    placeholder="Nama Anda"
+                    placeholder="Nama sesuai pendaftaran"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
@@ -178,7 +177,7 @@ export function BookingForm() {
                     name="phone"
                     type="tel"
                     className={cn(styles.input, errors.phone && styles.error)}
-                    placeholder="0812-xxxx-xxxx"
+                    placeholder="0812xxxxxxxx"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     required
@@ -232,7 +231,7 @@ export function BookingForm() {
               <div className={styles.row}>
                 <div className={styles.field}>
                   <label className={styles.label} htmlFor="bf-time">
-                    Waktu Preferensi
+                    Rentang Waktu
                   </label>
                   <select
                     id="bf-time"
@@ -275,7 +274,7 @@ export function BookingForm() {
                   id="bf-notes"
                   name="notes"
                   className={styles.textarea}
-                  placeholder="Ceritakan singkat keluhan atau kebutuhan Anda…"
+                  placeholder="Contoh: usia kehamilan, keluhan anak, atau nama dokter pilihan."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   rows={3}
@@ -288,7 +287,7 @@ export function BookingForm() {
                 <Button
                   type="submit"
                   variant="primary"
-                  size="lg"
+                  size="md"
                   className={styles.actionsPrimary}
                   disabled={submitting}
                   aria-busy={submitting}
@@ -299,7 +298,7 @@ export function BookingForm() {
                 <Button
                   href={waFallback}
                   variant="whatsapp"
-                  size="lg"
+                  size="md"
                   iconOnly
                   target="_blank"
                   rel="noopener noreferrer"
@@ -310,8 +309,7 @@ export function BookingForm() {
               </div>
 
               <p className={styles.fineprint}>
-                Dengan mengirim form, Anda menyetujui kami menyimpan data kontak untuk keperluan
-                konfirmasi.
+                Data kontak digunakan untuk konfirmasi jadwal dan tidak ditampilkan di halaman publik.
               </p>
             </form>
           )}

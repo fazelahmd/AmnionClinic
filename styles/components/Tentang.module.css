@@ -9,46 +9,44 @@
   display: flex;
   flex-direction: column;
   gap: var(--s4);
-  padding: var(--s8) var(--s6);
-  background: var(--rose-ss);
-  border: 1px solid var(--rose-l);
-  border-radius: var(--r-xl);
-  overflow: hidden;
+  padding: var(--s6) 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line2);
+  border-radius: var(--card-radius);
+  overflow: visible;
+  isolation: isolate;
+  box-shadow: none;
   transition:
-    transform var(--dur-base) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out),
-    border-color var(--dur-base) var(--ease-out);
+    border-color var(--dur-fast) var(--ease-out);
 }
 
 .philosophyCard:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--rose);
+  transform: none;
+  border-color: rgba(207, 138, 64, 0.52);
+  box-shadow: none;
+}
+
+.philosophyCard:nth-child(even) {
+  margin-top: var(--s5);
 }
 
 .philosophyCard::after {
-  content: '';
-  position: absolute;
-  bottom: -60px;
-  right: -60px;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: var(--rose);
-  opacity: 0.08;
-  pointer-events: none;
+  display: none;
 }
 
 .philosophyIcon {
   position: relative;
   width: 54px;
   height: 54px;
-  border-radius: var(--r-lg);
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(200, 147, 138, 0.18);
+  background: var(--rose-s);
   color: var(--rose-d);
+  border: 1px solid rgba(46, 74, 112, 0.10);
+  box-shadow: 0 8px 18px -14px rgba(207, 138, 64, 0.38);
 }
 
 .philosophyIcon svg {
@@ -107,12 +105,14 @@
   flex-shrink: 0;
   width: 44px;
   height: 44px;
-  border-radius: var(--r-md);
+  border-radius: var(--card-radius);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: var(--rose-s);
   color: var(--rose-d);
+  border: 1px solid rgba(46, 74, 112, 0.10);
+  box-shadow: 0 6px 14px -10px rgba(207, 138, 64, 0.38);
 }
 
 .featureIcon svg {
@@ -138,9 +138,10 @@
 .visionImage {
   position: relative;
   aspect-ratio: 4 / 3;
-  border-radius: var(--r-2xl);
+  border-radius: var(--card-radius);
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(46, 74, 112, 0.10);
+  box-shadow: 0 12px 26px -24px rgba(46, 74, 112, 0.38);
 }
 
 .visionImage img {
@@ -163,7 +164,8 @@
     grid-template-columns: 1fr;
   }
   .philosophyCard {
-    padding: var(--s6) var(--s5);
+    padding: var(--s6) 0 0;
+    margin-top: 0;
   }
   .philosophyTitle {
     font-size: 21px;

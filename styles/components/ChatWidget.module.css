@@ -6,7 +6,7 @@
   height: 60px;
   border-radius: 50%;
   background: var(--rose);
-  color: #fff;
+  color: var(--surface);
   display: flex;
   align-items: center;
   justify-content: center;

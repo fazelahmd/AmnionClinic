@@ -1,6 +1,7 @@
 import 'server-only'
 import { SettingKey } from '@prisma/client'
 import { getPrisma } from '@/lib/db'
+import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
 
 export interface PublicSettings {
   clinicName: string
@@ -46,9 +47,11 @@ const KEY_TO_FIELD: Record<SettingKey, keyof PublicSettings> = {
 export async function getPublicSettings(): Promise<PublicSettings> {
   try {
     const prisma = getPrisma()
-    const rows = await prisma.clinicSetting.findMany({
-      select: { key: true, value: true },
-    })
+    const rows = await withPublicQueryTimeout(
+      prisma.clinicSetting.findMany({
+        select: { key: true, value: true },
+      }),
+    )
     const result: PublicSettings = { ...FALLBACK }
     for (const row of rows) {
       if (!row.value) continue

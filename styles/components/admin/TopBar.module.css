@@ -7,7 +7,7 @@
   justify-content: space-between;
   gap: var(--s4);
   padding: var(--s4) var(--s8);
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 249, 240, 0.85);
   backdrop-filter: saturate(140%) blur(12px);
   border-bottom: 1px solid var(--line);
 }

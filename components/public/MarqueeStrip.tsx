@@ -12,9 +12,14 @@ const ITEMS = [
   'Laktasi & MPASI',
 ] as const
 
-export function MarqueeStrip() {
+interface MarqueeStripProps {
+  items?: string[]
+}
+
+export function MarqueeStrip({ items = [...ITEMS] }: MarqueeStripProps) {
   // Duplicate the list so the loop is seamless.
-  const looped = [...ITEMS, ...ITEMS]
+  const safeItems = items.length > 0 ? items : [...ITEMS]
+  const looped = [...safeItems, ...safeItems]
 
   return (
     <div className={styles.marquee} aria-label="Layanan unggulan" role="marquee">

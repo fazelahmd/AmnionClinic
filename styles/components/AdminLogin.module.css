@@ -5,10 +5,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--s8) var(--s4);
-  background:
-    radial-gradient(1200px 600px at 80% -10%, var(--rose-ss), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, var(--champagne-s), transparent 60%),
-    var(--bg);
+  background: var(--bg2);
   gap: var(--s6);
 }
 

@@ -192,6 +192,14 @@ model Promo {
   @@map("promos")
 }
 
+model PublicContent {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  @@map("public_content")
+}
+
 model ChatbotKnowledge {
   id           String          @id @default(uuid())
   category     ChatbotCategory
@@ -214,6 +222,7 @@ enum Pilar {
 enum SpecType {
   OBGYN
   LAKTASI_BIDAN
+  DOKTER_UMUM
   DOKTER_ANAK
   PSIKOLOG_TERAPIS
   ESTETIKA_DERMATO

@@ -1,3 +1,5 @@
+'use client'
+
 import Image from 'next/image'
 import type { SpecType } from '@prisma/client'
 import { CalendarCheck, User } from '@phosphor-icons/react/dist/ssr'
@@ -34,7 +36,6 @@ const toneToBadge: Record<DoctorTone, BadgeVariant> = {
 export function DoctorCard({
   id,
   name,
-  role,
   badge,
   tone,
   specType,
@@ -42,50 +43,63 @@ export function DoctorCard({
   photoUrl,
 }: DoctorCardData) {
   const bgClass = styles[SPEC_CONFIG[specType].bgClass]
+  const unoptimizedPhoto = photoUrl?.startsWith('http') ?? false
 
   return (
-    <article className={styles.card}>
-      <div className={cn(styles.photo, bgClass)}>
-        {photoUrl ? (
-          <div className={styles.portraitFrame}>
-            <Image
-              src={photoUrl}
-              alt={`Foto ${name}`}
-              fill
-              sizes="(max-width: 720px) 100vw, 320px"
-              className={styles.portrait}
-            />
-          </div>
-        ) : (
-          <>
-            <div className={styles.stripes} aria-hidden />
-            <User weight="fill" className={styles.silhouette} aria-hidden />
-            <span className={styles.photoLabel}>[ FOTO DOKTER · 3:4 ]</span>
-          </>
-        )}
-      </div>
-      <div className={styles.body}>
-        <div className={styles.bodyHead}>
-          <Badge variant={toneToBadge[tone]} style={{ alignSelf: 'flex-start' }}>
-            {badge}
-          </Badge>
-          <div className={styles.name}>{name}</div>
-          <div className={styles.role}>{role}</div>
-        </div>
-
-        <div className={styles.scheduleGrid}>
-          {schedules.map((s) => (
-            <div key={`${s.day}-${s.time}`} className={styles.chip}>
-              <span className="day">{s.day}</span>
-              <span className="time">{s.time}</span>
+    <article className={cn(styles.card, bgClass)}>
+      {/* Image wrapper with hover blocks */}
+      <div className={styles.imageWrap}>
+        <div className={styles.photo}>
+          {photoUrl ? (
+            <div className={styles.portraitFrame}>
+              <Image
+                src={photoUrl}
+                alt={`Foto ${name}`}
+                fill
+                sizes="(max-width: 720px) 100vw, 320px"
+                className={styles.portrait}
+                unoptimized={unoptimizedPhoto}
+              />
             </div>
-          ))}
+          ) : (
+            <>
+              <div className={styles.stripes} aria-hidden />
+              <User weight="fill" className={styles.silhouette} aria-hidden />
+            </>
+          )}
         </div>
 
+        {/* Colored blocks that animate in on hover */}
+        <div className={cn(styles.block, styles.block1)} aria-hidden />
+        <div className={cn(styles.block, styles.block2)} aria-hidden />
+        <div className={cn(styles.block, styles.block3)} aria-hidden />
+
+        {/* Hover info panel — name, badge, schedule inside the overlay */}
+        <div className={styles.hoverInfo}>
+          <Badge variant={toneToBadge[tone]}>{badge}</Badge>
+          <div className={styles.hoverName}>{name}</div>
+          {schedules.length > 0 && (
+            <div className={styles.hoverSchedule}>
+              {schedules.map((s) => (
+                <div key={`${s.day}-${s.time}`} className={styles.hoverChip}>
+                  <span className={styles.hoverDay}>{s.day}</span>
+                  <span className={styles.hoverTime}>{s.time}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Only buttons below the card */}
+      <div className={styles.cap}>
         <div className={styles.bodyCta}>
+          <Button href={`/dokter/${id}`} variant="secondary" size="sm" full>
+            Detail Dokter
+          </Button>
           <Button
             href={`/booking?dokter=${id}`}
-            variant="secondary"
+            variant="primary"
             size="sm"
             full
           >

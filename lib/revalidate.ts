@@ -51,3 +51,18 @@ export function revalidatePublicAbout() {
 export function revalidatePublicSettings() {
   revalidatePath('/', 'layout')
 }
+
+export function revalidatePublicContent() {
+  revalidatePath('/', 'layout')
+  revalidatePath('/')
+  revalidatePath('/layanan')
+  revalidatePath('/layanan/kehamilan')
+  revalidatePath('/layanan/anak')
+  revalidatePath('/layanan/beauty')
+  revalidatePath('/kelas')
+  revalidatePath('/dokter')
+  revalidatePath('/blog')
+  revalidatePath('/booking')
+  revalidatePath('/kontak')
+  revalidatePath('/tentang-klinik')
+}

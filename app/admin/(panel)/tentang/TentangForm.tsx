@@ -175,7 +175,7 @@ export function TentangForm({ initial }: TentangFormProps) {
           <FormField
             label={`Trust stats (${trustStats.length}/${MAX_TRUST_STATS})`}
             error={errors.trustStats}
-            hint="Maks 4 angka penting yang tampil di bawah CTA Hero (mis. 2019, 12 Spesialis, 15K+ Keluarga)."
+            hint="Maks 4 info singkat yang tampil di bawah CTA Hero (mis. 2019, 12 Spesialis, Bintaro)."
           >
             <div className={styles.items}>
               {trustStats.map((stat, i) => (
@@ -510,4 +510,3 @@ function ItemListField({ label, hint, error, items, max, setItems }: ItemListFie
     </FormField>
   )
 }
-

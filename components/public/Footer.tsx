@@ -9,22 +9,14 @@ import {
   WhatsappLogo,
   FacebookLogo,
 } from '@phosphor-icons/react/dist/ssr'
+import { WavyDivider } from '@/components/public/WavyDivider'
+import { SERVICE_NAV_LINKS, SITE_NAV_LINKS } from '@/lib/navigation'
 import styles from '@/styles/components/Footer.module.css'
 
-const LAYANAN_LINKS = [
-  { href: '/layanan/kehamilan', label: 'Kehamilan' },
-  { href: '/layanan/anak', label: 'Anak & Keluarga' },
-  { href: '/layanan/beauty', label: 'Beauty & Wellness' },
-  { href: '/kelas', label: 'Kelas & Workshop' },
-] as const
-
-const NAVIGASI_LINKS = [
-  { href: '/tentang-klinik', label: 'Tentang Amnion' },
-  { href: '/dokter', label: 'Dokter' },
-  { href: '/blog', label: 'Blog & Edukasi' },
-  { href: '/booking', label: 'Buat Janji' },
-  { href: '/kontak', label: 'Kontak' },
-] as const
+interface NavLink {
+  href: string
+  label: string
+}
 
 interface FooterProps {
   clinicName: string
@@ -35,6 +27,15 @@ interface FooterProps {
   instagramUrl: string
   hoursWeekday: string
   hoursWeekend: string
+  brandDesc?: string
+  servicesTitle?: string
+  navigationTitle?: string
+  contactTitle?: string
+  privacyLabel?: string
+  termsLabel?: string
+  facebookUrl?: string
+  serviceNavLinks?: NavLink[]
+  siteNavLinks?: NavLink[]
 }
 
 export function Footer({
@@ -46,9 +47,20 @@ export function Footer({
   instagramUrl,
   hoursWeekday,
   hoursWeekend,
+  brandDesc = 'Klinik premium untuk kehamilan, anak, beauty & wellness di Bintaro Sektor 9. Hangat seperti rumah, profesional seperti rumah sakit.',
+  servicesTitle = 'Layanan',
+  navigationTitle = 'Navigasi',
+  contactTitle = 'Hubungi Kami',
+  privacyLabel = 'Kebijakan Privasi',
+  termsLabel = 'Syarat & Ketentuan',
+  facebookUrl = 'https://facebook.com/amnion.clinic',
+  serviceNavLinks = [...SERVICE_NAV_LINKS],
+  siteNavLinks = [...SITE_NAV_LINKS],
 }: FooterProps) {
   return (
     <footer className={styles.footer}>
+      <WavyDivider position="top" flip />
+
       <div className="container">
         <div className={styles.top}>
           <div className={styles.brand}>
@@ -57,11 +69,9 @@ export function Footer({
               alt={clinicName}
               width={220}
               height={60}
+              className={styles.logoImg}
             />
-            <p className={styles.brandDesc}>
-              Klinik premium untuk kehamilan, anak, beauty & wellness di Bintaro Sektor 9.
-              Hangat seperti rumah, profesional seperti rumah sakit.
-            </p>
+            <p className={styles.brandDesc}>{brandDesc}</p>
             <div className={styles.social}>
               {instagramUrl ? (
                 <Link
@@ -81,21 +91,23 @@ export function Footer({
               >
                 <WhatsappLogo weight="regular" />
               </Link>
-              <Link
-                href="https://facebook.com/amnion.clinic"
-                aria-label={`Facebook ${clinicName}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <FacebookLogo weight="regular" />
-              </Link>
+              {facebookUrl ? (
+                <Link
+                  href={facebookUrl}
+                  aria-label={`Facebook ${clinicName}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FacebookLogo weight="regular" />
+                </Link>
+              ) : null}
             </div>
           </div>
 
           <div className={styles.col}>
-            <h5>Layanan</h5>
+            <h5>{servicesTitle}</h5>
             <ul>
-              {LAYANAN_LINKS.map((link) => (
+              {serviceNavLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>{link.label}</Link>
                 </li>
@@ -104,9 +116,9 @@ export function Footer({
           </div>
 
           <div className={styles.col}>
-            <h5>Navigasi</h5>
+            <h5>{navigationTitle}</h5>
             <ul>
-              {NAVIGASI_LINKS.map((link) => (
+              {siteNavLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>{link.label}</Link>
                 </li>
@@ -115,7 +127,7 @@ export function Footer({
           </div>
 
           <div className={styles.col}>
-            <h5>Hubungi Kami</h5>
+            <h5>{contactTitle}</h5>
             <div className={styles.contactList}>
               <div className={styles.contactRow}>
                 <MapPin weight="regular" />
@@ -148,8 +160,8 @@ export function Footer({
         <div className={styles.bottom}>
           <span>© {new Date().getFullYear()} {clinicName}. Semua hak dilindungi.</span>
           <div className={styles.bottomLinks}>
-            <Link href="/kebijakan-privasi">Kebijakan Privasi</Link>
-            <Link href="/syarat-ketentuan">Syarat & Ketentuan</Link>
+            <Link href="/kebijakan-privasi">{privacyLabel}</Link>
+            <Link href="/syarat-ketentuan">{termsLabel}</Link>
           </div>
         </div>
       </div>

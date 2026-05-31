@@ -3,6 +3,7 @@ import type { DayOfWeek, SpecType } from '@prisma/client'
 import { getPrisma } from '@/lib/db'
 import { DOCTORS as STATIC_DOCTORS } from '@/lib/data/doctors'
 import { SPEC_CONFIG } from '@/lib/data/doctor-spec'
+import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
 import type { DoctorCardData } from '@/components/public/DoctorCard'
 
 export interface PublicDoctor extends DoctorCardData {
@@ -21,6 +22,16 @@ const DAY_SHORT: Record<DayOfWeek, string> = {
   JUMAT: 'Jum',
   SABTU: 'Sab',
   MINGGU: 'Min',
+}
+
+const DEFAULT_SERVICES_BY_SPEC: Record<SpecType, string[]> = {
+  OBGYN: ['Konsultasi obgyn', 'USG dan evaluasi kehamilan', 'Program hamil', 'Kesehatan reproduksi'],
+  LAKTASI_BIDAN: ['Konseling laktasi', 'Persiapan menyusui', 'Pelekatan bayi', 'Postpartum care'],
+  DOKTER_UMUM: ['Konsultasi dokter umum', 'Pemeriksaan kesehatan umum', 'Surat keterangan sehat', 'Rujukan dan tindak lanjut'],
+  DOKTER_ANAK: ['Konsultasi anak', 'Imunisasi', 'Tumbuh kembang', 'Newborn care'],
+  PSIKOLOG_TERAPIS: ['Konseling keluarga', 'Psikologi anak', 'Play therapy', 'Parent coaching'],
+  ESTETIKA_DERMATO: ['Facial aman bumil dan busui', 'Evaluasi skincare', 'Vaginal care', 'Treatment estetika'],
+  WELLNESS_NUTRISI: ['Konsultasi nutrisi', 'Infus vitamin', 'Skin booster', 'Postpartum recovery'],
 }
 
 function hhmmToHourLabel(hhmm: string): string {
@@ -64,6 +75,7 @@ function dbToPublic(d: DbDoctor): PublicDoctor {
     bio: d.bio,
     title: d.title,
     specialization: d.specialization,
+    services: DEFAULT_SERVICES_BY_SPEC[d.specType],
     schedules: d.schedules
       .filter((s) => s.isAvailable)
       .map((s) => ({
@@ -94,30 +106,32 @@ function staticFallback(): PublicDoctor[] {
 export async function getPublicDoctors(): Promise<PublicDoctor[]> {
   try {
     const prisma = getPrisma()
-    const rows = await prisma.doctor.findMany({
-      where: { isActive: true },
-      orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
-      select: {
-        id: true,
-        slug: true,
-        name: true,
-        title: true,
-        specialization: true,
-        specType: true,
-        bio: true,
-        photoUrl: true,
-        isActive: true,
-        schedules: {
-          select: {
-            dayOfWeek: true,
-            timeStart: true,
-            timeEnd: true,
-            isAvailable: true,
+    const rows = await withPublicQueryTimeout(
+      prisma.doctor.findMany({
+        where: { isActive: true },
+        orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
+        select: {
+          id: true,
+          slug: true,
+          name: true,
+          title: true,
+          specialization: true,
+          specType: true,
+          bio: true,
+          photoUrl: true,
+          isActive: true,
+          schedules: {
+            select: {
+              dayOfWeek: true,
+              timeStart: true,
+              timeEnd: true,
+              isAvailable: true,
+            },
+            orderBy: { dayOfWeek: 'asc' },
           },
-          orderBy: { dayOfWeek: 'asc' },
         },
-      },
-    })
+      }),
+    )
     if (rows.length === 0) return staticFallback()
     return rows.map(dbToPublic)
   } catch {
@@ -128,29 +142,31 @@ export async function getPublicDoctors(): Promise<PublicDoctor[]> {
 export async function getPublicDoctorBySlug(slug: string): Promise<PublicDoctor | null> {
   try {
     const prisma = getPrisma()
-    const row = await prisma.doctor.findUnique({
-      where: { slug },
-      select: {
-        id: true,
-        slug: true,
-        name: true,
-        title: true,
-        specialization: true,
-        specType: true,
-        bio: true,
-        photoUrl: true,
-        isActive: true,
-        schedules: {
-          select: {
-            dayOfWeek: true,
-            timeStart: true,
-            timeEnd: true,
-            isAvailable: true,
+    const row = await withPublicQueryTimeout(
+      prisma.doctor.findUnique({
+        where: { slug },
+        select: {
+          id: true,
+          slug: true,
+          name: true,
+          title: true,
+          specialization: true,
+          specType: true,
+          bio: true,
+          photoUrl: true,
+          isActive: true,
+          schedules: {
+            select: {
+              dayOfWeek: true,
+              timeStart: true,
+              timeEnd: true,
+              isAvailable: true,
+            },
+            orderBy: { dayOfWeek: 'asc' },
           },
-          orderBy: { dayOfWeek: 'asc' },
         },
-      },
-    })
+      }),
+    )
     if (!row || !row.isActive) {
       const staticHit = STATIC_DOCTORS.find((d) => d.slug === slug)
       if (!staticHit) return null

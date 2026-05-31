@@ -6,9 +6,10 @@ import {
 } from '@phosphor-icons/react/dist/ssr'
 import { Hero } from '@/components/public/Hero'
 import { SectionHeader } from '@/components/public/SectionHeader'
-import { BookingForm } from '@/components/public/BookingForm'
+import { CtaBanner } from '@/components/public/CtaBanner'
 import { resolveIcon } from '@/lib/about-icons'
 import { getPublicAbout } from '@/lib/queries/public-about'
+import { getPublicContent } from '@/lib/queries/public-content'
 import styles from '@/styles/components/Tentang.module.css'
 
 export const revalidate = 300
@@ -22,14 +23,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function TentangKlinikPage() {
-  const about = await getPublicAbout()
+  const [about, content] = await Promise.all([
+    getPublicAbout(),
+    getPublicContent(),
+  ])
 
   return (
     <>
       <Hero
         background={{
-          src: '/images/pediatric-room.webp',
-          alt: 'Ruang pediatric Amnion Clinic — bertema rumah yang hangat untuk anak',
+          src: '/images/lounge2.webp',
+          alt: 'Area lounge Amnion Clinic dengan sofa, jendela besar, dan cahaya alami',
         }}
         eyebrow={about.heroEyebrow}
         title={
@@ -134,7 +138,7 @@ export default async function TentangKlinikPage() {
         </div>
       </section>
 
-      <BookingForm />
+      <CtaBanner content={content.global.ctaBanner} />
     </>
   )
 }

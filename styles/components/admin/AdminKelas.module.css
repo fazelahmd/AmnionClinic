@@ -24,7 +24,7 @@
 .cover {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, var(--rose-ss), var(--champagne-s));
+  background: var(--surface2);
   overflow: hidden;
 }
 
@@ -48,7 +48,7 @@
   right: var(--s3);
   padding: 4px 10px;
   border-radius: var(--r-pill);
-  background: rgba(45, 41, 38, 0.78);
+  background: rgba(46, 74, 112, 0.78);
   color: var(--surface);
   font-family: var(--f-body);
   font-size: 11px;
@@ -63,7 +63,7 @@
   right: var(--s3);
   padding: 4px 10px;
   border-radius: var(--r-pill);
-  background: rgba(45, 41, 38, 0.72);
+  background: rgba(46, 74, 112, 0.72);
   color: var(--surface);
   font-family: var(--f-body);
   font-size: 11px;

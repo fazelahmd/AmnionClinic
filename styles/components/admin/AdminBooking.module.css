@@ -63,7 +63,7 @@
 }
 
 .chipActive .chipCount {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 249, 240, 0.16);
   color: var(--surface);
 }
 
@@ -71,7 +71,7 @@
   display: flex;
   align-items: center;
   gap: var(--s2);
-  width: clamp(280px, 30vw, 380px);
+  width: 380px;
   padding: var(--s2) var(--s3);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -184,4 +184,10 @@
 .note svg {
   width: 14px;
   height: 14px;
+}
+
+@media (max-width: 640px) {
+  .search {
+    width: 100%;
+  }
 }

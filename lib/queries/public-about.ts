@@ -1,6 +1,7 @@
 import 'server-only'
 import { getPrisma } from '@/lib/db'
 import { isAboutIconKey } from '@/lib/about-icons'
+import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
 import {
   ABOUT_DEFAULTS,
   ABOUT_PAGE_ID,
@@ -51,9 +52,11 @@ function asAboutItems(v: unknown, fallback: AboutListItem[]): AboutListItem[] {
 export async function getPublicAbout(): Promise<PublicAboutContent> {
   try {
     const prisma = getPrisma()
-    const row = await prisma.aboutPage.findUnique({
-      where: { id: ABOUT_PAGE_ID },
-    })
+    const row = await withPublicQueryTimeout(
+      prisma.aboutPage.findUnique({
+        where: { id: ABOUT_PAGE_ID },
+      }),
+    )
     if (!row) return ABOUT_DEFAULTS
 
     return {

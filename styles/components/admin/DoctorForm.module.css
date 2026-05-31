@@ -239,7 +239,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--s2);
-  background: rgba(45, 41, 38, 0.6);
+  background: rgba(46, 74, 112, 0.6);
   color: var(--surface);
   font-family: var(--f-body);
   font-size: 13px;

@@ -6,13 +6,13 @@
 }
 
 .panel {
-  background:
-    linear-gradient(180deg, rgba(251, 244, 243, 0.24), rgba(255, 255, 255, 0) 46%),
-    var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  padding: var(--s8);
-  box-shadow: var(--shadow-xs);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line2);
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  padding: var(--s6) 0;
+  box-shadow: none;
 }
 
 .stack {
@@ -36,16 +36,18 @@
   display: flex;
   gap: var(--s3);
   align-items: flex-start;
-  padding: var(--s4);
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  padding: var(--s4) 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  box-shadow: none;
 }
 
 .listIcon {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-sm);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -53,6 +55,8 @@
   background: var(--rose-s);
   color: var(--rose-d);
   font-size: 20px;
+  border: 1px solid rgba(46, 74, 112, 0.10);
+  box-shadow: 0 8px 18px -14px rgba(207, 138, 64, 0.40);
 }
 
 .listTitle {
@@ -71,35 +75,34 @@
 
 .articleGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--s5);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s4);
 }
 
 .articleCard {
-  background:
-    linear-gradient(180deg, rgba(251, 244, 243, 0.18), rgba(255, 255, 255, 0) 42%),
-    var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  overflow: hidden;
+  background: transparent;
+  border: 0;
+  border-radius: var(--card-radius);
+  overflow: visible;
   display: flex;
   flex-direction: column;
+  box-shadow: none;
   transition:
-    transform var(--dur-base) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out),
-    border-color var(--dur-base) var(--ease-out);
+    transform var(--dur-base) var(--ease-out);
 }
 
 .articleCard:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--rose-l);
+  transform: none;
+  box-shadow: none;
 }
 
 .articleImage {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  border-radius: var(--card-radius);
+  border: 1px solid rgba(46, 74, 112, 0.10);
+  box-shadow: 0 12px 26px -24px rgba(46, 74, 112, 0.38);
 }
 
 .articleImage img {
@@ -107,7 +110,7 @@
 }
 
 .articleBody {
-  padding: var(--s6);
+  padding: var(--s5) 0 0;
   display: flex;
   flex-direction: column;
   gap: var(--s3);
@@ -126,17 +129,22 @@
 
 .articleTitle {
   font-family: var(--f-heading);
-  font-size: 26px;
+  font-size: 25px;
   font-weight: 700;
   color: var(--ink);
   line-height: 1.12;
   letter-spacing: 0;
+  overflow-wrap: break-word;
 }
 
 .articleDesc {
   font-size: 14px;
   line-height: 1.7;
   color: var(--ink3);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
 }
 
 .articleFooter {
@@ -233,13 +241,25 @@
 
 .profilePhoto {
   min-height: 420px;
-  border-radius: var(--r-md);
+  border-radius: var(--card-radius);
   overflow: hidden;
-  background: linear-gradient(160deg, var(--rose-ss), var(--rose-l));
+  background: var(--rose);
   position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  isolation: isolate;
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 rgba(46, 74, 112, 0.16);
+}
+
+.profilePhoto::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 55% 0;
+  background: rgba(240, 242, 242, 0.26);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .profilePhotoLabel {
@@ -247,8 +267,8 @@
   margin: var(--s5);
   padding: var(--s2) var(--s3);
   border-radius: var(--r-xs);
-  color: var(--bg);
-  background: rgba(45, 41, 38, 0.55);
+  color: var(--surface);
+  background: var(--ink);
   font-size: 11px;
   letter-spacing: 0.06em;
   font-weight: 700;
@@ -263,9 +283,10 @@
 .scheduleChip {
   min-width: 96px;
   padding: var(--s3) var(--s4);
-  background: var(--sage-s);
-  border: 1px solid var(--sage-l);
-  border-radius: var(--r-sm);
+  background: var(--sage);
+  border: 1px solid var(--ink);
+  border-radius: var(--card-radius);
+  box-shadow: none;
 }
 
 .scheduleDay {
@@ -293,13 +314,13 @@
 
 .mapPanel {
   min-height: 480px;
-  border-radius: var(--r-md);
+  border-radius: var(--card-radius);
   overflow: hidden;
-  background:
-    linear-gradient(135deg, rgba(200, 147, 138, 0.16), rgba(143, 166, 139, 0.24)),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.14)),
-    var(--surface2);
-  border: 1px solid var(--line);
+  background: var(--surface);
+  border: 0;
+  border-top: 1px solid var(--line2);
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -308,12 +329,13 @@
 
 .mapEmbedPanel {
   min-height: 480px;
-  border-radius: var(--r-md);
+  border-radius: var(--card-radius);
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 2px solid var(--ink);
   display: flex;
   flex-direction: column;
   background: var(--surface);
+  box-shadow: none;
 }
 
 .mapEmbedFrame {
@@ -389,7 +411,7 @@
 
 @media (max-width: 640px) {
   .panel {
-    padding: var(--s6);
+    padding: var(--s5) 0;
   }
 
   .mapPanel {

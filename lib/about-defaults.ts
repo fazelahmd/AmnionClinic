@@ -34,15 +34,15 @@ export interface PublicAboutContent {
 
 export const ABOUT_DEFAULTS: PublicAboutContent = {
   heroEyebrow: 'Tentang Amnion Clinic',
-  heroTitleLine1: 'Klinik dengan',
-  heroTitleLine2: 'pintu yang',
-  heroTitleAccent: 'terbuka.',
+  heroTitleLine1: 'Asuhan medis',
+  heroTitleLine2: 'dengan empati',
+  heroTitleAccent: 'tulus.',
   heroDesc:
-    'Sejak 2019, Amnion Clinic mendampingi keluarga di Bintaro melewati fase ibu hamil, melahirkan, membesarkan anak, hingga merawat diri sendiri — semua dalam satu tempat yang terasa seperti rumah.',
+    'Amnion Clinic hadir di Bintaro Sektor 9 untuk mendampingi ibu, anak, dan keluarga dengan standar medis berbasis bukti klinis serta pendekatan yang lebih personal.',
   trustStats: [
     { value: '2019', label: 'Berdiri di Bintaro' },
     { value: '12', label: 'Spesialis & terapis' },
-    { value: '15K+', label: 'Keluarga dilayani' },
+    { value: 'Sektor 9', label: 'Bintaro' },
   ],
   philosophyEyebrow: 'Filosofi Kami',
   philosophyTitleLine1: 'Klinik personal,',

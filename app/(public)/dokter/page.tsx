@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import { ArrowRight, CalendarCheck } from '@phosphor-icons/react/dist/ssr'
 import { Hero } from '@/components/public/Hero'
+import { ContentTitle } from '@/components/public/ContentTitle'
 import { SectionHeader } from '@/components/public/SectionHeader'
 import { DoctorCard, DoctorGrid } from '@/components/public/DoctorCard'
 import { Button } from '@/components/ui/Button'
+import { getPublicContent } from '@/lib/queries/public-content'
 import { getPublicDoctors } from '@/lib/queries/public-doctors'
 
 export const revalidate = 300
@@ -15,23 +17,21 @@ export const metadata: Metadata = {
 }
 
 export default async function DokterPage() {
-  const doctors = await getPublicDoctors()
+  const [content, doctors] = await Promise.all([
+    getPublicContent(),
+    getPublicDoctors(),
+  ])
+  const dokter = content.dokter
   return (
     <>
       <Hero
         background={{
-          src: '/images/nature-view-room.webp',
-          alt: 'Ruang konsultasi Amnion Clinic',
+          src: dokter.hero.backgroundSrc,
+          alt: dokter.hero.backgroundAlt,
         }}
-        eyebrow="Tim Dokter & Terapis"
-        title={
-          <>
-            Pilih spesialis
-            <br />
-            yang sesuai.
-          </>
-        }
-        desc="Dokter kandungan, dokter anak, psikolog, konselor laktasi, dan terapis keluarga dalam satu klinik."
+        eyebrow={dokter.hero.eyebrow}
+        title={<ContentTitle lines={dokter.hero.titleLines} accent={dokter.hero.accent} />}
+        desc={dokter.hero.desc}
         primaryCta={{
           href: '/booking',
           label: 'Buat Janji',
@@ -53,18 +53,12 @@ export default async function DokterPage() {
         <div className="container">
           <SectionHeader
             layout="between"
-            eyebrow="Daftar Tim"
-            title={
-              <>
-                Dokter, psikolog,
-                <br />
-                dan terapis.
-              </>
-            }
-            desc="Jadwal dapat berubah mengikuti ketersediaan dokter. Admin akan mengonfirmasi slot final setelah Anda mengirim booking."
+            eyebrow={dokter.listHeader.eyebrow}
+            title={<ContentTitle lines={dokter.listHeader.titleLines} />}
+            desc={dokter.listHeader.desc}
             action={
               <Button href="/booking" variant="secondary">
-                Booking Sekarang
+                {dokter.bookingButtonLabel}
                 <CalendarCheck weight="regular" />
               </Button>
             }

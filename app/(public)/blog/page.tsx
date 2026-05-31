@@ -2,10 +2,13 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { ArrowRight, BookOpenText, CalendarCheck } from '@phosphor-icons/react/dist/ssr'
 import { Hero } from '@/components/public/Hero'
+import { ContentTitle } from '@/components/public/ContentTitle'
 import { SectionHeader } from '@/components/public/SectionHeader'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { getPublicArticles } from '@/lib/queries/public-articles'
+import { getPublicContent } from '@/lib/queries/public-content'
+import styles from '@/styles/components/Blog.module.css'
 import pageStyles from '@/styles/components/PublicPage.module.css'
 
 export const metadata: Metadata = {
@@ -25,24 +28,22 @@ function formatDate(date: string) {
 }
 
 export default async function BlogPage() {
-  const articles = await getPublicArticles()
+  const [content, articles] = await Promise.all([
+    getPublicContent(),
+    getPublicArticles(),
+  ])
+  const blog = content.blog
 
   return (
     <>
       <Hero
         background={{
-          src: '/images/nature-view-room.webp',
-          alt: 'Ruang konsultasi dengan pemandangan hijau Amnion Clinic',
+          src: blog.hero.backgroundSrc,
+          alt: blog.hero.backgroundAlt,
         }}
-        eyebrow="Blog & Edukasi"
-        title={
-          <>
-            Baca dulu,
-            <br />
-            lalu konsultasi.
-          </>
-        }
-        desc="Artikel ringan untuk memahami layanan, persiapan kunjungan, dan kelas yang tersedia."
+        eyebrow={blog.hero.eyebrow}
+        title={<ContentTitle lines={blog.hero.titleLines} accent={blog.hero.accent} />}
+        desc={blog.hero.desc}
         primaryCta={{
           href: '#artikel',
           label: 'Lihat Artikel',
@@ -64,29 +65,15 @@ export default async function BlogPage() {
         <div className="container">
           <SectionHeader
             layout="between"
-            eyebrow="Artikel Terbaru"
-            title={
-              <>
-                Edukasi singkat
-                <br />
-                untuk keluarga.
-              </>
-            }
-            desc="Konten di sini bersifat edukatif dan tidak menggantikan konsultasi langsung dengan dokter atau tenaga kesehatan."
+            eyebrow={blog.listHeader.eyebrow}
+            title={<ContentTitle lines={blog.listHeader.titleLines} />}
+            desc={blog.listHeader.desc}
           />
 
           {articles.length === 0 ? (
-            <p
-              style={{
-                textAlign: 'center',
-                color: 'var(--ink3)',
-                fontFamily: 'var(--f-body)',
-                fontSize: 14,
-                marginTop: 'var(--s6)',
-              }}
-            >
-              Belum ada artikel yang dipublikasikan. Tunggu update terbaru ya.
-            </p>
+            <div className={styles.emptyState}>
+              {blog.emptyText}
+            </div>
           ) : (
             <div className={pageStyles.articleGrid}>
               {articles.map((article) => (
@@ -109,7 +96,7 @@ export default async function BlogPage() {
                     <p className={pageStyles.articleDesc}>{article.excerpt}</p>
                     <div className={pageStyles.articleFooter}>
                       <Button href={`/blog/${article.slug}`} variant="secondary" size="sm">
-                        Baca Artikel
+                        {blog.articleButtonLabel}
                         <ArrowRight weight="regular" />
                       </Button>
                     </div>

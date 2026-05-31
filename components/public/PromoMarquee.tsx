@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import styles from '@/styles/components/PromoCarousel.module.css'
 
 interface PromoMarqueeProps {
@@ -11,7 +11,6 @@ interface PromoMarqueeProps {
 
 export function PromoMarquee({ children, pxPerSec = 35 }: PromoMarqueeProps) {
   const trackRef = useRef<HTMLDivElement>(null)
-  const [stickyPaused, setStickyPaused] = useState(false)
 
   // Measure exact half-track width (= one set) and set CSS vars for animation.
   useEffect(() => {
@@ -42,11 +41,7 @@ export function PromoMarquee({ children, pxPerSec = 35 }: PromoMarqueeProps) {
   }, [pxPerSec, children])
 
   return (
-    <div
-      className={`${styles.marquee} ${stickyPaused ? styles.marqueePaused : ''}`}
-      onClick={() => setStickyPaused(true)}
-      onTouchStart={() => setStickyPaused(true)}
-    >
+    <div className={styles.marquee}>
       <div ref={trackRef} className={styles.marqueeTrack}>
         {children}
       </div>

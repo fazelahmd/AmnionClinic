@@ -2,10 +2,13 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, CalendarCheck } from '@phosphor-icons/react/dist/ssr'
 import { Hero } from '@/components/public/Hero'
+import { ContentTitle } from '@/components/public/ContentTitle'
 import { SectionHeader } from '@/components/public/SectionHeader'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { getPublicArticleBySlug } from '@/lib/queries/public-articles'
+import { getPublicContent } from '@/lib/queries/public-content'
+import styles from '@/styles/components/Blog.module.css'
 import pageStyles from '@/styles/components/PublicPage.module.css'
 
 export const revalidate = 300
@@ -33,13 +36,20 @@ function formatDate(date: string) {
 }
 
 export default async function BlogDetailPage({ params }: { params: { slug: string } }) {
-  const article = await getPublicArticleBySlug(params.slug)
+  const [content, article] = await Promise.all([
+    getPublicContent(),
+    getPublicArticleBySlug(params.slug),
+  ])
   if (!article) notFound()
+  const blog = content.blog
 
   return (
     <>
       <Hero
-        background={{ src: article.coverUrl, alt: article.coverAlt }}
+        background={{
+          src: blog.detailBackgroundSrc,
+          alt: blog.detailBackgroundAlt,
+        }}
         eyebrow={article.category}
         title={<>{article.title}</>}
         desc={article.excerpt}
@@ -79,23 +89,18 @@ export default async function BlogDetailPage({ params }: { params: { slug: strin
 
             <aside className={pageStyles.panel}>
               <SectionHeader
-                eyebrow="Butuh Arahan?"
-                title={
-                  <>
-                    Konsultasikan
-                    <br />
-                    langsung.
-                  </>
-                }
-                desc="Artikel membantu sebagai pengantar, tetapi keputusan klinis tetap perlu disesuaikan dengan kondisi pasien."
+                className={styles.detailAsideHeader}
+                eyebrow={blog.detailAsideHeader.eyebrow}
+                title={<ContentTitle lines={blog.detailAsideHeader.titleLines} />}
+                desc={blog.detailAsideHeader.desc}
               />
               <div className={pageStyles.ctaRow}>
-                <Button href="/booking" variant="primary" size="lg" full>
+                <Button href="/booking" variant="primary" size="md" full>
                   <CalendarCheck weight="regular" />
-                  Buat Janji
+                  {blog.detailPrimaryLabel}
                 </Button>
-                <Button href="/blog" variant="secondary" size="lg" full>
-                  Artikel Lainnya
+                <Button href="/blog" variant="secondary" size="md" full>
+                  {blog.detailSecondaryLabel}
                 </Button>
               </div>
             </aside>

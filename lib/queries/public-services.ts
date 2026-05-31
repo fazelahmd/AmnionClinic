@@ -1,5 +1,6 @@
 import 'server-only'
 import { getPrisma } from '@/lib/db'
+import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
 
 export interface PublicServiceOverride {
   slug: string
@@ -39,18 +40,20 @@ function toPublic(row: DbService): PublicServiceOverride {
 export async function getPublicServiceBySlug(slug: string): Promise<PublicServiceOverride | null> {
   try {
     const prisma = getPrisma()
-    const row = await prisma.service.findUnique({
-      where: { slug },
-      select: {
-        slug: true,
-        pilar: true,
-        title: true,
-        description: true,
-        content: true,
-        iconName: true,
-        isActive: true,
-      },
-    })
+    const row = await withPublicQueryTimeout(
+      prisma.service.findUnique({
+        where: { slug },
+        select: {
+          slug: true,
+          pilar: true,
+          title: true,
+          description: true,
+          content: true,
+          iconName: true,
+          isActive: true,
+        },
+      }),
+    )
     if (!row || !row.isActive) return null
     return toPublic(row)
   } catch {

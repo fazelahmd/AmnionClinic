@@ -7,10 +7,13 @@ import {
   UsersThree,
 } from '@phosphor-icons/react/dist/ssr'
 import { Hero } from '@/components/public/Hero'
+import { ContentTitle } from '@/components/public/ContentTitle'
 import { SectionHeader } from '@/components/public/SectionHeader'
 import { PillarCard, PillarGrid } from '@/components/public/PillarCard'
 import { Button } from '@/components/ui/Button'
 import { SERVICES } from '@/lib/data/services'
+import { getPublicContent } from '@/lib/queries/public-content'
+import styles from '@/styles/components/Layanan.module.css'
 
 export const metadata: Metadata = {
   title: 'Layanan — 3 Pilar Mother, Child & Wellness',
@@ -30,25 +33,20 @@ const PILLAR_NUMBER: Record<string, string> = {
   beauty: '03',
 }
 
-export default function LayananIndexPage() {
+export default async function LayananIndexPage() {
+  const content = await getPublicContent()
+  const layanan = content.layanan
+
   return (
     <>
       <Hero
         background={{
-          src: '/images/hero-main.webp',
-          alt: 'Front desk dan resepsionis Amnion Clinic',
+          src: layanan.hero.backgroundSrc,
+          alt: layanan.hero.backgroundAlt,
         }}
-        eyebrow="Layanan · 3 Pilar"
-        title={
-          <>
-            Satu klinik,
-            <br />
-            tiga pilar yang
-            <br />
-            <span className="accent">terkurasi.</span>
-          </>
-        }
-        desc="Tiga pilar layanan yang dirancang untuk perjalanan ibu, anak, dan perawatan diri yang aman."
+        eyebrow={layanan.hero.eyebrow}
+        title={<ContentTitle lines={layanan.hero.titleLines} accent={layanan.hero.accent} />}
+        desc={layanan.hero.desc}
         primaryCta={{
           href: '/booking',
           label: 'Jadwalkan Konsultasi',
@@ -59,41 +57,31 @@ export default function LayananIndexPage() {
           label: 'Jelajahi Pilar',
           icon: <ArrowRight weight="regular" />,
         }}
-        trust={[
-          { value: '15K+', label: 'Keluarga dilayani' },
-          { value: '12', label: 'Spesialis & terapis' },
-          { value: '3', label: 'Pilar layanan terkurasi' },
-        ]}
       />
 
       <section className="section" id="pilar">
         <div className="container">
           <SectionHeader
             layout="center"
-            eyebrow="Tiga Pilar Layanan"
-            title={
-              <>
-                Dari pra-kehamilan hingga
-                <br />
-                perawatan diri.
-              </>
-            }
-            desc="Klik salah satu pilar untuk melihat detail sub-layanan, fasilitas, dan tim dokter di setiap pilarnya."
+            eyebrow={layanan.pillarsHeader.eyebrow}
+            title={<ContentTitle lines={layanan.pillarsHeader.titleLines} />}
+            desc={layanan.pillarsHeader.desc}
           />
 
           <PillarGrid>
             {(['kehamilan', 'anak', 'beauty'] as const).map((slug) => {
               const s = SERVICES[slug]
+              const summary = layanan.pillarSummaries[slug]
               return (
                 <PillarCard
                   key={slug}
                   number={PILLAR_NUMBER[slug]}
                   tone={s.tone}
-                  badge={s.pilarBadge}
-                  title={s.shortName}
-                  description={s.heroDesc}
-                  items={s.subServices.slice(0, 4).map((sub) => sub.title)}
-                  linkLabel={`Lihat layanan ${slug === 'beauty' ? 'beauty' : slug}`}
+                  badge={summary.badge}
+                  title={summary.title}
+                  description={summary.description}
+                  items={summary.items}
+                  linkLabel={summary.linkLabel}
                   href={`/layanan/${slug}`}
                   icon={PILLAR_ICONS[slug]}
                 />
@@ -109,31 +97,17 @@ export default function LayananIndexPage() {
           <SectionHeader
             ivory
             layout="center"
-            eyebrow="Tidak yakin pilar mana?"
-            title={
-              <>
-                Tim kami siap
-                <br />
-                bantu memilih.
-              </>
-            }
-            desc="Hubungi WhatsApp Amnion — staf klinik akan mengarahkan ke layanan dan dokter yang paling sesuai dengan kebutuhanmu."
+            eyebrow={layanan.cta.eyebrow}
+            title={<ContentTitle lines={layanan.cta.titleLines} />}
+            desc={layanan.cta.desc}
           />
-          <div
-            style={{
-              display: 'flex',
-              gap: 'var(--s3)',
-              justifyContent: 'center',
-              flexWrap: 'wrap',
-              marginTop: 'var(--s5)',
-            }}
-          >
-            <Button href="/booking" variant="ivory-solid" size="lg">
+          <div className={styles.ctaActions}>
+            <Button href="/booking" variant="ivory-solid" size="md">
               <CalendarCheck weight="regular" />
-              Buat Janji
+              {layanan.cta.primaryLabel}
             </Button>
-            <Button href="/kontak" variant="ivory" size="lg">
-              Hubungi Klinik
+            <Button href="/kontak" variant="ivory" size="md">
+              {layanan.cta.secondaryLabel}
               <ArrowRight weight="regular" />
             </Button>
           </div>

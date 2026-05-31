@@ -1,5 +1,6 @@
 import 'server-only'
 import { getPrisma } from '@/lib/db'
+import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
 import { getInitials } from '@/lib/utils'
 
 export type TestimonialTone = 'rose' | 'sage' | 'champagne'
@@ -58,19 +59,21 @@ export async function getPublicTestimonials(options: Options = {}): Promise<Publ
   const limit = options.limit
   try {
     const prisma = getPrisma()
-    const rows = await prisma.testimonial.findMany({
-      where: { isPublished: true },
-      orderBy: [{ displayOrder: 'asc' }, { createdAt: 'desc' }],
-      take: limit,
-      select: {
-        id: true,
-        name: true,
-        role: true,
-        content: true,
-        rating: true,
-        avatarInitials: true,
-      },
-    })
+    const rows = await withPublicQueryTimeout(
+      prisma.testimonial.findMany({
+        where: { isPublished: true },
+        orderBy: [{ displayOrder: 'asc' }, { createdAt: 'desc' }],
+        take: limit,
+        select: {
+          id: true,
+          name: true,
+          role: true,
+          content: true,
+          rating: true,
+          avatarInitials: true,
+        },
+      }),
+    )
     if (rows.length === 0) {
       return limit ? STATIC_FALLBACK.slice(0, limit) : STATIC_FALLBACK
     }

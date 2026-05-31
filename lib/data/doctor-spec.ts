@@ -13,6 +13,7 @@ export interface SpecConfig {
   bgClass:
     | 'specObgyn'
     | 'specLaktasi'
+    | 'specDokterUmum'
     | 'specDokterAnak'
     | 'specPsikolog'
     | 'specEstetika'
@@ -46,6 +47,15 @@ export const SPEC_CONFIG: Record<SpecType, SpecConfig> = {
     bgClass: 'specLaktasi',
     tone: 'rose',
     hint: 'Bidan, konselor laktasi, instruktur senam hamil',
+  },
+  DOKTER_UMUM: {
+    label: 'Dokter Umum',
+    pilar: 'ANAK',
+    suggestedTitle: 'dr.',
+    bgFile: 'dokter-anak.webp',
+    bgClass: 'specDokterUmum',
+    tone: 'sage',
+    hint: 'Dokter umum untuk konsultasi kesehatan keluarga dan pemeriksaan dasar',
   },
   DOKTER_ANAK: {
     label: 'Dokter Anak (Sp.A)',
@@ -88,6 +98,7 @@ export const SPEC_CONFIG: Record<SpecType, SpecConfig> = {
 export const SPEC_TYPES: SpecType[] = [
   'OBGYN',
   'LAKTASI_BIDAN',
+  'DOKTER_UMUM',
   'DOKTER_ANAK',
   'PSIKOLOG_TERAPIS',
   'ESTETIKA_DERMATO',

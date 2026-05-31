@@ -43,9 +43,9 @@
   flex: 0 0 auto;
 }
 
-.avRose      { background: linear-gradient(135deg, var(--rose), var(--rose-d)); }
-.avSage      { background: linear-gradient(135deg, var(--sage), var(--sage-d)); }
-.avChampagne { background: linear-gradient(135deg, var(--champagne), var(--champagne-d)); }
+.avRose      { background: var(--rose); color: var(--surface); }
+.avSage      { background: var(--sage); color: var(--ink); }
+.avChampagne { background: var(--champagne); color: var(--ink); }
 
 .identity {
   display: flex;

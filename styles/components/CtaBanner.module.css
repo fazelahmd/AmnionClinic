@@ -1,0 +1,69 @@
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s6);
+  padding: var(--s10);
+  overflow: hidden;
+  background: var(--forest);
+  border: 0;
+  border-radius: var(--card-radius);
+  color: var(--ivory);
+  box-shadow:
+    12px 12px 0 var(--rose);
+}
+
+.banner::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--rose);
+  pointer-events: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  max-width: 680px;
+}
+
+.title {
+  font-family: var(--f-heading);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--ivory);
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+
+.desc {
+  font-size: 16px;
+  color: rgba(250, 246, 241, 0.78);
+  line-height: 1.7;
+}
+
+.actions {
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .banner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: var(--s8) var(--s5);
+    box-shadow: 8px 8px 0 var(--rose);
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+  }
+}

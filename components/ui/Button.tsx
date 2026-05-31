@@ -78,6 +78,8 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
     className,
   )
 
+  const label = <span className={styles.label}>{children}</span>
+
   if ('href' in props && props.href) {
     const { href, ...anchorRest } = rest as AnchorHTMLAttributes<HTMLAnchorElement>
     const isExternal = /^(https?:)?\/\//.test(href ?? '') || href?.startsWith('mailto:') || href?.startsWith('tel:')
@@ -90,7 +92,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
           className={classes}
           {...anchorRest}
         >
-          {children}
+          {label}
         </a>
       )
     }
@@ -102,7 +104,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
         className={classes}
         {...anchorRest}
       >
-        {children}
+        {label}
       </Link>
     )
   }
@@ -113,7 +115,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
       className={classes}
       {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
     >
-      {children}
+      {label}
     </button>
   )
 })

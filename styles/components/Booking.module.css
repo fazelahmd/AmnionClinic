@@ -1,0 +1,57 @@
+.stepGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s3);
+}
+
+.stepItem {
+  display: flex;
+  gap: var(--s3);
+  align-items: flex-start;
+  padding: var(--s4) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.stepIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--rose-ss);
+  color: var(--rose-d);
+  font-size: 18px;
+  border: 1px solid var(--rose-s);
+}
+
+.stepTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.stepDesc {
+  font-size: 13px;
+  color: var(--ink3);
+  line-height: 1.6;
+  margin-top: var(--s1);
+}
+
+@media (max-width: 1024px) {
+  .stepGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .stepGrid {
+    grid-template-columns: 1fr;
+  }
+}

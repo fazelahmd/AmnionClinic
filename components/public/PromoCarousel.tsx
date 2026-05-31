@@ -1,12 +1,13 @@
 import {
   CalendarBlank,
-  Megaphone,
   WhatsappLogo,
 } from '@phosphor-icons/react/dist/ssr'
+import { ContentTitle } from '@/components/public/ContentTitle'
 import { SectionHeader } from '@/components/public/SectionHeader'
 import { Button } from '@/components/ui/Button'
-import { whatsappUrl } from '@/lib/utils'
 import type { PublicPromo } from '@/lib/queries/public-promos'
+import type { SectionContent } from '@/lib/public-content/defaults'
+import { whatsappUrl } from '@/lib/utils'
 import { PromoMarquee } from './PromoMarquee'
 import { PromoPhotoSlider } from './PromoPhotoSlider'
 import styles from '@/styles/components/PromoCarousel.module.css'
@@ -14,6 +15,7 @@ import styles from '@/styles/components/PromoCarousel.module.css'
 interface PromoCarouselProps {
   promos: PublicPromo[]
   waNumber: string
+  header?: SectionContent
 }
 
 function formatEventDate(date: Date | null): string | null {
@@ -35,19 +37,17 @@ interface PromoCardProps {
 function PromoCard({ promo, waNumber, keyPrefix, duplicate }: PromoCardProps) {
   const eventLabel = formatEventDate(promo.eventDate)
   const href = whatsappUrl(waNumber, promo.waMessage)
+
   return (
     <article
       key={`${keyPrefix}-${promo.id}`}
       className={styles.card}
       role={duplicate ? undefined : 'listitem'}
       aria-hidden={duplicate ? true : undefined}
+      aria-label={duplicate ? undefined : promo.title}
     >
       <div className={styles.photoWrap}>
         <PromoPhotoSlider photos={promo.photos} alt={promo.title} />
-        <div className={styles.photoBadge} aria-hidden>
-          <Megaphone weight="regular" />
-          Promo
-        </div>
       </div>
 
       <div className={styles.body}>
@@ -64,8 +64,8 @@ function PromoCard({ promo, waNumber, keyPrefix, duplicate }: PromoCardProps) {
         <div className={styles.footer}>
           <Button
             href={href}
-            variant="whatsapp"
-            size="md"
+            variant="primary"
+            size="sm"
             target="_blank"
             rel="noopener noreferrer"
             full
@@ -80,23 +80,23 @@ function PromoCard({ promo, waNumber, keyPrefix, duplicate }: PromoCardProps) {
   )
 }
 
-export function PromoCarousel({ promos, waNumber }: PromoCarouselProps) {
+const DEFAULT_HEADER: SectionContent = {
+  eyebrow: 'Promo & Pengumuman',
+  titleLines: ['Kabar terbaru', 'dari klinik.'],
+  desc: 'Acara, kelas, dan penawaran spesial — kartu berjalan otomatis, klik untuk berhenti dan daftar via WhatsApp.',
+}
+
+export function PromoCarousel({ promos, waNumber, header = DEFAULT_HEADER }: PromoCarouselProps) {
   if (promos.length === 0) return null
 
   return (
-    <section className="section" id="promo" aria-labelledby="promo-heading">
+    <section className="section section-bleed" id="promo" aria-labelledby="promo-heading">
       <div className="container">
         <SectionHeader
           layout="between"
-          eyebrow="Promo & Pengumuman"
-          title={
-            <>
-              Kabar terbaru
-              <br />
-              dari klinik.
-            </>
-          }
-          desc="Acara, kelas, dan penawaran spesial — kartu berjalan otomatis, klik untuk berhenti dan daftar via WhatsApp."
+          eyebrow={header.eyebrow}
+          title={<ContentTitle lines={header.titleLines} />}
+          desc={header.desc}
         />
       </div>
 

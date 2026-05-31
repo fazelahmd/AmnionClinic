@@ -1,12 +1,13 @@
 import 'server-only'
 import { getPrisma } from '@/lib/db'
 import { CLASSES as STATIC_CLASSES, type ClassItem } from '@/lib/data/classes'
+import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
 import type { ClassCardData } from '@/components/public/ClassCard'
 
 export interface PublicClass extends Omit<ClassCardData, 'imageIcon'> {
   /** Phosphor icon name (resolved by ClassIcon component). */
   imageIcon: ClassItem['imageIcon']
-  /** Foto cover (kalau diisi admin). UI saat ini belum render — disediakan untuk masa depan. */
+  /** Foto cover kelas. */
   photoUrl: string | null
   /** Kelas berulang vs sesi spesifik (heuristik dari static fallback). */
   recurring: boolean
@@ -35,6 +36,15 @@ interface DbClass {
 const STATIC_BY_ID: Record<string, ClassItem> = Object.fromEntries(
   STATIC_CLASSES.map((c) => [c.id, c]),
 )
+
+const CLASS_PHOTO_BY_ID: Record<string, string> = {
+  'prenatal-yoga': '/images/yoga-class.webp',
+  'senam-hamil': '/images/yoga-class.webp',
+  'workshop-mpasi': '/images/child-lounge.webp',
+  'workshop-newborn': '/images/child-room-full-view.webp',
+  'kelas-laktasi': '/images/lounge2.webp',
+  'live-adhd-parenting': '/images/pediatric-room.webp',
+}
 
 function quotaLabel(quota: number, registered: number): number | string {
   if (quota <= 0) return 'Tanpa batas'
@@ -65,7 +75,7 @@ function dbToPublic(c: DbClass): PublicClass {
     priceOld: c.priceOld,
     imageLabel,
     imageIcon,
-    photoUrl: c.photoUrl,
+    photoUrl: c.photoUrl ?? CLASS_PHOTO_BY_ID[c.id] ?? null,
     recurring,
   }
 }
@@ -84,7 +94,7 @@ function staticFallback(): PublicClass[] {
     priceOld: c.priceOld ?? null,
     imageLabel: c.imageLabel,
     imageIcon: c.imageIcon,
-    photoUrl: null,
+    photoUrl: CLASS_PHOTO_BY_ID[c.id] ?? null,
     recurring: c.recurring,
   }))
 }
@@ -92,24 +102,26 @@ function staticFallback(): PublicClass[] {
 export async function getPublicClasses(): Promise<PublicClass[]> {
   try {
     const prisma = getPrisma()
-    const rows = await prisma.class.findMany({
-      where: { isActive: true },
-      orderBy: [{ nextSession: 'asc' }, { updatedAt: 'desc' }],
-      select: {
-        id: true,
-        title: true,
-        description: true,
-        scheduleDay: true,
-        scheduleTime: true,
-        price: true,
-        priceOld: true,
-        quota: true,
-        registeredCount: true,
-        isActive: true,
-        nextSession: true,
-        photoUrl: true,
-      },
-    })
+    const rows = await withPublicQueryTimeout(
+      prisma.class.findMany({
+        where: { isActive: true },
+        orderBy: [{ nextSession: 'asc' }, { updatedAt: 'desc' }],
+        select: {
+          id: true,
+          title: true,
+          description: true,
+          scheduleDay: true,
+          scheduleTime: true,
+          price: true,
+          priceOld: true,
+          quota: true,
+          registeredCount: true,
+          isActive: true,
+          nextSession: true,
+          photoUrl: true,
+        },
+      }),
+    )
     if (rows.length === 0) return staticFallback()
     return rows.map(dbToPublic)
   } catch {

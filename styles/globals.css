@@ -5,75 +5,87 @@
    ============================================================ */
 
 :root {
-  /* Brand — Primary (Rose) */
-  --rose:        #C8938A;
-  --rose-d:      #A8736A;
-  --rose-l:      #DEB8B3;
-  --rose-s:      #F5EAE8;
-  --rose-ss:     #FBF4F3;
+  /* Brand — Primary (Dusty Rose) */
+  --rose:        #C4918A;
+  --rose-d:      #A06B64;
+  --rose-l:      #D4A9A3;
+  --rose-s:      #FAF0EE;
+  --rose-ss:     #FDF7F6;
 
-  /* Brand — Secondary (Sage) */
-  --sage:        #8FA68B;
-  --sage-d:      #6F8A6B;
-  --sage-l:      #B8CDB5;
-  --sage-s:      #EBF1EA;
+  /* Brand — Secondary (Forest Green) */
+  --forest:      #2D4A3E;
+  --forest-l:    #3D6354;
+  --forest-s:    #E8F0EC;
 
-  /* Brand — Accent (Champagne) */
-  --champagne:   #C4A882;
-  --champagne-d: #A48A64;
-  --champagne-l: #DDD0BC;
-  --champagne-s: #F5EFE6;
+  /* Brand — Accent (Sage) */
+  --sage:        #6B8F71;
+  --sage-d:      #2D4A3E;
+  --sage-l:      #8FB396;
+  --sage-s:      #EDF4EE;
+
+  /* Brand — Accent (Champagne / Warm Gold) */
+  --champagne:   #C8A96E;
+  --champagne-d: #2D4A3E;
+  --champagne-l: #D9C291;
+  --champagne-s: #FAF6EE;
 
   /* Gold — from logo */
-  --gold:        #C4922A;
-  --gold-l:      #DDB85A;
-  --gold-s:      #FBF3E2;
+  --gold:        #C8A96E;
+  --gold-l:      #D9C291;
+  --gold-s:      #FAF6EE;
 
   /* Ink — text */
-  --ink:         #2D2926;
-  --ink2:        #4A3F3A;
-  --ink3:        #6B5E58;
-  --ink4:        #9A8D88;
-  --ink5:        #C4BAB7;
+  --ink:         #2D4A3E;
+  --ink2:        #3D5A4E;
+  --ink3:        #5A7A6E;
+  --ink4:        #7A9A8E;
+  --ink5:        #9AB4A8;
 
   /* Surfaces */
-  --bg:          #FAF8F5;
-  --bg2:         #F2EDE8;
-  --bg3:         #EDE5DE;
+  --bg:          #FAF6F1;
+  --bg2:         #F2EDE6;
+  --bg3:         #2D4A3E;
+  --ivory:       #FAF6F1;
   --surface:     #FFFFFF;
-  --surface2:    #FBF9F7;
+  --surface2:    #F5F0EA;
 
   /* Borders */
-  --line:        #E8E0DC;
-  --line2:       #D4C8C3;
+  --line:        rgba(45, 74, 62, 0.12);
+  --line2:       rgba(45, 74, 62, 0.20);
 
   /* Semantic */
-  --success:     #6A9E73;
-  --success-d:   #4E7D57;
-  --success-s:   #E8F4EA;
-  --warning:     #C4A340;
-  --warning-d:   #9E8030;
-  --warning-s:   #FBF3D8;
-  --danger:      #C8635A;
-  --danger-d:    #A84840;
-  --danger-s:    #FAE8E7;
+  --success:     #6B8F71;
+  --success-d:   #2D4A3E;
+  --success-s:   #EDF4EE;
+  --warning:     #C8A96E;
+  --warning-d:   #2D4A3E;
+  --warning-s:   #FAF6EE;
+  --danger:      #C4918A;
+  --danger-d:    #8B5E58;
+  --danger-s:    #FAF0EE;
 
   /* Radius */
-  --r-xs:   4px;
-  --r-sm:   8px;
-  --r-md:   12px;
-  --r-lg:   16px;
-  --r-xl:   24px;
-  --r-2xl:  40px;
+  --r-xs:   5px;
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   12px;
+  --r-xl:   14px;
+  --r-2xl:  16px;
   --r-pill: 999px;
+  --card-radius: 12px;
 
   /* Shadows */
-  --shadow-xs:   0 1px 3px rgba(45,41,38,0.05);
-  --shadow-sm:   0 2px 10px rgba(45,41,38,0.07);
-  --shadow-md:   0 6px 24px rgba(45,41,38,0.09);
-  --shadow-lg:   0 12px 40px rgba(45,41,38,0.11);
-  --shadow-xl:   0 24px 64px rgba(45,41,38,0.13);
-  --shadow-rose: 0 8px 32px rgba(200,147,138,0.28);
+  --shadow-xs:   0 1px 3px rgba(45, 74, 62, 0.08);
+  --shadow-sm:   0 2px 10px rgba(45, 74, 62, 0.10);
+  --shadow-md:   0 6px 24px rgba(45, 74, 62, 0.14);
+  --shadow-lg:   0 12px 40px rgba(45, 74, 62, 0.18);
+  --shadow-xl:   0 24px 64px rgba(45, 74, 62, 0.22);
+  --shadow-rose: 0 8px 32px rgba(196, 145, 138, 0.26);
+  --shadow-3d:   0 10px 24px -20px rgba(45, 74, 62, 0.44);
+  --shadow-3d-hover: 0 14px 30px -22px rgba(45, 74, 62, 0.46);
+  --glow-rose: 0 15px 30px rgba(196, 145, 138, 0.22);
+  --glow-sage: 0 15px 30px rgba(107, 143, 113, 0.22);
+  --glow-champ: 0 15px 30px rgba(200, 169, 110, 0.22);
 
   /* Spacing — 4px base scale */
   --s1:  4px;
@@ -90,8 +102,8 @@
   --s24: 96px;
   --s32: 128px;
 
-  /* Typography families — next/font injects --font-cormorant / --font-jakarta */
-  --f-heading: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  /* Typography */
+  --f-heading: var(--font-playfair), 'Playfair Display', Georgia, 'Times New Roman', serif;
   --f-body:    var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Motion */
@@ -102,7 +114,7 @@
   --dur-slow:    0.50s;
 
   /* Layout */
-  --max-w: 1240px;
+  --max-w: 1080px;
 
   /* Z-index */
   --z-base:    1;
@@ -117,7 +129,6 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-style: normal !important;
 }
 
 html {
@@ -131,7 +142,7 @@ body {
   font-family: var(--f-body);
   font-weight: 400;
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.7;
   color: var(--ink2);
   background: var(--bg);
   overflow-x: hidden;
@@ -184,26 +195,26 @@ ul, ol {
 /* ── TYPOGRAPHY UTILITIES ────────────────────────── */
 .h1 {
   font-family: var(--f-heading);
-  font-size: 76px;
+  font-size: 68px;
   font-weight: 700;
-  line-height: 1.00;
+  line-height: 1.04;
   letter-spacing: 0;
   color: var(--ink);
 }
 
 .h2 {
   font-family: var(--f-heading);
-  font-size: 60px;
+  font-size: 52px;
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: 0;
   color: var(--ink);
 }
 
 .h3 {
   font-family: var(--f-heading);
-  font-size: 38px;
-  font-weight: 600;
+  font-size: 34px;
+  font-weight: 700;
   line-height: 1.15;
   letter-spacing: 0;
   color: var(--ink);
@@ -211,8 +222,8 @@ ul, ol {
 
 .h4 {
   font-family: var(--f-heading);
-  font-size: 26px;
-  font-weight: 600;
+  font-size: 24px;
+  font-weight: 700;
   line-height: 1.25;
   color: var(--ink);
 }
@@ -254,7 +265,7 @@ ul, ol {
 .muted  { color: var(--ink4); }
 .strong { font-weight: 600; }
 .gold   { color: var(--gold); }
-.ivory  { color: #FAF8F5; }
+.ivory  { color: #FAF6F1; }
 
 /* Decorative rule used in section headers */
 .rule {
@@ -275,17 +286,57 @@ ul, ol {
 }
 
 .section {
-  padding: var(--s20) 0;
+  padding: 5.5em 0;
   position: relative;
 }
 
-.section-dark { background: var(--ink); }
-.section-alt  {
-  background:
-    linear-gradient(180deg, rgba(251, 244, 243, 0.52) 0%, rgba(235, 241, 234, 0.36) 100%),
-    var(--bg2);
+.section-dark {
+  background: var(--forest);
 }
-.section-tight { padding: var(--s16) 0; }
+
+.section-alt  {
+  background: var(--bg2);
+}
+
+.section-tight { padding: 4em 0; }
+
+/* Full-bleed: break out of publicMain constraints */
+.section-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+.publicMain {
+  width: 100%;
+  margin: 0 auto;
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+@keyframes sectionReveal {
+  from {
+    opacity: 0.01;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section > .container {
+    animation: sectionReveal 720ms var(--ease-out) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .section > .container {
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
 
 /* a11y */
 .sr-only {
@@ -302,13 +353,13 @@ ul, ol {
 
 /* ── RESPONSIVE ──────────────────────────────────── */
 @media (max-width: 1024px) {
-  .h1 { font-size: 54px; letter-spacing: 0; }
-  .h2 { font-size: 44px; letter-spacing: 0; }
-  .h3 { font-size: 32px; }
+  .h1 { font-size: 50px; letter-spacing: 0; }
+  .h2 { font-size: 42px; letter-spacing: 0; }
+  .h3 { font-size: 30px; }
   .h4 { font-size: 22px; }
 
   .container { padding: 0 var(--s6); }
-  .section   { padding: var(--s16) 0; }
+  .section   { padding: 4em 0; }
 }
 
 @media (max-width: 640px) {
@@ -317,7 +368,7 @@ ul, ol {
   .h3 { font-size: 28px; }
 
   .container { padding: 0 var(--s5); }
-  .section   { padding: var(--s12) 0; }
+  .section   { padding: 3.5em 0; }
 }
 
 /* ── REDUCED MOTION ──────────────────────────────── */

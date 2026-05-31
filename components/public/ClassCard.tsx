@@ -101,6 +101,14 @@ export function ClassCard({
             <span className={styles.imgLabel}>{imageLabel}</span>
           </>
         )}
+
+        {/* Hover overlay */}
+        <div className={styles.imgOverlay} aria-hidden />
+
+        {/* Date badge — appears on hover */}
+        <div className={styles.imgDate}>
+          {scheduleDay}
+        </div>
       </div>
 
       <div className={styles.body}>
@@ -108,7 +116,7 @@ export function ClassCard({
           {badge}
         </Badge>
         <h3 className={styles.title}>{title}</h3>
-        <p className={styles.desc}>{description}</p>
+        <p className={cn(styles.desc, styles.descSlide)}>{description}</p>
 
         <div className={styles.meta}>
           <span className={styles.metaItem}>

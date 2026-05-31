@@ -105,11 +105,11 @@ export const SERVICES: Record<ServiceSlug, ServiceContent> = {
     heroTrust: [
       { value: '2D/4D', label: 'Teknologi USG terkini' },
       { value: 'NIPT', label: 'Skrining genetik akurat' },
-      { value: '8K+', label: 'Bumil dilayani' },
+      { value: 'By appointment', label: 'Slot konsultasi' },
     ],
     heroBackground: {
-      src: '/images/bed-view.webp',
-      alt: 'Ruang USG dan pemeriksaan kandungan Amnion Clinic',
+      src: '/images/Ruang-Obgyn.webp',
+      alt: 'Ruang obgyn Amnion Clinic dengan perangkat USG dan sofa pendamping',
     },
     heroCaption: {
       iconName: 'Monitor',
@@ -211,12 +211,12 @@ export const SERVICES: Record<ServiceSlug, ServiceContent> = {
       'Dokter anak, psikolog, dan terapi tumbuh kembang dalam suasana klinik yang ramah si kecil.',
     heroTrust: [
       { value: 'IDAI', label: 'Standar imunisasi' },
-      { value: '5K+', label: 'Anak dilayani' },
-      { value: '24/7', label: 'Hotline anak sakit' },
+      { value: 'Newborn', label: 'Care & konsultasi' },
+      { value: 'Terapi', label: 'Tumbuh kembang' },
     ],
     heroBackground: {
-      src: '/images/child-lounge.webp',
-      alt: 'Lounge anak bertema taman bermain di Amnion Clinic',
+      src: '/images/child-room-full-view.webp',
+      alt: 'Ruang pemeriksaan anak Amnion Clinic dengan dekorasi ramah anak',
     },
     heroCaption: {
       iconName: 'Tree',
@@ -317,13 +317,13 @@ export const SERVICES: Record<ServiceSlug, ServiceContent> = {
     heroDesc:
       'Treatment beauty & wellness yang dikurasi dokter untuk bumil, busui, dan wanita aktif.',
     heroTrust: [
-      { value: '100%', label: 'Bahan tertelusur' },
+      { value: 'Dokter', label: 'Review tindakan' },
       { value: 'BPOM', label: 'Treatment teregistrasi' },
       { value: 'Bumil', label: 'Aman untuk bumil & busui' },
     ],
     heroBackground: {
-      src: '/images/nature-view-room.webp',
-      alt: 'Ruang treatment dengan pemandangan hijau di Amnion Clinic',
+      src: '/images/nature-view-ambience.webp',
+      alt: 'Ruang treatment Amnion Clinic dengan pemandangan hijau',
     },
     heroCaption: {
       iconName: 'Sun',

@@ -4,29 +4,31 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { Clock, MapPin, CalendarCheck, List, X } from '@phosphor-icons/react/dist/ssr'
-import { Button } from '@/components/ui/Button'
+import { CalendarCheck, CaretDown, Clock, List, MapPin, X } from '@phosphor-icons/react/dist/ssr'
+import { useLanguage } from '@/components/public/LanguageProvider'
+import { SERVICE_NAV_LINKS, SITE_NAV_LINKS } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 import styles from '@/styles/components/Navbar.module.css'
 
-const NAV_LINKS = [
-  { href: '/', label: 'Beranda' },
-  { href: '/tentang-klinik', label: 'Tentang' },
-  { href: '/layanan', label: 'Layanan' },
-  { href: '/dokter', label: 'Dokter' },
-  { href: '/kelas', label: 'Kelas' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/kontak', label: 'Kontak' },
-] as const
+interface NavLink {
+  href: string
+  label: string
+}
 
 interface TopBarProps {
   hoursWeekday: string
   hoursWeekend: string
   /** Lokasi singkat untuk topbar (mis. "Bintaro Sektor 9, Tangerang Selatan"). */
   locationShort: string
+  appointmentLabel?: string
 }
 
-export function TopBar({ hoursWeekday, hoursWeekend, locationShort }: TopBarProps) {
+export function TopBar({
+  hoursWeekday,
+  hoursWeekend,
+  locationShort,
+  appointmentLabel = 'By appointment only',
+}: TopBarProps) {
   return (
     <div className={styles.topbar} role="complementary" aria-label="Informasi klinik">
       <span className={styles.topbarItem}>
@@ -46,18 +48,31 @@ export function TopBar({ hoursWeekday, hoursWeekend, locationShort }: TopBarProp
       <span className={styles.topbarDot} aria-hidden />
       <span className={styles.topbarItem}>
         <CalendarCheck weight="regular" />
-        By appointment only
+        {appointmentLabel}
       </span>
     </div>
   )
 }
 
 interface NavbarProps {
-  whatsappNumber: string
+  servicesDropdownLabel?: string
+  bookingLabel?: string
+  drawerServicesTitle?: string
+  drawerNavigationTitle?: string
+  serviceNavLinks?: NavLink[]
+  siteNavLinks?: NavLink[]
 }
 
-export function Navbar({ whatsappNumber }: NavbarProps) {
+export function Navbar({
+  servicesDropdownLabel = 'Layanan',
+  bookingLabel = 'Buat Janji',
+  drawerServicesTitle = 'Layanan',
+  drawerNavigationTitle = 'Navigasi',
+  serviceNavLinks = [...SERVICE_NAV_LINKS],
+  siteNavLinks = [...SITE_NAV_LINKS],
+}: NavbarProps) {
   const pathname = usePathname()
+  const { language, toggleLanguage } = useLanguage()
   const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
@@ -75,8 +90,11 @@ export function Navbar({ whatsappNumber }: NavbarProps) {
     }
   }, [isOpen])
 
+  const navigationLinks = siteNavLinks.filter((link) => link.href !== '/booking')
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname.startsWith(href)
+  const isServicesActive =
+    pathname === '/layanan' || serviceNavLinks.some((link) => isActive(link.href))
 
   return (
     <>
@@ -93,11 +111,33 @@ export function Navbar({ whatsappNumber }: NavbarProps) {
           </Link>
 
           <ul className={styles.links}>
-            {NAV_LINKS.map((link) => (
+            <li className={styles.dropdown}>
+              <Link
+                href="/layanan"
+                className={cn(styles.dropdownTrigger, isServicesActive && styles.activeLink)}
+                aria-current={pathname === '/layanan' ? 'page' : undefined}
+              >
+                {servicesDropdownLabel}
+                <CaretDown weight="regular" />
+              </Link>
+              <div className={styles.dropdownMenu} aria-label="Layanan">
+                {serviceNavLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={isActive(link.href) ? 'page' : undefined}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </li>
+
+            {navigationLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={cn(isActive(link.href) && 'active')}
+                  className={styles.navLink}
                   aria-current={isActive(link.href) ? 'page' : undefined}
                 >
                   {link.label}
@@ -107,9 +147,17 @@ export function Navbar({ whatsappNumber }: NavbarProps) {
           </ul>
 
           <div className={styles.cta}>
-            <Button href="/booking" variant="primary" size="md">
-              Buat Janji
-            </Button>
+            <button
+              type="button"
+              className={styles.langToggle}
+              onClick={toggleLanguage}
+              aria-label={language === 'id' ? 'Switch content to English' : 'Ganti konten ke Bahasa Indonesia'}
+            >
+              {language === 'id' ? 'EN' : 'ID'}
+            </button>
+            <Link href="/booking" className={styles.bookingButton}>
+              {bookingLabel}
+            </Link>
           </div>
 
           <button
@@ -151,32 +199,52 @@ export function Navbar({ whatsappNumber }: NavbarProps) {
             </button>
           </div>
 
-          <ul className={styles.drawerLinks}>
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className={cn(isActive(link.href) && 'active')}
-                  aria-current={isActive(link.href) ? 'page' : undefined}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className={styles.drawerGroups}>
+            <div>
+              <p className={styles.drawerGroupTitle}>{drawerServicesTitle}</p>
+              <ul className={styles.drawerLinks}>
+                {serviceNavLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={isActive(link.href) ? 'page' : undefined}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className={styles.drawerCta}>
-            <Button href="/booking" variant="primary" size="lg" full>
-              Buat Janji
-            </Button>
-            <Button
-              href={`https://wa.me/${whatsappNumber}`}
-              variant="whatsapp"
-              size="lg"
-              full
-            >
-              WhatsApp
-            </Button>
+            <div>
+              <p className={styles.drawerGroupTitle}>{drawerNavigationTitle}</p>
+              <ul className={styles.drawerLinks}>
+                {navigationLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={isActive(link.href) ? 'page' : undefined}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={styles.drawerCta}>
+              <button
+                type="button"
+                className={styles.drawerLangToggle}
+                onClick={toggleLanguage}
+                aria-label={language === 'id' ? 'Switch content to English' : 'Ganti konten ke Bahasa Indonesia'}
+              >
+                {language === 'id' ? 'English' : 'Indonesia'}
+              </button>
+              <Link href="/booking" className={styles.drawerBookingButton}>
+                {bookingLabel}
+              </Link>
+            </div>
           </div>
         </aside>
       </div>

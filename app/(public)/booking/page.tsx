@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import { ArrowRight, CalendarCheck, Clock, Phone, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
 import { Hero } from '@/components/public/Hero'
+import { ContentTitle } from '@/components/public/ContentTitle'
 import { SectionHeader } from '@/components/public/SectionHeader'
 import { BookingForm } from '@/components/public/BookingForm'
+import { getPublicContent } from '@/lib/queries/public-content'
 import { whatsappUrl } from '@/lib/utils'
-import pageStyles from '@/styles/components/PublicPage.module.css'
+import styles from '@/styles/components/Booking.module.css'
 
 export const metadata: Metadata = {
   title: 'Booking Appointment',
@@ -12,25 +14,21 @@ export const metadata: Metadata = {
     'Buat janji kunjungan ke Amnion Clinic. Isi form singkat dan tim klinik akan menghubungi via WhatsApp dalam 1x24 jam.',
 }
 
-export default function BookingPage() {
+export default async function BookingPage() {
   const waNumber = process.env.NEXT_PUBLIC_WA_NUMBER ?? '6287778108320'
+  const content = await getPublicContent()
+  const booking = content.booking
 
   return (
     <>
       <Hero
         background={{
-          src: '/images/bed-view.webp',
-          alt: 'Ruang pemeriksaan Amnion Clinic',
+          src: booking.hero.backgroundSrc,
+          alt: booking.hero.backgroundAlt,
         }}
-        eyebrow="Booking Appointment"
-        title={
-          <>
-            Buat janji
-            <br />
-            tanpa antre.
-          </>
-        }
-        desc="Isi data singkat. Tim Amnion akan menghubungi Anda via WhatsApp untuk konfirmasi jadwal."
+        eyebrow={booking.hero.eyebrow}
+        title={<ContentTitle lines={booking.hero.titleLines} accent={booking.hero.accent} />}
+        desc={booking.hero.desc}
         primaryCta={{
           href: '#booking',
           label: 'Isi Form Booking',
@@ -55,60 +53,46 @@ export default function BookingPage() {
         <div className="container">
           <SectionHeader
             layout="center"
-            eyebrow="Alur Booking"
-            title={
-              <>
-                Satu form,
-                <br />
-                lalu kami konfirmasi.
-              </>
-            }
-            desc="Booking formal membantu tim klinik menyiapkan dokter, ruang, dan slot waktu sebelum Anda datang."
+            eyebrow={booking.flowHeader.eyebrow}
+            title={<ContentTitle lines={booking.flowHeader.titleLines} />}
+            desc={booking.flowHeader.desc}
           />
 
-          <div className={pageStyles.articleGrid}>
-            <div className={pageStyles.listItem}>
-              <span className={pageStyles.listIcon}>
+          <div className={styles.stepGrid}>
+            <div className={styles.stepItem}>
+              <span className={styles.stepIcon}>
                 <CalendarCheck weight="regular" />
               </span>
               <div>
-                <div className={pageStyles.listTitle}>Pilih layanan dan tanggal</div>
-                <div className={pageStyles.listDesc}>
-                  Isi nama, nomor WhatsApp, layanan, tanggal preferensi, dan catatan singkat.
-                </div>
+                <div className={styles.stepTitle}>{booking.steps[0]?.title}</div>
+                <div className={styles.stepDesc}>{booking.steps[0]?.desc}</div>
               </div>
             </div>
-            <div className={pageStyles.listItem}>
-              <span className={pageStyles.listIcon}>
+            <div className={styles.stepItem}>
+              <span className={styles.stepIcon}>
                 <Phone weight="regular" />
               </span>
               <div>
-                <div className={pageStyles.listTitle}>Tim klinik menghubungi Anda</div>
-                <div className={pageStyles.listDesc}>
-                  Admin akan mengonfirmasi ketersediaan jadwal dan memberi arahan sebelum kunjungan.
-                </div>
+                <div className={styles.stepTitle}>{booking.steps[1]?.title}</div>
+                <div className={styles.stepDesc}>{booking.steps[1]?.desc}</div>
               </div>
             </div>
-            <div className={pageStyles.listItem}>
-              <span className={pageStyles.listIcon}>
+            <div className={styles.stepItem}>
+              <span className={styles.stepIcon}>
                 <Clock weight="regular" />
               </span>
               <div>
-                <div className={pageStyles.listTitle}>Datang sesuai appointment</div>
-                <div className={pageStyles.listDesc}>
-                  Model by appointment membantu kunjungan terasa lebih tenang dan teratur.
-                </div>
+                <div className={styles.stepTitle}>{booking.steps[2]?.title}</div>
+                <div className={styles.stepDesc}>{booking.steps[2]?.desc}</div>
               </div>
             </div>
-            <div className={pageStyles.listItem}>
-              <span className={pageStyles.listIcon}>
+            <div className={styles.stepItem}>
+              <span className={styles.stepIcon}>
                 <ArrowRight weight="regular" />
               </span>
               <div>
-                <div className={pageStyles.listTitle}>Butuh respons lebih cepat?</div>
-                <div className={pageStyles.listDesc}>
-                  Tombol WhatsApp tetap tersedia sebagai jalur langsung untuk kebutuhan mendesak.
-                </div>
+                <div className={styles.stepTitle}>{booking.steps[3]?.title}</div>
+                <div className={styles.stepDesc}>{booking.steps[3]?.desc}</div>
               </div>
             </div>
           </div>

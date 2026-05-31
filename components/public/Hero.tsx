@@ -1,16 +1,22 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import Image from 'next/image'
 import {
   ArrowRight,
   CalendarCheck,
 } from '@phosphor-icons/react/dist/ssr'
-import { Button } from '@/components/ui/Button'
+import { ContentTitle } from '@/components/public/ContentTitle'
+import type { HeroContent } from '@/lib/public-content/defaults'
 import styles from '@/styles/components/Hero.module.css'
 
 export interface HeroTrustItem {
-  /** Boleh berisi inline JSX (mis. `<span className="gold">K+</span>` setelah angka). */
   value: ReactNode
   label: string
+}
+
+export interface HeroRibbonItem {
+  icon: ReactNode
+  title: string
+  desc: string
 }
 
 export interface HeroCta {
@@ -19,33 +25,37 @@ export interface HeroCta {
   icon?: ReactNode
 }
 
+export interface HeroBackground {
+  src: string
+  alt: string
+  fit?: CSSProperties['objectFit']
+  position?: CSSProperties['objectPosition']
+}
+
 export interface HeroProps {
-  /** Background fullscreen — masing-masing halaman pakai foto ruangannya sendiri. */
-  background: { src: string; alt: string }
-  /** Background khusus mobile. Default memakai kanvas vertikal Amnion. */
-  mobileBackground?: { src: string; alt: string }
+  /** Background fullscreen, ideally a real clinic photo for the page context. */
+  background: HeroBackground
+  /** Mobile-specific background. Default memakai foto yang sama dengan desktop. */
+  mobileBackground?: HeroBackground
   eyebrow: string
   title: ReactNode
   desc: string
   primaryCta: HeroCta
   secondaryCta?: HeroCta
-  /** Strip statistik di bawah CTA (mis. 3 item: keluarga / spesialis / rating). */
   trust?: HeroTrustItem[]
+  /** Strip gelap melengkung di bagian bawah hero. */
+  ribbon?: HeroRibbonItem[]
 }
 
 export function Hero({
   background,
-  mobileBackground = {
-    src: '/images/mobile-background.webp',
-    alt: 'Ilustrasi lembut ibu dan anak Amnion Clinic',
-  },
+  mobileBackground,
   eyebrow,
   title,
   desc,
-  primaryCta,
-  secondaryCta,
-  trust,
 }: HeroProps) {
+  const hasMobileBackground = Boolean(mobileBackground)
+
   return (
     <section className={styles.hero} aria-label="Hero">
       <div className={styles.stage}>
@@ -56,86 +66,80 @@ export function Hero({
             fill
             priority
             sizes="100vw"
-            className={styles.desktopImage}
+            className={hasMobileBackground ? styles.desktopImage : undefined}
+            style={{
+              objectFit: background.fit,
+              objectPosition: background.position,
+            }}
           />
-          <Image
-            src={mobileBackground.src}
-            alt={mobileBackground.alt}
-            fill
-            priority
-            sizes="100vw"
-            className={styles.mobileImage}
-          />
+          {mobileBackground ? (
+            <Image
+              src={mobileBackground.src}
+              alt={mobileBackground.alt}
+              fill
+              priority
+              sizes="100vw"
+              className={styles.mobileImage}
+              style={{
+                objectFit: mobileBackground.fit,
+                objectPosition: mobileBackground.position,
+              }}
+            />
+          ) : null}
         </div>
 
         <div className={styles.inner}>
           <div className={styles.content}>
             <div className={styles.eyebrowRow}>
               <span className="eyebrow">{eyebrow}</span>
-              <div className="rule" />
             </div>
 
             <h1 className={styles.title}>{title}</h1>
 
             <p className={styles.desc}>{desc}</p>
-
-            <div className={styles.cta}>
-              <Button href={primaryCta.href} variant="primary" size="xl">
-                {primaryCta.icon}
-                {primaryCta.label}
-              </Button>
-              {secondaryCta && (
-                <Button href={secondaryCta.href} variant="surface" size="lg">
-                  {secondaryCta.label}
-                  {secondaryCta.icon}
-                </Button>
-              )}
-            </div>
-
-            {trust && trust.length > 0 && (
-              <div className={styles.trust}>
-                {trust.map((item, idx) => (
-                  <span key={idx} style={{ display: 'contents' }}>
-                    {idx > 0 && <span className={styles.trustDivider} aria-hidden />}
-                    <div className={styles.trustItem}>
-                      <div className="v">{item.value}</div>
-                      <div className="l">{item.label}</div>
-                    </div>
-                  </span>
-                ))}
-              </div>
-            )}
           </div>
         </div>
-
       </div>
     </section>
   )
 }
 
 /**
- * Hero khusus Beranda — preset konten + background `hero-main.jpeg`.
- * Halaman lain (layanan, dokter, kelas) pakai komponen `<Hero>` langsung
- * dengan foto ruangan masing-masing.
+ * Hero khusus Beranda — preset konten + foto klinik.
+ * Halaman lain pakai komponen `<Hero>` langsung dengan background tematik.
  */
-export function HomeHero() {
+interface HomeHeroProps {
+  content?: HeroContent
+}
+
+const DEFAULT_HOME_HERO: HeroContent = {
+  backgroundSrc: '/images/hero-backgrounds/FO Amnion.jpg',
+  backgroundAlt: 'Area resepsionis Amnion Clinic dengan tim front office',
+  eyebrow: 'Mother · Child · Wellness',
+  titleLines: ['Satu klinik', 'untuk ibu, anak,', 'dan'],
+  accent: 'wellness.',
+  desc:
+    'Pendampingan kehamilan, tumbuh kembang anak, dan wellness yang personal, terkurasi, dan by appointment.',
+}
+
+export function HomeHero({ content = DEFAULT_HOME_HERO }: HomeHeroProps) {
   return (
     <Hero
       background={{
-        src: '/images/hero-main.webp',
-        alt: 'Lobby utama dan resepsionis Amnion Clinic',
+        src: content.backgroundSrc,
+        alt: content.backgroundAlt,
+        fit: 'cover',
+        position: 'center center',
       }}
-      eyebrow="Mother · Child · Wellness"
-      title={
-        <>
-          Satu klinik
-          <br />
-          untuk ibu, anak,
-          <br />
-          dan <span className="accent">wellness</span>.
-        </>
-      }
-      desc="Pendampingan kehamilan, tumbuh kembang anak, dan wellness yang personal, terkurasi, dan by appointment."
+      mobileBackground={{
+        src: content.backgroundSrc,
+        alt: content.backgroundAlt,
+        fit: 'cover',
+        position: 'center center',
+      }}
+      eyebrow={content.eyebrow}
+      title={<ContentTitle lines={content.titleLines} accent={content.accent} />}
+      desc={content.desc}
       primaryCta={{
         href: '#booking',
         label: 'Jadwalkan Kunjungan',
@@ -146,25 +150,6 @@ export function HomeHero() {
         label: 'Lihat Semua Layanan',
         icon: <ArrowRight weight="regular" />,
       }}
-      trust={[
-        {
-          value: (
-            <>
-              15<span className="gold">K+</span>
-            </>
-          ),
-          label: 'Keluarga dilayani',
-        },
-        { value: '12', label: 'Spesialis & terapis' },
-        {
-          value: (
-            <>
-              4.9<span className="gold-star"> ★</span>
-            </>
-          ),
-          label: 'Rating pasien',
-        },
-      ]}
     />
   )
 }

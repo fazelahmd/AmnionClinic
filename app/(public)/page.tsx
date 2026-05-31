@@ -3,17 +3,19 @@ import {
   FlowerLotus,
   UsersThree,
 } from '@phosphor-icons/react/dist/ssr'
-import { HomeHero } from '@/components/public/Hero'
+import { HomeAnimatedHero } from '@/components/public/AnimatedHero'
 import { MarqueeStrip } from '@/components/public/MarqueeStrip'
 import { PromoCarousel } from '@/components/public/PromoCarousel'
+import { ContentTitle } from '@/components/public/ContentTitle'
 import { SectionHeader } from '@/components/public/SectionHeader'
-import { PillarCard, PillarGrid } from '@/components/public/PillarCard'
+import { PillarAccordion } from '@/components/public/PillarCard'
 import { AmbienceGallery } from '@/components/public/AmbienceGallery'
 import { ClassCard, ClassGrid } from '@/components/public/ClassCard'
 import { ClassIcon } from '@/components/public/ClassIcon'
 import { TestimonialsSection } from '@/components/public/TestimonialsSection'
-import { BookingForm } from '@/components/public/BookingForm'
+import { CtaBanner } from '@/components/public/CtaBanner'
 import { CLASSES } from '@/lib/data/classes'
+import { getPublicContent } from '@/lib/queries/public-content'
 import { getPublicPromos } from '@/lib/queries/public-promos'
 import { getPublicSettings } from '@/lib/queries/public-settings'
 import { getPublicTestimonials } from '@/lib/queries/public-testimonials'
@@ -26,108 +28,85 @@ const BERANDA_CLASSES = BERANDA_CLASS_IDS
   .filter((c): c is NonNullable<typeof c> => Boolean(c))
 
 export default async function HomePage() {
-  const [testimonials, promos, settings] = await Promise.all([
+  const [content, testimonials, promos, settings] = await Promise.all([
+    getPublicContent(),
     getPublicTestimonials({ limit: 3 }),
     getPublicPromos({ limit: 8 }),
     getPublicSettings(),
   ])
+  const home = content.home
+
+  const pillarItems = [
+    {
+      number: '01',
+      tone: 'rose' as const,
+      badge: home.pillars.kehamilan.badge,
+      title: home.pillars.kehamilan.title,
+      description: home.pillars.kehamilan.description,
+      items: home.pillars.kehamilan.items,
+      linkLabel: home.pillars.kehamilan.linkLabel,
+      href: '/layanan/kehamilan',
+      icon: <Baby weight="regular" />,
+    },
+    {
+      number: '02',
+      tone: 'sage' as const,
+      badge: home.pillars.anak.badge,
+      title: home.pillars.anak.title,
+      description: home.pillars.anak.description,
+      items: home.pillars.anak.items,
+      linkLabel: home.pillars.anak.linkLabel,
+      href: '/layanan/anak',
+      icon: <UsersThree weight="regular" />,
+    },
+    {
+      number: '03',
+      tone: 'champagne' as const,
+      badge: home.pillars.beauty.badge,
+      title: home.pillars.beauty.title,
+      description: home.pillars.beauty.description,
+      items: home.pillars.beauty.items,
+      linkLabel: home.pillars.beauty.linkLabel,
+      href: '/layanan/beauty',
+      icon: <FlowerLotus weight="regular" />,
+    },
+  ]
+
   return (
     <>
-      <HomeHero />
-      <MarqueeStrip />
+      <HomeAnimatedHero />
+      <MarqueeStrip items={home.marqueeItems} />
 
-      {/* ── 3 Pilar Layanan ── */}
-      <section className="section" id="layanan">
+      {/* ── 3 Pilar Layanan — Horizontal Accordion ── */}
+      <section className="section section-bleed" id="layanan">
         <div className="container">
           <SectionHeader
             layout="between"
-            eyebrow="Layanan · Tiga Pilar"
-            title={
-              <>
-                Dari pra-kehamilan
-                <br />
-                hingga pascamelahirkan.
-              </>
-            }
-            desc="Dirancang menyeluruh untuk perjalanan keluarga — setiap layanan dikurasi oleh dokter spesialis dan diberikan dalam suasana klinik yang hangat dan personal."
+            eyebrow={home.pillarsHeader.eyebrow}
+            title={<ContentTitle lines={home.pillarsHeader.titleLines} />}
+            desc={home.pillarsHeader.desc}
           />
-
-          <PillarGrid>
-            <PillarCard
-              number="01"
-              tone="rose"
-              badge="Kehamilan"
-              title="Prenatal & Women's Care"
-              description="Pendampingan trimester pertama hingga menjelang persalinan dengan tim obgyn dan fetal medicine yang berpengalaman."
-              items={[
-                'Konsultasi Obgyn & USG 2D/4D',
-                'Fetal Medicine & NIPT',
-                'Prenatal Yoga & Senam Hamil',
-                'Konseling Laktasi',
-              ]}
-              linkLabel="Lihat layanan kehamilan"
-              href="/layanan/kehamilan"
-              icon={<Baby weight="regular" />}
-            />
-            <PillarCard
-              number="02"
-              tone="sage"
-              badge="Anak & Keluarga"
-              title="Child & Family Care"
-              description="Tumbuh kembang anak yang sehat dan bahagia, didampingi dokter anak, psikolog, dan terapis yang ramah si kecil."
-              items={[
-                'Dokter Spesialis Anak',
-                'Psikologi Anak & Play Therapy',
-                'Newborn Care & Baby Massage',
-                'Kelas MPASI & Parenting',
-              ]}
-              linkLabel="Lihat layanan anak"
-              href="/layanan/anak"
-              icon={<UsersThree weight="regular" />}
-            />
-            <PillarCard
-              number="03"
-              tone="champagne"
-              badge="Beauty & Wellness"
-              title="Beauty & Wellness Aman"
-              description="Treatment kecantikan yang dikurasi dokter — aman untuk bumil dan busui, dengan bahan dan prosedur yang transparan."
-              items={[
-                'Facial & Skin Booster',
-                'Infus Vitamin & IV Therapy',
-                'Body Shaping & Vaginal Care',
-                'Stem Cell Therapy',
-              ]}
-              linkLabel="Lihat layanan beauty"
-              href="/layanan/beauty"
-              icon={<FlowerLotus weight="regular" />}
-            />
-          </PillarGrid>
         </div>
+        <PillarAccordion pillars={pillarItems} />
       </section>
 
       {/* ── Ambience ── */}
-      <section className="section section-alt">
+      <section className="section section-alt section-bleed">
         <div className="container">
-          <AmbienceGallery />
+          <AmbienceGallery content={home.ambience} />
         </div>
       </section>
 
-      <PromoCarousel promos={promos} waNumber={settings.whatsappNumber} />
+      <PromoCarousel promos={promos} waNumber={settings.whatsappNumber} header={home.promoHeader} />
 
       {/* ── Kelas & Workshop ── */}
-      <section className="section section-alt" id="kelas">
+      <section className="section section-alt section-bleed" id="kelas">
         <div className="container">
           <SectionHeader
             layout="between"
-            eyebrow="Kelas & Workshop"
-            title={
-              <>
-                Belajar bareng,
-                <br />
-                bertumbuh bareng.
-              </>
-            }
-            desc="Kelas mingguan dan workshop spesial untuk ibu hamil, ibu menyusui, dan orang tua baru — dipandu langsung oleh dokter dan terapis kami."
+            eyebrow={home.classesHeader.eyebrow}
+            title={<ContentTitle lines={home.classesHeader.titleLines} />}
+            desc={home.classesHeader.desc}
           />
 
           <ClassGrid>
@@ -142,9 +121,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <TestimonialsSection testimonials={testimonials} />
+      <TestimonialsSection testimonials={testimonials} header={content.global.testimonials} />
 
-      <BookingForm />
+      <CtaBanner content={content.global.ctaBanner} />
     </>
   )
 }
