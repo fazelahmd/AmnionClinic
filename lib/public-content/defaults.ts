@@ -240,7 +240,7 @@ export const PUBLIC_CONTENT_DEFAULTS: PublicSiteContent = {
   },
   home: {
     hero: {
-      backgroundSrc: '/images/hero-backgrounds/FO Amnion.jpg',
+      backgroundSrc: '/images/hero-backgrounds/Amnion-Hero-Section.webp',
       backgroundAlt: 'Area resepsionis Amnion Clinic dengan tim front office',
       eyebrow: 'Mother · Child · Wellness',
       titleLines: ['Satu klinik', 'untuk ibu, anak,', 'dan'],

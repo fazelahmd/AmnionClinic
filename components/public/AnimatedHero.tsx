@@ -156,10 +156,10 @@ export function AnimatedHero({
 export function HomeAnimatedHero() {
   return (
     <AnimatedHero
-      backgroundSrc="/images/hero-backgrounds/FO Amnion.jpg"
-      backgroundAlt="Area resepsionis Amnion Clinic dengan tim front office"
-      mobileBackgroundSrc="/images/hero-backgrounds/FO Amnion.jpg"
-      mobileBackgroundAlt="Area resepsionis Amnion Clinic"
+      backgroundSrc="/images/hero-backgrounds/Amnion-Hero-Section.webp"
+      backgroundAlt="Resepsionis Amnion Clinic dengan logo emas dan bunga segar"
+      mobileBackgroundSrc="/images/hero-backgrounds/Amnion-Hero-Section.webp"
+      mobileBackgroundAlt="Resepsionis Amnion Clinic"
     />
   )
 }

@@ -145,7 +145,7 @@ body {
   line-height: 1.7;
   color: var(--ink2);
   background: var(--bg);
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
 }
 
@@ -311,7 +311,7 @@ ul, ol {
   width: 100%;
   margin: 0 auto;
   background: var(--bg);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @keyframes sectionReveal {
