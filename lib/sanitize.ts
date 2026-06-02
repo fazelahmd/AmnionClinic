@@ -13,6 +13,7 @@ const ENTITY_MAP: Record<string, string> = {
   nbsp: ' ',
 }
 
+
 function decodeEntities(value: string): string {
   return value.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (match, entity: string) => {
     const key = entity.toLowerCase()
