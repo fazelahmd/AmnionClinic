@@ -255,10 +255,10 @@ export function DoctorForm({ initial, mode }: DoctorFormProps) {
           </FormField>
 
           <FormField
-            label="Kategori Tampilan"
+            label="Template Visual"
             error={errors.specType}
             required
-            hint="Untuk pilar, tone, dan background card. Spesialisasi publik tetap bebas diketik."
+            hint="Untuk pilar, tone, dan background card. Label kategori publik ditulis di field bawah."
           >
             <select
               value={specType}
@@ -283,7 +283,7 @@ export function DoctorForm({ initial, mode }: DoctorFormProps) {
 
           <div className={styles.row2}>
             <FormField
-              label="Gelar / Title"
+              label="Gelar"
               error={errors.title}
               required
               hint={`Saran dari kategori: ${specConfig.suggestedTitle}`}
@@ -300,16 +300,16 @@ export function DoctorForm({ initial, mode }: DoctorFormProps) {
             </FormField>
 
             <FormField
-              label="Spesialisasi"
+              label="Kategori Tampilan Publik"
               error={errors.specialization}
               required
-              hint="Bebas diketik dan tampil di halaman publik."
+              hint="Bebas diketik. Dipakai sebagai badge/kategori di kartu dan detail dokter."
             >
               <input
                 type="text"
                 value={specialization}
                 onChange={(e) => setSpecialization(e.target.value)}
-                placeholder="Founder, Dokter Kandungan"
+                placeholder="Dokter Kandungan / Konsultasi MPASI / Psikolog Anak"
                 className={styles.input}
                 maxLength={120}
                 required
@@ -417,8 +417,8 @@ export function DoctorForm({ initial, mode }: DoctorFormProps) {
           <div>
             <h3 className={styles.sectionTitle}>Jadwal Praktik</h3>
             <p className={styles.hint}>
-              Centang hari aktif, lalu isi daftar jam praktik dipisah koma.
-              Contoh: 09:00, 10:30, 12:00.
+              Centang hari aktif, lalu isi jam praktik atau rentang waktu dipisah koma.
+              Contoh: 09:00, 10:30, 12:00, atau 09:00 - 11:00.
               <strong> {activeSchedulesCount}</strong> hari aktif.
             </p>
           </div>
@@ -455,7 +455,7 @@ export function DoctorForm({ initial, mode }: DoctorFormProps) {
                     onChange={(e) => updateScheduleField(key, 'times', e.target.value)}
                     disabled={!row.enabled}
                     className={styles.input}
-                    placeholder="09:00, 10:30, 12:00"
+                    placeholder="09:00, 10:30 atau 09:00 - 11:00"
                   />
                 </div>
 

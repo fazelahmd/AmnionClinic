@@ -33,6 +33,25 @@ function isDynamicServerUsageError(error: unknown) {
   )
 }
 
+function errorIncludes(error: unknown, needle: string, depth = 0): boolean {
+  if (depth > 4 || error == null) return false
+  if (typeof error === 'string') return error.includes(needle)
+  if (error instanceof Error && error.message.includes(needle)) return true
+  if (typeof error !== 'object') return false
+
+  const record = error as Record<string, unknown>
+  return (
+    errorIncludes(record.message, needle, depth + 1) ||
+    errorIncludes(record.originalMessage, needle, depth + 1) ||
+    errorIncludes(record.cause, needle, depth + 1) ||
+    errorIncludes(record.meta, needle, depth + 1)
+  )
+}
+
+function isDbPoolExhaustedError(error: unknown) {
+  return errorIncludes(error, 'EMAXCONNSESSION') || errorIncludes(error, 'max clients reached')
+}
+
 /**
  * Bungkus route handler dengan error-handling konsisten:
  *  - ApiError → status yang dibawa error (mis. 401 dari requireAdmin)
@@ -58,6 +77,12 @@ export function withApiHandler<P = Record<string, string>>(
       }
       if (error instanceof Error && error.message === 'DATABASE_URL is not configured') {
         return NextResponse.json({ error: dbUnavailable }, { status: 503 })
+      }
+      if (isDbPoolExhaustedError(error)) {
+        return NextResponse.json(
+          { error: 'Koneksi database sedang penuh. Coba lagi beberapa saat.' },
+          { status: 503 },
+        )
       }
       if (options.onUnexpectedError) {
         options.onUnexpectedError(error)

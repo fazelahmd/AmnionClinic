@@ -20,7 +20,7 @@ import { getPublicPromos } from '@/lib/queries/public-promos'
 import { getPublicSettings } from '@/lib/queries/public-settings'
 import { getPublicTestimonials } from '@/lib/queries/public-testimonials'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 const BERANDA_CLASS_IDS = ['prenatal-yoga', 'workshop-mpasi', 'kelas-laktasi'] as const
 const BERANDA_CLASS_ID_SET = new Set<string>(BERANDA_CLASS_IDS)

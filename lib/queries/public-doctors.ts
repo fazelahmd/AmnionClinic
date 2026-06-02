@@ -34,9 +34,13 @@ const DEFAULT_SERVICES_BY_SPEC: Record<SpecType, string[]> = {
   WELLNESS_NUTRISI: ['Konsultasi nutrisi', 'Infus vitamin', 'Skin booster', 'Postpartum recovery'],
 }
 
+const TIME_SLOT_RE = /^([01]?\d|2[0-3])(?:(?::|\.)([0-5]\d))?$/
+const TIME_RANGE_RE =
+  /^([01]?\d|2[0-3])(?:(?::|\.)([0-5]\d))?\s*(?:-|–|—)\s*([01]?\d|2[0-3])(?:(?::|\.)([0-5]\d))?$/
+
 function normalizeScheduleTime(raw: string): string | null {
   const token = raw.trim().replace(/[;,.]+$/g, '')
-  const match = token.match(/^([01]?\d|2[0-3])(?:(?::|\.)([0-5]\d))?$/)
+  const match = token.match(TIME_SLOT_RE)
   if (!match) return null
 
   return `${match[1].padStart(2, '0')}:${match[2] ?? '00'}`
@@ -48,13 +52,27 @@ function timeLabel(raw: string): string {
   return normalized.replace(':', '.')
 }
 
+function rangeLabel(raw: string): string | null {
+  const match = raw.trim().match(TIME_RANGE_RE)
+  if (!match) return null
+
+  const start = timeLabel(`${match[1]}${match[2] ? `:${match[2]}` : ''}`)
+  const end = timeLabel(`${match[3]}${match[4] ? `:${match[4]}` : ''}`)
+  return `${start} - ${end}`
+}
+
 function timeListLabel(value: string): string {
-  const slots = value
-    .split(/[\s,;]+/)
-    .map((slot) => slot.trim())
+  const items = value
+    .split(/[,;\n]+/)
+    .flatMap((item) => {
+      const range = rangeLabel(item)
+      if (range) return [range]
+      return item.split(/\s+/).map(timeLabel)
+    })
+    .map((item) => item.trim())
     .filter(Boolean)
 
-  return slots.length > 0 ? slots.map(timeLabel).join(', ') : value
+  return items.length > 0 ? items.join(', ') : value
 }
 
 function scheduleTimeLabel(start: string, end: string): string {
@@ -87,7 +105,7 @@ function dbToPublic(d: DbDoctor): PublicDoctor {
     slug: d.slug,
     name: d.name,
     role: `${d.title} · ${d.specialization}`,
-    badge: spec.label.split(' (')[0],
+    badge: d.specialization || spec.label.split(' (')[0],
     tone: spec.tone,
     specType: d.specType,
     photoUrl: d.photoUrl,

@@ -52,8 +52,7 @@ export async function getPublicPromos(options: Options = {}): Promise<PublicProm
       eventDate: row.eventDate,
       displayOrder: row.displayOrder,
     }))
-  } catch (error) {
-    console.error('[getPublicPromos] Failed to load public promos:', error)
+  } catch {
     return []
   }
 }
