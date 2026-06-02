@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
-import { ArrowRight, CalendarCheck, Clock, Phone, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
+import { CalendarCheck, Clock, Phone, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
 import { Hero } from '@/components/public/Hero'
 import { ContentTitle } from '@/components/public/ContentTitle'
 import { SectionHeader } from '@/components/public/SectionHeader'
 import { BookingForm } from '@/components/public/BookingForm'
 import { getPublicContent } from '@/lib/queries/public-content'
+import { getPublicServices } from '@/lib/queries/public-services'
 import { whatsappUrl } from '@/lib/utils'
 import styles from '@/styles/components/Booking.module.css'
 
@@ -14,10 +15,36 @@ export const metadata: Metadata = {
     'Buat janji kunjungan ke Amnion Clinic. Isi form singkat dan tim klinik akan menghubungi via WhatsApp dalam 1x24 jam.',
 }
 
-export default async function BookingPage() {
+interface BookingPageProps {
+  searchParams?: {
+    dokter?: string | string[]
+  }
+}
+
+function firstParam(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value
+}
+
+export default async function BookingPage({ searchParams }: BookingPageProps) {
   const waNumber = process.env.NEXT_PUBLIC_WA_NUMBER ?? '6287778108320'
-  const content = await getPublicContent()
+  const doctorId = firstParam(searchParams?.dokter)
+  const [content, activeServices] = await Promise.all([
+    getPublicContent(),
+    getPublicServices(),
+  ])
   const booking = content.booking
+  const bookingServices =
+    activeServices.length > 0
+      ? [
+          ...activeServices.map((service) => ({
+            value: service.slug,
+            label: service.title,
+          })),
+          ...(activeServices.some((service) => service.slug === 'kelas')
+            ? []
+            : [{ value: 'kelas', label: 'Kelas / Workshop' }]),
+        ]
+      : undefined
 
   return (
     <>
@@ -88,7 +115,7 @@ export default async function BookingPage() {
             </div>
             <div className={styles.stepItem}>
               <span className={styles.stepIcon}>
-                <ArrowRight weight="regular" />
+                <WhatsappLogo weight="regular" />
               </span>
               <div>
                 <div className={styles.stepTitle}>{booking.steps[3]?.title}</div>
@@ -99,7 +126,7 @@ export default async function BookingPage() {
         </div>
       </section>
 
-      <BookingForm />
+      <BookingForm services={bookingServices} doctorId={doctorId} />
     </>
   )
 }

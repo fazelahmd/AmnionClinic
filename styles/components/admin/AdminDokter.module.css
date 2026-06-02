@@ -28,6 +28,10 @@
   overflow: hidden;
 }
 
+.photoImg {
+  object-fit: cover;
+}
+
 .photoPlaceholder {
   position: absolute;
   inset: 0;

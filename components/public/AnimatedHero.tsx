@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
+import type { HeroContent } from '@/lib/public-content/defaults'
 import styles from '@/styles/components/Hero.module.css'
 
 /* ── Letter-by-letter animated hero inspired by Webflow "Imagine" reference ── */
@@ -12,6 +13,10 @@ interface AnimatedHeroProps {
   backgroundAlt: string
   mobileBackgroundSrc?: string
   mobileBackgroundAlt?: string
+  eyebrow?: string
+  titleLines?: string[]
+  accent?: string
+  desc?: string
 }
 
 const LINE_1 = 'Welcome to'
@@ -56,6 +61,10 @@ export function AnimatedHero({
   backgroundAlt,
   mobileBackgroundSrc,
   mobileBackgroundAlt,
+  eyebrow = EYEBROW,
+  titleLines,
+  accent,
+  desc = SUBTITLE,
 }: AnimatedHeroProps) {
   const ref = useRef<HTMLElement>(null)
   const [visible, setVisible] = useState(false)
@@ -69,8 +78,20 @@ export function AnimatedHero({
     return () => clearTimeout(timer)
   }, [])
 
-  const line2Offset = LINE_1.length * 55 + 200 // start after line1 + gap
-  const subtitleDelay = line2Offset + LINE_2.length * 55 + 300
+  const visibleTitleLines = (titleLines?.filter(Boolean).length ? titleLines.filter(Boolean) : [LINE_1, LINE_2])
+  const resolvedTitleLines = [...visibleTitleLines]
+  if (accent) {
+    const lastIndex = resolvedTitleLines.length - 1
+    resolvedTitleLines[lastIndex] = `${resolvedTitleLines[lastIndex]} ${accent}`.trim()
+  }
+
+  let nextDelay = 0
+  const titleRows = resolvedTitleLines.map((text, index) => {
+    const delayOffset = nextDelay
+    nextDelay += text.length * 55 + (index === 0 ? 200 : 120)
+    return { text, delayOffset }
+  })
+  const subtitleDelay = nextDelay + 300
 
   return (
     <section ref={ref} className={styles.hero} aria-label="Hero">
@@ -114,22 +135,19 @@ export function AnimatedHero({
                 } as CSSProperties
               }
             >
-              {EYEBROW}
+              {eyebrow}
             </span>
 
             <h1 className={styles.title}>
-              <LetterRow
-                text={LINE_1}
-                delayOffset={0}
-                visible={visible}
-                className={styles.titleLine1}
-              />
-              <LetterRow
-                text={LINE_2}
-                delayOffset={line2Offset}
-                visible={visible}
-                className={styles.titleLine2}
-              />
+              {titleRows.map((row, index) => (
+                <LetterRow
+                  key={`${row.text}-${index}`}
+                  text={row.text}
+                  delayOffset={row.delayOffset}
+                  visible={visible}
+                  className={index === 0 ? styles.titleLine1 : styles.titleLine2}
+                />
+              ))}
             </h1>
 
             <p
@@ -141,7 +159,7 @@ export function AnimatedHero({
                 } as CSSProperties
               }
             >
-              {SUBTITLE}
+              {desc}
             </p>
           </div>
         </div>
@@ -153,13 +171,17 @@ export function AnimatedHero({
 /**
  * Homepage hero — wraps AnimatedHero with default clinic photo.
  */
-export function HomeAnimatedHero() {
+export function HomeAnimatedHero({ content }: { content?: HeroContent }) {
   return (
     <AnimatedHero
-      backgroundSrc="/images/hero-backgrounds/Amnion-Hero-Section.webp"
-      backgroundAlt="Resepsionis Amnion Clinic dengan logo emas dan bunga segar"
-      mobileBackgroundSrc="/images/hero-backgrounds/Amnion-Hero-Section.webp"
-      mobileBackgroundAlt="Resepsionis Amnion Clinic"
+      backgroundSrc={content?.backgroundSrc ?? '/images/hero-backgrounds/Amnion-Hero-Section.webp'}
+      backgroundAlt={content?.backgroundAlt ?? 'Resepsionis Amnion Clinic dengan logo emas dan bunga segar'}
+      mobileBackgroundSrc={content?.backgroundSrc ?? '/images/hero-backgrounds/Amnion-Hero-Section.webp'}
+      mobileBackgroundAlt={content?.backgroundAlt ?? 'Resepsionis Amnion Clinic'}
+      eyebrow={content?.eyebrow}
+      titleLines={content?.titleLines}
+      accent={content?.accent}
+      desc={content?.desc}
     />
   )
 }

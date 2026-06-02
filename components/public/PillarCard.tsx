@@ -3,7 +3,6 @@
 import { useState, type ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight } from '@phosphor-icons/react/dist/ssr'
 import { cn } from '@/lib/utils'
 import styles from '@/styles/components/PillarCard.module.css'
 
@@ -85,7 +84,6 @@ function PillarPanel({
           <p>{description}</p>
           <span className={styles.panelLink}>
             {linkLabel}
-            <ArrowRight weight="regular" />
           </span>
         </div>
       </div>

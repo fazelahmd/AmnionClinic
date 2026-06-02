@@ -1,14 +1,7 @@
 import Image from 'next/image'
-import { ServiceIcon } from '@/components/public/ServiceIcon'
 import type { FacilityFeature, ServiceTone } from '@/lib/data/services'
 import { cn } from '@/lib/utils'
 import styles from '@/styles/components/ServiceFacility.module.css'
-
-const toneIc: Record<ServiceTone, string> = {
-  rose: 'icRose',
-  sage: 'icSage',
-  champagne: 'icChampagne',
-}
 
 export interface ServiceFacilityProps {
   eyebrow: string
@@ -31,7 +24,13 @@ export function ServiceFacility({
   imageSide = 'right',
 }: ServiceFacilityProps) {
   return (
-    <div className={cn(styles.grid, imageSide === 'left' && styles.gridReverse)}>
+    <div
+      className={cn(
+        styles.grid,
+        styles[`tone_${tone}` as keyof typeof styles],
+        imageSide === 'left' && styles.gridReverse,
+      )}
+    >
       <div className={styles.content}>
         <div className={styles.headStack}>
           <span className="eyebrow">{eyebrow}</span>
@@ -46,35 +45,35 @@ export function ServiceFacility({
           </h2>
         </div>
         <p className={styles.desc}>{desc}</p>
+      </div>
 
-        <div className={styles.featureList}>
-          {features.map((f) => (
-            <div key={f.title} className={styles.featureRow}>
-              <div
-                className={cn(
-                  styles.featureIc,
-                  styles[toneIc[f.tone ?? tone] as keyof typeof styles],
-                )}
-              >
-                <ServiceIcon name={f.icon} />
-              </div>
-              <div className={styles.featureText}>
-                <h4>{f.title}</h4>
-                <p>{f.description}</p>
-              </div>
+      <article className={styles.image} tabIndex={0}>
+        <div className={styles.imageInner}>
+          <div className={cn(styles.imageFace, styles.imageFront)}>
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className={styles.imagePhoto}
+            />
+          </div>
+          <div className={cn(styles.imageFace, styles.imageBack)}>
+            <span className={styles.imageKicker}>Fasilitas</span>
+            <div className={styles.imageFeatureList}>
+              {features.slice(0, 3).map((f, index) => (
+                <div key={f.title} className={styles.imageFeature}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{f.title}</h3>
+                    <p>{f.description}</p>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
-      </div>
-
-      <div className={styles.image}>
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes="(max-width: 1024px) 100vw, 50vw"
-        />
-      </div>
+      </article>
     </div>
   )
 }

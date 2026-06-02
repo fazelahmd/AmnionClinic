@@ -34,13 +34,32 @@ const DEFAULT_SERVICES_BY_SPEC: Record<SpecType, string[]> = {
   WELLNESS_NUTRISI: ['Konsultasi nutrisi', 'Infus vitamin', 'Skin booster', 'Postpartum recovery'],
 }
 
-function hhmmToHourLabel(hhmm: string): string {
-  const [h] = hhmm.split(':')
-  return h?.replace(/^0/, '') ?? hhmm
+function normalizeScheduleTime(raw: string): string | null {
+  const token = raw.trim().replace(/[;,.]+$/g, '')
+  const match = token.match(/^([01]?\d|2[0-3])(?:(?::|\.)([0-5]\d))?$/)
+  if (!match) return null
+
+  return `${match[1].padStart(2, '0')}:${match[2] ?? '00'}`
 }
 
-function timeRangeLabel(start: string, end: string): string {
-  return `${hhmmToHourLabel(start).padStart(2, '0')}–${hhmmToHourLabel(end).padStart(2, '0')}`
+function timeLabel(raw: string): string {
+  const normalized = normalizeScheduleTime(raw)
+  if (!normalized) return raw
+  return normalized.replace(':', '.')
+}
+
+function timeListLabel(value: string): string {
+  const slots = value
+    .split(/[\s,;]+/)
+    .map((slot) => slot.trim())
+    .filter(Boolean)
+
+  return slots.length > 0 ? slots.map(timeLabel).join(', ') : value
+}
+
+function scheduleTimeLabel(start: string, end: string): string {
+  if (!end.trim()) return timeListLabel(start)
+  return `${timeLabel(start)}–${timeLabel(end)}`
 }
 
 interface DbDoctor {
@@ -80,7 +99,7 @@ function dbToPublic(d: DbDoctor): PublicDoctor {
       .filter((s) => s.isAvailable)
       .map((s) => ({
         day: DAY_SHORT[s.dayOfWeek],
-        time: timeRangeLabel(s.timeStart, s.timeEnd),
+        time: scheduleTimeLabel(s.timeStart, s.timeEnd),
       })),
   }
 }

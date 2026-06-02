@@ -8,6 +8,8 @@ interface WavyDividerProps {
   color?: string
   /** Flip the wave horizontally for visual variety. */
   flip?: boolean
+  /** Pull the wave outside the section so it becomes the organic edge of the filled area. */
+  attached?: boolean
   /** Additional CSS class. */
   className?: string
 }
@@ -16,13 +18,14 @@ interface WavyDividerProps {
  * Organic wavy SVG divider inspired by the Tiny Ladder reference design.
  * Place inside a section with `position: relative`.
  *
- * The wave is filled with the background color of the section ABOVE,
- * creating a smooth organic transition into the dark section below.
+ * The wave is filled by the caller so the divider can either carve a soft
+ * transition or sit naturally inside a colored section.
  */
 export function WavyDivider({
   position = 'top',
   color = 'var(--bg)',
   flip = false,
+  attached = false,
   className,
 }: WavyDividerProps) {
   return (
@@ -30,6 +33,7 @@ export function WavyDivider({
       className={cn(
         styles.wave,
         position === 'top' ? styles.top : styles.bottom,
+        attached && position === 'top' && styles.attachedTop,
         flip && styles.flip,
         className,
       )}
@@ -43,7 +47,7 @@ export function WavyDivider({
         className={styles.svg}
       >
         <path
-          d="M0,64 C180,120 360,0 540,48 C720,96 900,16 1080,56 C1260,96 1380,32 1440,48 L1440,120 L0,120 Z"
+          d="M0,76 C96,56 184,30 306,42 C438,55 510,104 664,92 C808,81 890,34 1038,42 C1166,49 1268,94 1440,68 L1440,120 L0,120 Z"
           fill={color}
         />
       </svg>

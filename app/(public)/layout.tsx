@@ -1,7 +1,6 @@
 import { Navbar, TopBar } from '@/components/public/Navbar'
 import { Footer } from '@/components/public/Footer'
 import { ChatWidget } from '@/components/ChatWidget'
-import { LanguageProvider } from '@/components/public/LanguageProvider'
 import { getPublicContent } from '@/lib/queries/public-content'
 import { getPublicSettings } from '@/lib/queries/public-settings'
 
@@ -40,7 +39,7 @@ export default async function PublicLayout({ children }: { children: React.React
   ]
 
   return (
-    <LanguageProvider>
+    <>
       <TopBar
         hoursWeekday={settings.hoursWeekday}
         hoursWeekend={settings.hoursWeekend}
@@ -80,6 +79,6 @@ export default async function PublicLayout({ children }: { children: React.React
         clinicPhone={settings.whatsappNumber}
         fallbackMessage={layoutContent.chatFallbackMessage}
       />
-    </LanguageProvider>
+    </>
   )
 }

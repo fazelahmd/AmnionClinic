@@ -5,9 +5,14 @@
 /.pnp
 .pnp.js
 .yarn/install-state.gz
+.pnpm-store/
+.bun-install-cache/
 
 # testing
 /coverage
+/.nyc_output
+/playwright-report/
+/test-results/
 
 # next.js
 /.next/
@@ -16,6 +21,7 @@
 # production
 /build
 /dist
+/.output/
 
 # misc
 .DS_Store
@@ -23,6 +29,13 @@
 *.swp
 *.swo
 *~
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+/tmp/
+/temp/
 
 # debug
 npm-debug.log*
@@ -31,6 +44,14 @@ yarn-error.log*
 pnpm-debug.log*
 *.log
 
+# caches
+/.cache/
+/.turbo/
+/.parcel-cache/
+/.swc/
+.eslintcache
+.stylelintcache
+
 # local env files
 .env
 .env.*
@@ -38,10 +59,17 @@ pnpm-debug.log*
 
 # vercel
 .vercel
+.netlify/
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# prisma / local databases
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
 
 # editor / IDE
 .vscode/
@@ -51,14 +79,16 @@ next-env.d.ts
 
 # AI assistants (local settings, session state)
 .claude/
+.codex/
 .cursor/
 
 # PM2 / deploy runtime
 .pm2/
 ecosystem.local.js
 
-# uploads (local dev only — production menulis ke /var/www/...)
+# uploads (local dev only — production uses Supabase Storage)
 /uploads/
+/public/uploads/
 
 # OS / system
 Thumbs.db

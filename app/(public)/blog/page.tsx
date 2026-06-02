@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { ArrowRight, BookOpenText, CalendarCheck } from '@phosphor-icons/react/dist/ssr'
+import { BookOpenText, CalendarCheck } from '@phosphor-icons/react/dist/ssr'
 import { Hero } from '@/components/public/Hero'
 import { ContentTitle } from '@/components/public/ContentTitle'
 import { SectionHeader } from '@/components/public/SectionHeader'
@@ -97,7 +97,6 @@ export default async function BlogPage() {
                     <div className={pageStyles.articleFooter}>
                       <Button href={`/blog/${article.slug}`} variant="secondary" size="sm">
                         {blog.articleButtonLabel}
-                        <ArrowRight weight="regular" />
                       </Button>
                     </div>
                   </div>

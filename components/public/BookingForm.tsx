@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import { CheckCircle, Circle, PaperPlaneTilt, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
@@ -9,14 +8,19 @@ import { useApiFormSubmit } from '@/lib/hooks/useApiFormSubmit'
 import { cn, whatsappUrl } from '@/lib/utils'
 import styles from '@/styles/components/BookingForm.module.css'
 
-const SERVICES = [
+export interface BookingServiceOption {
+  value: string
+  label: string
+}
+
+const FALLBACK_SERVICES: BookingServiceOption[] = [
   { value: 'obgyn', label: 'Konsultasi Obgyn / USG' },
   { value: 'fetal-nipt', label: 'Fetal Medicine & NIPT' },
   { value: 'anak', label: 'Konsultasi Dokter Anak' },
   { value: 'psikologi', label: 'Psikologi Klinis' },
   { value: 'beauty', label: 'Beauty & Wellness' },
   { value: 'kelas', label: 'Kelas / Workshop' },
-] as const
+]
 
 const PREF_TIME = [
   { value: 'pagi', label: 'Pagi (09.00–12.00)' },
@@ -44,7 +48,13 @@ function validate(name: string, phone: string, service: string): FormErrors {
   return errors
 }
 
-export function BookingForm() {
+interface BookingFormProps {
+  services?: BookingServiceOption[]
+  doctorId?: string
+}
+
+export function BookingForm({ services = FALLBACK_SERVICES, doctorId }: BookingFormProps) {
+  const serviceOptions = services.length > 0 ? services : FALLBACK_SERVICES
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
@@ -78,6 +88,7 @@ export function BookingForm() {
         service,
         preferredDate: preferredDate || undefined,
         preferredTime: preferredTime || undefined,
+        doctorId: doctorId || undefined,
         notes: notes.trim() || undefined,
       },
     })
@@ -87,22 +98,20 @@ export function BookingForm() {
   const waFallback = whatsappUrl(
     waNumber,
     `Halo Amnion Clinic, saya ${name || '...'} ingin membuat janji untuk layanan ${
-      SERVICES.find((s) => s.value === service)?.label ?? '...'
+      serviceOptions.find((s) => s.value === service)?.label ?? '...'
     }.`,
   )
 
   return (
-    <section className="section" id="booking">
+    <section className={cn('section', styles.bookingSection)} id="booking">
+      <div className={styles.leaves} aria-hidden="true">
+        {Array.from({ length: 8 }).map((_, index) => (
+          <span key={index} />
+        ))}
+      </div>
       <div className="container">
         <div className={styles.split}>
           <div className={styles.img}>
-            <Image
-              src="/images/bed-view-ambience.webp"
-              alt="Ruang pemeriksaan Amnion Clinic"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-            <div className={styles.imgOverlay} aria-hidden />
             <div className={styles.imgTag}>
               <Badge variant="ivory">
                 <Circle weight="fill" style={{ fontSize: 8, color: 'var(--success)' }} />
@@ -143,10 +152,6 @@ export function BookingForm() {
             <form className={styles.form} onSubmit={handleSubmit} noValidate>
               <div className={styles.head}>
                 <span className="eyebrow">Form Booking</span>
-                <h3>Kami hubungi balik dalam 1×24 jam.</h3>
-                <p>
-                  Isi data inti saja. Admin akan menghubungi Anda via WhatsApp untuk mencocokkan jadwal.
-                </p>
               </div>
 
               <div className={styles.row}>
@@ -203,7 +208,7 @@ export function BookingForm() {
                     aria-invalid={Boolean(errors.service)}
                   >
                     <option value="">Pilih layanan…</option>
-                    {SERVICES.map((s) => (
+                    {serviceOptions.map((s) => (
                       <option key={s.value} value={s.value}>
                         {s.label}
                       </option>
@@ -288,7 +293,7 @@ export function BookingForm() {
                   type="submit"
                   variant="primary"
                   size="md"
-                  className={styles.actionsPrimary}
+                  className={styles.actionsButton}
                   disabled={submitting}
                   aria-busy={submitting}
                 >
@@ -299,12 +304,12 @@ export function BookingForm() {
                   href={waFallback}
                   variant="whatsapp"
                   size="md"
-                  iconOnly
+                  className={styles.actionsButton}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Hubungi via WhatsApp"
                 >
                   <WhatsappLogo weight="fill" />
+                  WhatsApp
                 </Button>
               </div>
 

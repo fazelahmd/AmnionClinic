@@ -209,7 +209,7 @@ export default async function AdminDashboardPage() {
             <div className={styles.empty}>
               <p>Belum ada booking masuk.</p>
               <Link href="/booking" className={styles.emptyLink}>
-                Buka halaman booking publik →
+                Buka halaman booking publik
               </Link>
             </div>
           ) : (

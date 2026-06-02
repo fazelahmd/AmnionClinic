@@ -148,13 +148,36 @@ export const POST = withApiHandler(
     }
 
     const prisma = getPrisma()
+    let resolvedDoctorId: string | null = null
+    if (doctorId) {
+      const doctor = await prisma.doctor.findFirst({
+        where: {
+          isActive: true,
+          OR: [{ id: doctorId }, { slug: doctorId }],
+        },
+        select: { id: true },
+      })
+
+      if (!doctor) {
+        return NextResponse.json(
+          {
+            error: 'Data booking tidak valid.',
+            errors: { doctorId: 'Dokter tidak ditemukan.' },
+          },
+          { status: 400 },
+        )
+      }
+
+      resolvedDoctorId = doctor.id
+    }
+
     const booking = await prisma.booking.create({
       data: {
         name,
         phone,
         email: email || null,
         service,
-        doctorId: doctorId || null,
+        doctorId: resolvedDoctorId,
         preferredDate,
         preferredTime: preferredTime || null,
         notes: notes || null,

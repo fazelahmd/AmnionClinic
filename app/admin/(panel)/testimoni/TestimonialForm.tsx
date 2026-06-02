@@ -2,12 +2,21 @@
 
 import { useState, useTransition, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import { FloppyDisk, Star } from '@phosphor-icons/react'
+import Image from 'next/image'
+import {
+  FloppyDisk,
+  Image as ImageIcon,
+  ImageSquare,
+  Star,
+  Trash,
+  UploadSimple,
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/Button'
 import { FormAlerts } from '@/components/admin/FormAlerts'
 import { FormField } from '@/components/admin/FormField'
 import { FormHeader } from '@/components/admin/FormHeader'
 import { useApiFormSubmit } from '@/lib/hooks/useApiFormSubmit'
+import { useImageUpload } from '@/lib/hooks/useImageUpload'
 import { getInitials } from '@/lib/utils'
 import styles from '@/styles/components/admin/DoctorForm.module.css'
 
@@ -17,6 +26,7 @@ export interface TestimonialFormInitial {
   role: string
   content: string
   rating: number
+  avatarUrl: string | null
   avatarInitials: string
   isPublished: boolean
   displayOrder: number
@@ -35,6 +45,7 @@ export function TestimonialForm({ initial, mode }: TestimonialFormProps) {
   const [role, setRole] = useState(initial.role)
   const [content, setContent] = useState(initial.content)
   const [rating, setRating] = useState(initial.rating)
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(initial.avatarUrl)
   const [avatarInitials, setAvatarInitials] = useState(initial.avatarInitials)
   const [avatarTouched, setAvatarTouched] = useState(mode === 'edit' && Boolean(initial.avatarInitials))
   const [isPublished, setIsPublished] = useState(initial.isPublished)
@@ -46,9 +57,21 @@ export function TestimonialForm({ initial, mode }: TestimonialFormProps) {
     fieldErrors: errors,
     success,
     setSubmitting,
+    setFormError,
+    clearFieldError,
     submit,
   } = useApiFormSubmit<{ id: string }>({
     defaultErrorMessage: 'Gagal menyimpan testimoni.',
+  })
+
+  const { uploading, fileInputRef, openPicker, uploadFromEvent } = useImageUpload({
+    folder: 'testimonials',
+    onSuccess: setAvatarUrl,
+    onError: setFormError,
+    onBeforeUpload: () => {
+      setFormError(null)
+      clearFieldError('avatarUrl')
+    },
   })
 
   function onNameChange(v: string) {
@@ -60,13 +83,14 @@ export function TestimonialForm({ initial, mode }: TestimonialFormProps) {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (submitting) return
+    if (submitting || uploading) return
 
     const payload = {
       name,
       role: role || null,
       content,
       rating,
+      avatarUrl,
       avatarInitials,
       isPublished,
       displayOrder: Number(displayOrder) || 0,
@@ -147,6 +171,61 @@ export function TestimonialForm({ initial, mode }: TestimonialFormProps) {
         <aside className={styles.col}>
           <h3 className={styles.sectionTitle}>Tampilan &amp; Status</h3>
 
+          <div className={styles.photoBlock}>
+            <div className={styles.photoPreview}>
+              {avatarUrl ? (
+                <Image
+                  src={avatarUrl}
+                  alt={`Preview foto ${name || 'testimoni'}`}
+                  fill
+                  sizes="320px"
+                  className={styles.photoImg}
+                />
+              ) : (
+                <ImageSquare weight="regular" className={styles.photoPlaceholder} />
+              )}
+              {uploading ? (
+                <div className={styles.photoOverlay}>
+                  <ImageIcon weight="regular" />
+                  <span>Mengunggah…</span>
+                </div>
+              ) : null}
+            </div>
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/jpeg,image/jpg,image/png,image/webp,image/avif"
+              onChange={uploadFromEvent}
+              className={styles.fileInput}
+              aria-hidden
+            />
+
+            <div className={styles.photoActions}>
+              <button
+                type="button"
+                onClick={openPicker}
+                disabled={uploading || submitting}
+                className={styles.btnSecondary}
+              >
+                <UploadSimple weight="regular" />
+                {avatarUrl ? 'Ganti Foto' : 'Unggah Foto'}
+              </button>
+              {avatarUrl ? (
+                <button
+                  type="button"
+                  onClick={() => setAvatarUrl(null)}
+                  disabled={uploading || submitting}
+                  className={styles.btnGhost}
+                >
+                  <Trash weight="regular" />
+                  Hapus
+                </button>
+              ) : null}
+            </div>
+            <p className={styles.hint}>Opsional. Jika kosong, publik memakai inisial avatar.</p>
+          </div>
+
           <FormField
             label="Inisial avatar"
             error={errors.avatarInitials}
@@ -198,9 +277,9 @@ export function TestimonialForm({ initial, mode }: TestimonialFormProps) {
         >
           Batal
         </Button>
-        <Button type="submit" variant="primary" size="md" disabled={submitting}>
+        <Button type="submit" variant="primary" size="md" disabled={submitting || uploading}>
           <FloppyDisk weight="regular" />
-          {submitting
+          {submitting || uploading
             ? 'Menyimpan…'
             : mode === 'create'
               ? 'Tambah Testimoni'
@@ -247,4 +326,3 @@ function StarRating({ value, onChange }: StarRatingProps) {
     </div>
   )
 }
-

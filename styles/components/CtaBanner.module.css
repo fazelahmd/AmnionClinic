@@ -67,3 +67,27 @@
     justify-content: center;
   }
 }
+
+@media (max-width: 420px) {
+  .banner {
+    padding: var(--s6) var(--s4);
+    box-shadow: 6px 6px 0 var(--rose);
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .desc {
+    font-size: 14px;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions a,
+  .actions button {
+    width: 100%;
+  }
+}

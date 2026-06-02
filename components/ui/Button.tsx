@@ -1,5 +1,5 @@
 import { forwardRef } from 'react'
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode, Ref } from 'react'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import styles from '@/styles/components/Button.module.css'
@@ -78,7 +78,15 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
     className,
   )
 
-  const label = <span className={styles.label}>{children}</span>
+  const buttonContent = (
+    <>
+      <span className={styles.insideBlock} aria-hidden="true" />
+      <span className={styles.textWrapper}>
+        <span className={styles.buttonLine} aria-hidden="true" />
+        <span className={styles.label}>{children}</span>
+      </span>
+    </>
+  )
 
   if ('href' in props && props.href) {
     const { href, ...anchorRest } = rest as AnchorHTMLAttributes<HTMLAnchorElement>
@@ -87,35 +95,35 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
     if (isExternal) {
       return (
         <a
-          ref={ref as React.Ref<HTMLAnchorElement>}
+          ref={ref as Ref<HTMLAnchorElement>}
           href={href!}
           className={classes}
           {...anchorRest}
         >
-          {label}
+          {buttonContent}
         </a>
       )
     }
 
     return (
       <Link
-        ref={ref as React.Ref<HTMLAnchorElement>}
+        ref={ref as Ref<HTMLAnchorElement>}
         href={href!}
         className={classes}
         {...anchorRest}
       >
-        {label}
+        {buttonContent}
       </Link>
     )
   }
 
   return (
     <button
-      ref={ref as React.Ref<HTMLButtonElement>}
+      ref={ref as Ref<HTMLButtonElement>}
       className={classes}
       {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
     >
-      {label}
+      {buttonContent}
     </button>
   )
 })

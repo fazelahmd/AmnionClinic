@@ -27,6 +27,7 @@ export interface PillarSummaryContent {
   badge: string
   title: string
   description: string
+  imageSrc: string
   items: string[]
   linkLabel: string
 }
@@ -55,7 +56,13 @@ export interface ServiceDetailEditableContent {
   hero: HeroContent
   heroTrust: Array<{ value: string; label: string }>
   detail: SectionContent
-  subServices: Array<{ title: string; description: string; icon: IconName }>
+  subServices: Array<{
+    title: string
+    description: string
+    icon: IconName
+    imageSrc: string
+    imageAlt: string
+  }>
   facility: SectionContent & {
     imageSrc: string
     imageAlt: string
@@ -114,6 +121,14 @@ export interface PublicSiteContent {
     pillarsHeader: SectionContent
     pillarSummaries: Record<ServiceSlug, PillarSummaryContent>
     cta: CtaContent
+  }
+  tentang: {
+    heroBackgroundSrc: string
+    heroBackgroundAlt: string
+    visionImageSrc: string
+    visionImageAlt: string
+    primaryCtaLabel: string
+    secondaryCtaLabel: string
   }
   services: Record<ServiceSlug, ServiceDetailEditableContent>
   kelas: {
@@ -182,7 +197,11 @@ function serviceDetailDefaults(service: ServiceContent): ServiceDetailEditableCo
       titleLines: service.detailTitle.lines,
       desc: service.detailDesc,
     },
-    subServices: service.subServices,
+    subServices: service.subServices.map((sub) => ({
+      ...sub,
+      imageSrc: sub.imageSrc ?? '',
+      imageAlt: sub.imageAlt ?? sub.title,
+    })),
     facility: {
       eyebrow: service.facilityEyebrow,
       titleLines: service.facilityTitle.lines,
@@ -270,6 +289,7 @@ export const PUBLIC_CONTENT_DEFAULTS: PublicSiteContent = {
         title: "Prenatal & Women's Care",
         description:
           'Pendampingan trimester pertama hingga menjelang persalinan dengan tim obgyn dan fetal medicine yang berpengalaman.',
+        imageSrc: '/images/nature-view-room.webp',
         items: [
           'Konsultasi Obgyn & USG 2D/4D',
           'Fetal Medicine & NIPT',
@@ -283,6 +303,7 @@ export const PUBLIC_CONTENT_DEFAULTS: PublicSiteContent = {
         title: 'Child & Family Care',
         description:
           'Tumbuh kembang anak yang sehat dan bahagia, didampingi dokter anak, psikolog, dan terapis yang ramah si kecil.',
+        imageSrc: '/images/child-room-full-view.webp',
         items: [
           'Dokter Spesialis Anak',
           'Psikologi Anak & Play Therapy',
@@ -296,6 +317,7 @@ export const PUBLIC_CONTENT_DEFAULTS: PublicSiteContent = {
         title: 'Beauty & Wellness Aman',
         description:
           'Treatment kecantikan yang dikurasi dokter - aman untuk bumil dan busui, dengan bahan dan prosedur yang transparan.',
+        imageSrc: '/images/lounge3.webp',
         items: [
           'Facial & Skin Booster',
           'Infus Vitamin & IV Therapy',
@@ -365,6 +387,7 @@ export const PUBLIC_CONTENT_DEFAULTS: PublicSiteContent = {
         title: "Prenatal & Women's Care",
         description:
           'Untuk kontrol kandungan, USG, skrining risiko, persiapan lahiran, dan dukungan menyusui.',
+        imageSrc: '/images/nature-view-room.webp',
         items: [
           'Konsultasi obgyn & USG',
           'Fetal medicine, NIPT, vaksin',
@@ -378,6 +401,7 @@ export const PUBLIC_CONTENT_DEFAULTS: PublicSiteContent = {
         title: 'Child & Family Care',
         description:
           'Untuk anak sakit, imunisasi, tumbuh kembang, psikologi, dan kebutuhan orang tua baru.',
+        imageSrc: '/images/child-room-full-view.webp',
         items: [
           'Dokter anak & imunisasi',
           'Tumbuh kembang dan psikologi',
@@ -391,6 +415,7 @@ export const PUBLIC_CONTENT_DEFAULTS: PublicSiteContent = {
         title: 'Beauty & Wellness Aman',
         description:
           'Untuk perawatan wajah, tubuh, dan wellness yang dipilih dengan pertimbangan medis.',
+        imageSrc: '/images/lounge3.webp',
         items: [
           'Facial bumil dan busui',
           'Skin booster dan infus vitamin',
@@ -408,6 +433,14 @@ export const PUBLIC_CONTENT_DEFAULTS: PublicSiteContent = {
       primaryLabel: 'Buat Janji',
       secondaryLabel: 'Hubungi Klinik',
     },
+  },
+  tentang: {
+    heroBackgroundSrc: '/images/lounge2.webp',
+    heroBackgroundAlt: 'Area lounge Amnion Clinic dengan sofa, jendela besar, dan cahaya alami',
+    visionImageSrc: '/images/nature-view-room.webp',
+    visionImageAlt: 'Ruang konsultasi Amnion Clinic dengan view alam',
+    primaryCtaLabel: 'Jadwalkan Kunjungan',
+    secondaryCtaLabel: 'Filosofi Kami',
   },
   services: {
     kehamilan: serviceDetailDefaults(SERVICES.kehamilan),
@@ -636,6 +669,17 @@ function serviceDetailSections(): PublicContentSection[] {
             rows: 2,
           },
           { path: `services.${slug}.subServices.${index}.icon`, label: `Sub-layanan ${index + 1} - Icon` },
+          {
+            path: `services.${slug}.subServices.${index}.imageSrc`,
+            label: `Sub-layanan ${index + 1} - Foto`,
+            type: 'image' as const,
+          },
+          {
+            path: `services.${slug}.subServices.${index}.imageAlt`,
+            label: `Sub-layanan ${index + 1} - Alt foto`,
+            type: 'textarea' as const,
+            rows: 2,
+          },
         ]),
       },
       {
@@ -688,7 +732,7 @@ export const PUBLIC_CONTENT_SECTIONS: PublicContentSection[] = [
       { path: 'layout.footerContactTitle', label: 'Judul kolom kontak footer' },
       { path: 'layout.footerPrivacyLabel', label: 'Label kebijakan privasi' },
       { path: 'layout.footerTermsLabel', label: 'Label syarat & ketentuan' },
-      { path: 'layout.facebookUrl', label: 'Facebook URL', type: 'image' },
+      { path: 'layout.facebookUrl', label: 'Facebook URL' },
       { path: 'layout.chatFallbackMessage', label: 'Pesan default chat', type: 'textarea', rows: 2 },
     ],
   },
@@ -723,6 +767,7 @@ export const PUBLIC_CONTENT_SECTIONS: PublicContentSection[] = [
       { path: `home.pillars.${slug}.badge`, label: `${SLUG_LABEL[slug]} - Badge` },
       { path: `home.pillars.${slug}.title`, label: `${SLUG_LABEL[slug]} - Judul` },
       { path: `home.pillars.${slug}.description`, label: `${SLUG_LABEL[slug]} - Deskripsi`, type: 'textarea' as const, rows: 2 },
+      { path: `home.pillars.${slug}.imageSrc`, label: `${SLUG_LABEL[slug]} - Foto kartu`, type: 'image' as const },
       { path: `home.pillars.${slug}.items`, label: `${SLUG_LABEL[slug]} - Items`, type: 'lines' as const },
       { path: `home.pillars.${slug}.linkLabel`, label: `${SLUG_LABEL[slug]} - Label link` },
     ]),
@@ -757,9 +802,23 @@ export const PUBLIC_CONTENT_SECTIONS: PublicContentSection[] = [
       { path: 'layanan.cta.secondaryLabel', label: 'CTA label kedua' },
       ...(Object.keys(SERVICES) as ServiceSlug[]).flatMap((slug) => [
         { path: `layanan.pillarSummaries.${slug}.description`, label: `${SLUG_LABEL[slug]} - Deskripsi`, type: 'textarea' as const, rows: 2 },
+        { path: `layanan.pillarSummaries.${slug}.imageSrc`, label: `${SLUG_LABEL[slug]} - Foto kartu`, type: 'image' as const },
         { path: `layanan.pillarSummaries.${slug}.items`, label: `${SLUG_LABEL[slug]} - Items`, type: 'lines' as const },
         { path: `layanan.pillarSummaries.${slug}.linkLabel`, label: `${SLUG_LABEL[slug]} - Label link` },
       ]),
+    ],
+  },
+  {
+    id: 'tentang',
+    eyebrow: 'Halaman Tentang Klinik',
+    title: 'Foto & Tombol',
+    fields: [
+      { path: 'tentang.heroBackgroundSrc', label: 'Hero - Foto background', type: 'image' },
+      { path: 'tentang.heroBackgroundAlt', label: 'Hero - Alt foto background', type: 'textarea', rows: 2 },
+      { path: 'tentang.visionImageSrc', label: 'Visi - Foto', type: 'image' },
+      { path: 'tentang.visionImageAlt', label: 'Visi - Alt foto', type: 'textarea', rows: 2 },
+      { path: 'tentang.primaryCtaLabel', label: 'Hero - Label tombol utama' },
+      { path: 'tentang.secondaryCtaLabel', label: 'Hero - Label tombol kedua' },
     ],
   },
   ...serviceDetailSections(),

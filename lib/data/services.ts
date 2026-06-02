@@ -44,6 +44,8 @@ export interface SubService {
   title: string
   description: string
   icon: IconName
+  imageSrc?: string
+  imageAlt?: string
 }
 
 export interface FacilityFeature {
@@ -129,36 +131,54 @@ export const SERVICES: Record<ServiceSlug, ServiceContent> = {
         description:
           'Pendampingan kehamilan & kesehatan reproduksi oleh dokter spesialis kandungan.',
         icon: 'Baby',
+        imageSrc:
+          '/images/cards/sub-services/kehamilan/amnion-subservice-kehamilan-konsultasi-obgyn-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet konsultasi obgyn di Amnion Clinic',
       },
       {
         title: 'USG 2D / 4D',
         description:
           'Pemantauan tumbuh kembang janin dengan teknologi terkini di ruang yang tenang.',
         icon: 'RadioButton',
+        imageSrc:
+          '/images/cards/sub-services/kehamilan/amnion-subservice-kehamilan-usg-2d-4d-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet pemeriksaan USG 2D dan 4D',
       },
       {
         title: 'Fetal Medicine & NIPT',
         description:
           'Skrining genetik non-invasif untuk mengetahui kondisi kromosom bayi sejak dini.',
         icon: 'Dna',
+        imageSrc:
+          '/images/cards/sub-services/kehamilan/amnion-subservice-kehamilan-fetal-medicine-nipt-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet konsultasi fetal medicine dan NIPT',
       },
       {
         title: 'Prenatal Yoga & Senam',
         description:
           'Kelas mingguan untuk meredakan keluhan dan mempersiapkan persalinan.',
         icon: 'PersonSimpleTaiChi',
+        imageSrc:
+          '/images/cards/sub-services/kehamilan/amnion-subservice-kehamilan-prenatal-yoga-senam-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet prenatal yoga dan senam hamil',
       },
       {
         title: 'Konseling Laktasi',
         description:
           'Persiapan menyusui & solusi masalah laktasi bersama konselor tersertifikasi.',
         icon: 'HeartStraight',
+        imageSrc:
+          '/images/cards/sub-services/kehamilan/amnion-subservice-kehamilan-konseling-laktasi-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet konseling laktasi',
       },
       {
         title: 'Postpartum Care',
         description:
           'Perawatan ibu pasca melahirkan — fisik dan mental, holistik dan personal.',
         icon: 'Flower',
+        imageSrc:
+          '/images/cards/sub-services/kehamilan/amnion-subservice-kehamilan-postpartum-care-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet postpartum care',
       },
     ],
     facilityEyebrow: 'Fasilitas Prenatal',
@@ -236,36 +256,54 @@ export const SERVICES: Record<ServiceSlug, ServiceContent> = {
         description:
           'Konsultasi tumbuh kembang, anak sakit, dan vaksinasi rutin dari dokter Sp.A.',
         icon: 'Stethoscope',
+        imageSrc:
+          '/images/cards/sub-services/anak/amnion-subservice-anak-dokter-spesialis-anak-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet konsultasi dokter spesialis anak',
       },
       {
         title: 'Psikologi Anak',
         description:
           'Asesmen dan terapi untuk isu emosi, perilaku, dan tumbuh kembang sosial.',
         icon: 'Brain',
+        imageSrc:
+          '/images/cards/sub-services/anak/amnion-subservice-anak-psikologi-anak-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet sesi psikologi anak',
       },
       {
         title: 'Newborn Care',
         description:
           'Perawatan bayi baru lahir — homecare 7 hari atau konsultasi di klinik.',
         icon: 'BabyCarriage',
+        imageSrc:
+          '/images/cards/sub-services/anak/amnion-subservice-anak-newborn-care-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet edukasi newborn care',
       },
       {
         title: 'MPASI & Nutrisi',
         description:
           'Workshop dan konsultasi MPASI agar transisi makan bayi berjalan lancar.',
         icon: 'BowlFood',
+        imageSrc:
+          '/images/cards/sub-services/anak/amnion-subservice-anak-mpasi-nutrisi-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet konsultasi MPASI dan nutrisi anak',
       },
       {
         title: 'Imunisasi Lengkap',
         description:
           'Vaksin sesuai jadwal IDAI dengan vaksin teregistrasi BPOM.',
         icon: 'Syringe',
+        imageSrc:
+          '/images/cards/sub-services/anak/amnion-subservice-anak-imunisasi-lengkap-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet konsultasi imunisasi anak',
       },
       {
         title: 'Terapi Tumbuh Kembang',
         description:
           'Play therapy dan stimulasi tumbuh kembang oleh terapis bersertifikat.',
         icon: 'Plant',
+        imageSrc:
+          '/images/cards/sub-services/anak/amnion-subservice-anak-terapi-tumbuh-kembang-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet terapi tumbuh kembang anak',
       },
     ],
     facilityEyebrow: 'Fasilitas Pediatric',
@@ -341,36 +379,54 @@ export const SERVICES: Record<ServiceSlug, ServiceContent> = {
         description:
           'Facial aman bumil & busui dengan produk yang sudah ditinjau kandungannya.',
         icon: 'Sparkle',
+        imageSrc:
+          '/images/cards/sub-services/beauty/amnion-subservice-beauty-facial-treatment-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet facial treatment',
       },
       {
         title: 'Skin Booster',
         description:
           'Injeksi hidrasi mendalam untuk kulit yang lebih kenyal dan glowing.',
         icon: 'Drop',
+        imageSrc:
+          '/images/cards/sub-services/beauty/amnion-subservice-beauty-skin-booster-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet konsultasi skin booster',
       },
       {
         title: 'Infus Vitamin',
         description:
           'IV therapy untuk imunitas, energi, dan recovery — in-clinic & homecare.',
         icon: 'Syringe',
+        imageSrc:
+          '/images/cards/sub-services/beauty/amnion-subservice-beauty-infus-vitamin-iv-therapy-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet infus vitamin',
       },
       {
         title: 'Body Shaping',
         description:
           'Proportional body shaping injection dengan teknologi non-invasif.',
         icon: 'PersonArmsSpread',
+        imageSrc:
+          '/images/cards/sub-services/beauty/amnion-subservice-beauty-body-shaping-non-invasive-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet konsultasi body shaping',
       },
       {
         title: 'Vaginal Care',
         description:
           'Vaginal wash dan rejuvenation oleh dokter — privasi terjaga.',
         icon: 'Heart',
+        imageSrc:
+          '/images/cards/sub-services/beauty/amnion-subservice-beauty-vaginal-care-private-consultation-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet konsultasi vaginal care',
       },
       {
         title: 'Stem Cell Therapy',
         description:
           'Terapi regeneratif untuk peremajaan kulit dan jaringan tubuh.',
         icon: 'Dna',
+        imageSrc:
+          '/images/cards/sub-services/beauty/amnion-subservice-beauty-stem-cell-therapy-regenerative-wellness-1600x1600.webp',
+        imageAlt: 'Ilustrasi siluet konsultasi stem cell therapy',
       },
     ],
     facilityEyebrow: 'Treatment Room',

@@ -1,6 +1,6 @@
 import Image from 'next/image'
-import { Armchair, Tree, SprayBottle } from '@phosphor-icons/react/dist/ssr'
 import type { AmbienceContent } from '@/lib/public-content/defaults'
+import { cn } from '@/lib/utils'
 import styles from '@/styles/components/AmbienceGallery.module.css'
 
 const DEFAULT_CONTENT: AmbienceContent = {
@@ -35,35 +35,69 @@ interface AmbienceGalleryProps {
   content?: AmbienceContent
 }
 
+interface AmbienceCard {
+  src: string
+  alt: string
+  title: string
+  desc: string
+  size: 'big' | 'small'
+}
+
+function AmbienceFlipCard({ src, alt, title, desc, size }: AmbienceCard) {
+  return (
+    <article className={cn(styles.flipCard, styles[size])} tabIndex={0}>
+      <div className={styles.flipInner}>
+        <div className={cn(styles.flipFace, styles.flipFront)}>
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={size === 'big' ? '(max-width: 1024px) 100vw, 50vw' : '(max-width: 1024px) 100vw, 25vw'}
+            className={styles.flipImage}
+          />
+        </div>
+        <div className={cn(styles.flipFace, styles.flipBack)}>
+          <span className={styles.flipKicker}>Ambience</span>
+          <h3>{title}</h3>
+          <p>{desc}</p>
+        </div>
+      </div>
+    </article>
+  )
+}
+
 export function AmbienceGallery({ content = DEFAULT_CONTENT }: AmbienceGalleryProps) {
   const [firstFeature, secondFeature, thirdFeature] = content.features
+  const cards: AmbienceCard[] = [
+    {
+      src: content.imageBigSrc,
+      alt: content.imageBigAlt,
+      title: firstFeature?.title ?? 'Ruang konsultasi private',
+      desc: firstFeature?.desc ?? content.desc,
+      size: 'big',
+    },
+    {
+      src: content.imageSmallOneSrc,
+      alt: content.imageSmallOneAlt,
+      title: secondFeature?.title ?? 'Area anak bertema taman',
+      desc: secondFeature?.desc ?? content.desc,
+      size: 'small',
+    },
+    {
+      src: content.imageSmallTwoSrc,
+      alt: content.imageSmallTwoAlt,
+      title: thirdFeature?.title ?? 'Standar higienis tinggi',
+      desc: thirdFeature?.desc ?? content.desc,
+      size: 'small',
+    },
+  ]
+
   return (
     <div className={styles.grid}>
       <div className={styles.images}>
-        <div className={styles.big}>
-          <Image
-            src={content.imageBigSrc}
-            alt={content.imageBigAlt}
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
-        </div>
-        <div className={styles.small}>
-          <Image
-            src={content.imageSmallOneSrc}
-            alt={content.imageSmallOneAlt}
-            fill
-            sizes="(max-width: 1024px) 100vw, 25vw"
-          />
-        </div>
-        <div className={styles.small}>
-          <Image
-            src={content.imageSmallTwoSrc}
-            alt={content.imageSmallTwoAlt}
-            fill
-            sizes="(max-width: 1024px) 100vw, 25vw"
-          />
-        </div>
+        {cards.map((card) => (
+          <AmbienceFlipCard key={`${card.src}-${card.title}`} {...card} />
+        ))}
       </div>
 
       <div className={styles.content}>
@@ -80,36 +114,6 @@ export function AmbienceGallery({ content = DEFAULT_CONTENT }: AmbienceGalleryPr
           </h2>
         </div>
         <p className={styles.contentDesc}>{content.desc}</p>
-
-        <div className={styles.featureList}>
-          <div className={styles.featureRow}>
-            <div className={`${styles.featureIc} ${styles.icRose}`}>
-              <Armchair weight="regular" />
-            </div>
-            <div className={styles.featureText}>
-              <h4>{firstFeature?.title}</h4>
-              <p>{firstFeature?.desc}</p>
-            </div>
-          </div>
-          <div className={styles.featureRow}>
-            <div className={`${styles.featureIc} ${styles.icSage}`}>
-              <Tree weight="regular" />
-            </div>
-            <div className={styles.featureText}>
-              <h4>{secondFeature?.title}</h4>
-              <p>{secondFeature?.desc}</p>
-            </div>
-          </div>
-          <div className={styles.featureRow}>
-            <div className={`${styles.featureIc} ${styles.icChampagne}`}>
-              <SprayBottle weight="regular" />
-            </div>
-            <div className={styles.featureText}>
-              <h4>{thirdFeature?.title}</h4>
-              <p>{thirdFeature?.desc}</p>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   )

@@ -56,6 +56,7 @@ export const PATCH = withApiHandler<RouteContext['params']>(
           role: parsed.role,
           content: parsed.content,
           rating: parsed.rating,
+          avatarUrl: parsed.avatarUrl,
           avatarInitials: parsed.avatarInitials,
           isPublished: parsed.isPublished,
           displayOrder: parsed.displayOrder,

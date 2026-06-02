@@ -10,6 +10,8 @@ interface PromoPhotoSliderProps {
   alt: string
   /** Interval auto-slide dalam ms. Default 4000. */
   autoplayMs?: number
+  /** Nonaktifkan fokus keyboard untuk salinan marquee duplikat. */
+  interactive?: boolean
 }
 
 function useReducedMotion(): boolean {
@@ -25,7 +27,12 @@ function useReducedMotion(): boolean {
   return reduced
 }
 
-export function PromoPhotoSlider({ photos, alt, autoplayMs = 4000 }: PromoPhotoSliderProps) {
+export function PromoPhotoSlider({
+  photos,
+  alt,
+  autoplayMs = 4000,
+  interactive = true,
+}: PromoPhotoSliderProps) {
   const [index, setIndex] = useState(0)
   const [hoverPaused, setHoverPaused] = useState(false)
   const [userPaused, setUserPaused] = useState(false)
@@ -105,6 +112,7 @@ export function PromoPhotoSlider({ photos, alt, autoplayMs = 4000 }: PromoPhotoS
             }}
             className={`${styles.navBtn} ${styles.navBtnPrev}`}
             aria-label="Foto sebelumnya"
+            tabIndex={interactive ? undefined : -1}
           >
             <CaretLeft weight="bold" />
           </button>
@@ -117,6 +125,7 @@ export function PromoPhotoSlider({ photos, alt, autoplayMs = 4000 }: PromoPhotoS
             }}
             className={`${styles.navBtn} ${styles.navBtnNext}`}
             aria-label="Foto berikutnya"
+            tabIndex={interactive ? undefined : -1}
           >
             <CaretRight weight="bold" />
           </button>
@@ -139,6 +148,7 @@ export function PromoPhotoSlider({ photos, alt, autoplayMs = 4000 }: PromoPhotoS
                   goTo(i)
                 }}
                 className={`${styles.dot} ${i === index ? styles.dotActive : ''}`}
+                tabIndex={interactive ? undefined : -1}
               />
             ))}
           </div>

@@ -3,10 +3,9 @@ import type { ReactNode } from 'react'
 interface ContentTitleProps {
   lines: string[]
   accent?: string
-  accentColor?: string
 }
 
-export function ContentTitle({ lines, accent, accentColor }: ContentTitleProps): ReactNode {
+export function ContentTitle({ lines, accent }: ContentTitleProps): ReactNode {
   const visibleLines = lines.filter(Boolean)
   return (
     <>
@@ -17,7 +16,7 @@ export function ContentTitle({ lines, accent, accentColor }: ContentTitleProps):
         </span>
       ))}
       {accent ? (
-        <span className={accentColor ? undefined : 'accent'} style={accentColor ? { color: accentColor } : undefined}>
+        <span className="accent">
           {accent}
         </span>
       ) : null}

@@ -463,13 +463,8 @@
 }
 
 .scheduleTimes .input {
-  width: 110px;
+  width: 100%;
   padding: var(--s2) var(--s3);
-}
-
-.scheduleSep {
-  color: var(--ink4);
-  font-weight: 600;
 }
 
 .scheduleAvail {

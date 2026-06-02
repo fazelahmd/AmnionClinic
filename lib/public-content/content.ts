@@ -16,7 +16,15 @@ function cloneDefaults(): PublicSiteContent {
 
 function mergeValue(defaultValue: unknown, incoming: unknown): unknown {
   if (Array.isArray(defaultValue)) {
-    return Array.isArray(incoming) ? incoming : defaultValue
+    if (!Array.isArray(incoming)) return defaultValue
+
+    const sample = defaultValue[0]
+    if (!isRecord(sample)) return incoming
+
+    return incoming.map((item, index) => {
+      const fallback = defaultValue[index] ?? sample
+      return mergeValue(fallback, item)
+    })
   }
 
   if (isRecord(defaultValue)) {

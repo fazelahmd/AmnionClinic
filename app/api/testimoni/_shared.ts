@@ -7,6 +7,7 @@ export const TESTIMONIAL_SELECT = {
   role: true,
   content: true,
   rating: true,
+  avatarUrl: true,
   avatarInitials: true,
   isPublished: true,
   displayOrder: true,
@@ -18,6 +19,7 @@ export interface TestimonialPayload {
   role?: unknown
   content?: unknown
   rating?: unknown
+  avatarUrl?: unknown
   avatarInitials?: unknown
   isPublished?: unknown
   displayOrder?: unknown
@@ -28,6 +30,7 @@ export interface ParsedTestimonial {
   role: string | null
   content: string
   rating: number
+  avatarUrl: string | null
   avatarInitials: string
   isPublished: boolean
   displayOrder: number
@@ -62,6 +65,7 @@ export function parseTestimonialPayload(
   const name = sanitizeText(payload.name, { maxLength: 120 })
   const role = sanitizeText(payload.role, { maxLength: 140 })
   const content = sanitizeText(payload.content, { maxLength: 1500, multiline: true })
+  const avatarUrl = sanitizeText(payload.avatarUrl, { maxLength: 500 })
   const avatarRaw = sanitizeText(payload.avatarInitials, { maxLength: 4 }).toUpperCase()
 
   if (name.length < 2) errors.name = 'Nama minimal 2 karakter.'
@@ -82,6 +86,7 @@ export function parseTestimonialPayload(
     role: role || null,
     content,
     rating: rating ?? 5,
+    avatarUrl: avatarUrl || null,
     avatarInitials,
     isPublished,
     displayOrder,

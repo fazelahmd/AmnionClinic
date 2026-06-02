@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { ArrowRight, CalendarCheck } from '@phosphor-icons/react/dist/ssr'
+import { CalendarCheck } from '@phosphor-icons/react/dist/ssr'
 import { Hero } from '@/components/public/Hero'
 import { ContentTitle } from '@/components/public/ContentTitle'
 import { SectionHeader } from '@/components/public/SectionHeader'
@@ -32,12 +32,6 @@ export async function generateMetadata({
   }
 }
 
-const accentColor: Record<string, string> = {
-  rose: 'var(--rose-d)',
-  sage: 'var(--sage-d)',
-  champagne: 'var(--champagne-d)',
-}
-
 const dbHeroBackgroundByPilar: Record<string, { src: string; alt: string }> = {
   KEHAMILAN: {
     src: '/images/Ruang-Obgyn.webp',
@@ -66,21 +60,41 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
   const service = staticService
   const editableService = service ? content.services[service.slug] : null
   const overrideDescription = dbService?.description || editableService?.hero.desc || service?.heroDesc
+  const staticHeroBackground = service
+    ? {
+        src: dbService?.heroImageUrl ?? editableService?.hero.backgroundSrc ?? service.heroBackground.src,
+        alt: dbService?.heroImageAlt ?? editableService?.hero.backgroundAlt ?? service.heroBackground.alt,
+      }
+    : null
+  const staticFacilityImage = service
+    ? {
+        src: dbService?.facilityImageUrl ?? editableService?.facility.imageSrc ?? service.facilityImage.src,
+        alt: dbService?.facilityImageAlt ?? editableService?.facility.imageAlt ?? service.facilityImage.alt,
+      }
+    : null
+  const dbHeroBackground = dbService
+    ? {
+        src:
+          dbService.heroImageUrl ??
+          dbHeroBackgroundByPilar[dbService.pilar]?.src ??
+          '/images/lounge-view.webp',
+        alt:
+          dbService.heroImageAlt ??
+          dbHeroBackgroundByPilar[dbService.pilar]?.alt ??
+          dbService.title,
+      }
+    : null
 
   return (
     <>
       {service ? (
         <Hero
-          background={{
-            src: editableService?.hero.backgroundSrc ?? service.heroBackground.src,
-            alt: editableService?.hero.backgroundAlt ?? service.heroBackground.alt,
-          }}
+          background={staticHeroBackground ?? service.heroBackground}
           eyebrow={editableService?.hero.eyebrow ?? service.heroEyebrow}
           title={
             <ContentTitle
               lines={editableService?.hero.titleLines ?? service.heroTitle.lines}
               accent={editableService?.hero.accent ?? service.heroTitle.accent}
-              accentColor={accentColor[service.tone]}
             />
           }
           desc={overrideDescription ?? service.heroDesc}
@@ -92,17 +106,13 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
           secondaryCta={{
             href: '#detail',
             label: 'Lihat Sub-layanan',
-            icon: <ArrowRight weight="regular" />,
           }}
           trust={editableService?.heroTrust ?? service.heroTrust}
         />
       ) : dbService ? (
         // Layanan baru di DB tanpa static struct — render hero minimal
         <Hero
-          background={dbHeroBackgroundByPilar[dbService.pilar] ?? {
-            src: '/images/lounge-view.webp',
-            alt: dbService.title,
-          }}
+          background={dbHeroBackground ?? { src: '/images/lounge-view.webp', alt: dbService.title }}
           eyebrow={dbService.title}
           title={<>{dbService.title}</>}
           desc={dbService.description}
@@ -132,7 +142,8 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
                     key={sub.title}
                     title={sub.title}
                     description={sub.description}
-                    icon={sub.icon}
+                    imageSrc={'imageSrc' in sub ? sub.imageSrc : undefined}
+                    imageAlt={'imageAlt' in sub ? sub.imageAlt : sub.title}
                     tone={service.tone}
                   />
                 ))}
@@ -147,7 +158,6 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
               >
                 <Button href="/dokter" variant="secondary" size="lg">
                   Lihat Dokter di Pilar Ini
-                  <ArrowRight weight="regular" />
                 </Button>
               </div>
             </div>
@@ -182,10 +192,7 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
               eyebrow={editableService?.facility.eyebrow ?? service.facilityEyebrow}
               title={{ lines: editableService?.facility.titleLines ?? service.facilityTitle.lines }}
               desc={editableService?.facility.desc ?? service.facilityDesc}
-              image={{
-                src: editableService?.facility.imageSrc ?? service.facilityImage.src,
-                alt: editableService?.facility.imageAlt ?? service.facilityImage.alt,
-              }}
+              image={staticFacilityImage ?? service.facilityImage}
               features={editableService?.facility.features ?? service.facilityFeatures}
               tone={service.tone}
             />

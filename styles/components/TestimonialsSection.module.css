@@ -7,10 +7,11 @@
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
-  padding-top: 5.5em;
+  margin-top: clamp(56px, 7vw, 104px);
+  padding-top: clamp(4.75em, 7vw, 6.75em);
   padding-bottom: 0;
   background:
-    linear-gradient(180deg, rgba(45, 74, 62, 0.96), var(--forest) 24%, #203a31 100%);
+    linear-gradient(180deg, rgb(45, 74, 62), var(--forest) 28%, #203a31 100%);
   color: var(--ivory);
 }
 
@@ -24,6 +25,11 @@
     linear-gradient(90deg, rgba(250, 246, 241, 0.035) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: linear-gradient(180deg, transparent, #000 22%, #000 84%, transparent);
+}
+
+.greenWave {
+  --wave-height: clamp(68px, 7vw, 108px);
+  z-index: 2;
 }
 
 .headerWrap {
@@ -159,8 +165,8 @@
   transform: translateY(54px) scale(0.98);
   transform-origin: center center;
   transition:
-    opacity 420ms var(--ease-out),
-    transform 520ms var(--ease-out);
+    opacity 680ms var(--ease-out),
+    transform 820ms var(--ease-out);
 }
 
 .testimonialCardActive {
@@ -330,8 +336,10 @@
 }
 
 .av {
+  position: relative;
   width: 52px;
   height: 52px;
+  overflow: hidden;
   border-radius: 50%;
   display: flex;
   flex: 0 0 52px;
@@ -341,6 +349,10 @@
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.02em;
+}
+
+.avImg {
+  object-fit: cover;
 }
 
 .avRose {
@@ -504,7 +516,16 @@
   }
 
   .experience {
-    padding-bottom: var(--s12);
+    padding-bottom: var(--s8);
+  }
+
+  .experienceGrid {
+    gap: var(--s4);
+  }
+
+  /* Hide sidebar menu on mobile — cards are all visible */
+  .stickyMenu {
+    display: none;
   }
 
   .stackContainer {
@@ -518,7 +539,7 @@
     height: auto;
     min-height: 0;
     display: grid;
-    gap: var(--s5);
+    gap: var(--s4);
   }
 
   .testimonialCard,
@@ -537,33 +558,60 @@
   }
 
   .cardAside {
-    min-height: 104px;
-    padding: var(--s5);
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    padding: var(--s4);
+    gap: var(--s4);
+  }
+
+  .cardNumber {
+    font-size: 36px;
   }
 
   .cardContent {
-    gap: var(--s4);
-    padding: var(--s6) var(--s5);
+    gap: var(--s3);
+    padding: var(--s5) var(--s4);
   }
 
   .quoteIcon {
-    width: 38px;
-    height: 38px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .stars {
+    font-size: 13px;
   }
 
   .text {
-    font-size: 17px;
-    line-height: 1.58;
+    font-size: 15px;
+    line-height: 1.5;
     text-wrap: auto;
   }
 
   .testimonialCardLong .text {
-    font-size: 15px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.45;
   }
 
   .author {
-    align-items: flex-start;
+    align-items: center;
+    gap: var(--s2);
+    padding-top: var(--s2);
+  }
+
+  .av {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .authorName {
+    font-size: 13px;
+  }
+
+  .authorRole {
+    font-size: 11px;
   }
 }
 
@@ -571,25 +619,65 @@
   .experience {
     padding-right: var(--s4);
     padding-left: var(--s4);
+    padding-bottom: var(--s6);
   }
 
-  .menuLinks {
-    grid-auto-columns: 156px;
+  .stickyFrame {
+    gap: var(--s3);
   }
 
   .cardAside {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: var(--s5);
+    padding: var(--s3);
+    gap: var(--s3);
+  }
+
+  .cardNumber {
+    font-size: 30px;
+  }
+
+  .asideMeta span {
+    font-size: 10px;
+  }
+
+  .asideMeta strong {
+    font-size: 12px;
+  }
+
+  .cardContent {
+    padding: var(--s4) var(--s3);
+    gap: var(--s2);
+  }
+
+  .quoteIcon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .stars {
+    font-size: 11px;
   }
 
   .text {
-    font-size: 17px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .testimonialCardLong .text {
+    font-size: 12px;
+    line-height: 1.4;
   }
 
   .av {
-    width: 46px;
-    height: 46px;
-    flex-basis: 46px;
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .authorName {
+    font-size: 12px;
+  }
+
+  .authorRole {
+    font-size: 10px;
   }
 }

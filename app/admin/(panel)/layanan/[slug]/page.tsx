@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPrisma } from '@/lib/db'
+import { getPublicContent } from '@/lib/queries/public-content'
 import { ServiceForm, type ServiceFormInitial } from '../ServiceForm'
 
 export const metadata: Metadata = {
@@ -26,11 +27,21 @@ async function loadService(slug: string): Promise<ServiceFormInitial | null> {
         description: true,
         content: true,
         iconName: true,
+        heroImageUrl: true,
+        heroImageAlt: true,
+        facilityImageUrl: true,
+        facilityImageAlt: true,
         isActive: true,
         displayOrder: true,
       },
     })
     if (!s) return null
+    const publicContent = await getPublicContent()
+    const serviceContent =
+      s.slug in publicContent.services
+        ? publicContent.services[s.slug as keyof typeof publicContent.services]
+        : null
+
     return {
       slug: s.slug,
       originalSlug: s.slug,
@@ -39,6 +50,10 @@ async function loadService(slug: string): Promise<ServiceFormInitial | null> {
       description: s.description,
       content: s.content,
       iconName: s.iconName ?? '',
+      heroImageUrl: s.heroImageUrl ?? serviceContent?.hero.backgroundSrc ?? '',
+      heroImageAlt: s.heroImageAlt ?? serviceContent?.hero.backgroundAlt ?? '',
+      facilityImageUrl: s.facilityImageUrl ?? serviceContent?.facility.imageSrc ?? '',
+      facilityImageAlt: s.facilityImageAlt ?? serviceContent?.facility.imageAlt ?? '',
       isActive: s.isActive,
       displayOrder: s.displayOrder,
     }

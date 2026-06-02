@@ -41,8 +41,10 @@ export const GET = withApiHandler<RouteContext['params']>(
 
     let doctor: { id: string; name: string; title: string } | null = null
     if (booking.doctorId) {
-      doctor = await prisma.doctor.findUnique({
-        where: { id: booking.doctorId },
+      doctor = await prisma.doctor.findFirst({
+        where: {
+          OR: [{ id: booking.doctorId }, { slug: booking.doctorId }],
+        },
         select: { id: true, name: true, title: true },
       })
     }

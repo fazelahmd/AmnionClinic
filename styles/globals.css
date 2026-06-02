@@ -109,9 +109,9 @@
   /* Motion */
   --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
-  --dur-fast:    0.15s;
-  --dur-base:    0.25s;
-  --dur-slow:    0.50s;
+  --dur-fast:    0.22s;
+  --dur-base:    0.38s;
+  --dur-slow:    0.76s;
 
   /* Layout */
   --max-w: 1080px;
@@ -136,6 +136,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -314,30 +315,6 @@ ul, ol {
   overflow-x: clip;
 }
 
-@keyframes sectionReveal {
-  from {
-    opacity: 0.01;
-    transform: translateY(28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .section > .container {
-    animation: sectionReveal 720ms var(--ease-out) both;
-  }
-
-  @supports (animation-timeline: view()) {
-    .section > .container {
-      animation-timeline: view();
-      animation-range: entry 0% cover 28%;
-    }
-  }
-}
-
 /* a11y */
 .sr-only {
   position: absolute;
@@ -367,8 +344,17 @@ ul, ol {
   .h2 { font-size: 36px; }
   .h3 { font-size: 28px; }
 
-  .container { padding: 0 var(--s5); }
+  .container { padding: 0 var(--s4); }
   .section   { padding: 3.5em 0; }
+}
+
+@media (max-width: 420px) {
+  .h1 { font-size: 36px; }
+  .h2 { font-size: 30px; }
+  .h3 { font-size: 24px; }
+  .h4 { font-size: 20px; }
+
+  .body-lg { font-size: 16px; }
 }
 
 /* ── REDUCED MOTION ──────────────────────────────── */

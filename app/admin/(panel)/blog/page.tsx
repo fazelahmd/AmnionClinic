@@ -187,7 +187,7 @@ export default async function AdminBlogPage({ searchParams }: PageProps) {
             </p>
             {data.dbAvailable ? (
               <Link href="/admin/blog/new" className={dashStyles.emptyLink}>
-                Tulis artikel pertama →
+                Tulis artikel pertama
               </Link>
             ) : null}
           </div>

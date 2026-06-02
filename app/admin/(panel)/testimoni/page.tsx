@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import type { Prisma } from '@prisma/client'
 import { Chats, Plus, Star } from '@phosphor-icons/react/dist/ssr'
@@ -65,6 +66,7 @@ async function loadData(filter: Filter, q: string) {
           role: true,
           content: true,
           rating: true,
+          avatarUrl: true,
           avatarInitials: true,
           isPublished: true,
           displayOrder: true,
@@ -89,6 +91,7 @@ async function loadData(filter: Filter, q: string) {
         role: string | null
         content: string
         rating: number
+        avatarUrl: string | null
         avatarInitials: string | null
         isPublished: boolean
         displayOrder: number
@@ -157,7 +160,7 @@ export default async function AdminTestimoniPage({ searchParams }: PageProps) {
             </p>
             {data.dbAvailable ? (
               <Link href="/admin/testimoni/new" className={dashStyles.emptyLink}>
-                Tambah testimoni pertama →
+                Tambah testimoni pertama
               </Link>
             ) : null}
           </div>
@@ -179,9 +182,21 @@ export default async function AdminTestimoniPage({ searchParams }: PageProps) {
                   </span>
 
                   <div className={styles.head}>
-                    <span className={`${styles.av} ${toneClass}`} aria-hidden>
-                      {initials || '?'}
-                    </span>
+                    {t.avatarUrl ? (
+                      <span className={styles.avPhoto} aria-hidden>
+                        <Image
+                          src={t.avatarUrl}
+                          alt=""
+                          fill
+                          sizes="44px"
+                          className={styles.avPhotoImg}
+                        />
+                      </span>
+                    ) : (
+                      <span className={`${styles.av} ${toneClass}`} aria-hidden>
+                        {initials || '?'}
+                      </span>
+                    )}
                     <div className={styles.identity}>
                       <h3 className={styles.name}>{t.name}</h3>
                       <p className={styles.role}>{t.role ?? '—'}</p>

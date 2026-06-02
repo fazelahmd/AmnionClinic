@@ -54,8 +54,7 @@ interface DoctorFormProps {
 
 interface ScheduleRowState {
   enabled: boolean
-  timeStart: string
-  timeEnd: string
+  times: string
   isAvailable: boolean
 }
 
@@ -77,6 +76,12 @@ const PILAR_LABEL: Record<Pilar, string> = {
   BEAUTY_WELLNESS: 'Beauty & Wellness',
 }
 
+function scheduleTimesValue(schedule: DoctorFormInitial['schedules'][number]) {
+  return schedule.timeEnd.trim()
+    ? `${schedule.timeStart}, ${schedule.timeEnd}`
+    : schedule.timeStart
+}
+
 function buildSchedulesState(
   initial: DoctorFormInitial['schedules'],
 ): SchedulesState {
@@ -86,11 +91,10 @@ function buildSchedulesState(
     state[key] = existing
       ? {
           enabled: true,
-          timeStart: existing.timeStart,
-          timeEnd: existing.timeEnd,
+          times: scheduleTimesValue(existing),
           isAvailable: existing.isAvailable,
         }
-      : { enabled: false, timeStart: '09:00', timeEnd: '17:00', isAvailable: true }
+      : { enabled: false, times: '09:00', isAvailable: true }
   }
   return state
 }
@@ -173,15 +177,14 @@ export function DoctorForm({ initial, mode }: DoctorFormProps) {
     [schedules],
   )
 
-async function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (submitting || uploading) return
 
     const schedulesPayload = DAYS.filter(({ key }) => schedules[key].enabled).map(
       ({ key }) => ({
         dayOfWeek: key,
-        timeStart: schedules[key].timeStart,
-        timeEnd: schedules[key].timeEnd,
+        times: schedules[key].times,
         isAvailable: schedules[key].isAvailable,
       }),
     )
@@ -252,10 +255,10 @@ async function onSubmit(event: FormEvent<HTMLFormElement>) {
           </FormField>
 
           <FormField
-            label="Spesialisasi (tipe)"
+            label="Kategori Tampilan"
             error={errors.specType}
             required
-            hint="Pilihan ini otomatis menentukan pilar & background card dokter."
+            hint="Untuk pilar, tone, dan background card. Spesialisasi publik tetap bebas diketik."
           >
             <select
               value={specType}
@@ -283,7 +286,7 @@ async function onSubmit(event: FormEvent<HTMLFormElement>) {
               label="Gelar / Title"
               error={errors.title}
               required
-              hint={`Saran dari spesialisasi: ${specConfig.suggestedTitle}`}
+              hint={`Saran dari kategori: ${specConfig.suggestedTitle}`}
             >
               <input
                 type="text"
@@ -296,7 +299,12 @@ async function onSubmit(event: FormEvent<HTMLFormElement>) {
               />
             </FormField>
 
-            <FormField label="Spesialisasi (detail role)" error={errors.specialization} required>
+            <FormField
+              label="Spesialisasi"
+              error={errors.specialization}
+              required
+              hint="Bebas diketik dan tampil di halaman publik."
+            >
               <input
                 type="text"
                 value={specialization}
@@ -409,7 +417,8 @@ async function onSubmit(event: FormEvent<HTMLFormElement>) {
           <div>
             <h3 className={styles.sectionTitle}>Jadwal Praktik</h3>
             <p className={styles.hint}>
-              Centang hari yang aktif. Format waktu 24 jam.
+              Centang hari aktif, lalu isi daftar jam praktik dipisah koma.
+              Contoh: 09:00, 10:30, 12:00.
               <strong> {activeSchedulesCount}</strong> hari aktif.
             </p>
           </div>
@@ -418,9 +427,13 @@ async function onSubmit(event: FormEvent<HTMLFormElement>) {
         <div className={styles.scheduleList}>
           {DAYS.map(({ key, label }) => {
             const row = schedules[key]
+            const payloadIndex = DAYS.filter(({ key: dayKey }) => schedules[dayKey].enabled)
+              .findIndex((day) => day.key === key)
             const error =
-              errors[`schedules.${DAYS.findIndex((d) => d.key === key)}.time`] ??
-              errors[`schedules.${DAYS.findIndex((d) => d.key === key)}.dayOfWeek`]
+              payloadIndex >= 0
+                ? errors[`schedules.${payloadIndex}.time`] ??
+                  errors[`schedules.${payloadIndex}.dayOfWeek`]
+                : undefined
             return (
               <div
                 key={key}
@@ -437,19 +450,12 @@ async function onSubmit(event: FormEvent<HTMLFormElement>) {
 
                 <div className={styles.scheduleTimes}>
                   <input
-                    type="time"
-                    value={row.timeStart}
-                    onChange={(e) => updateScheduleField(key, 'timeStart', e.target.value)}
+                    type="text"
+                    value={row.times}
+                    onChange={(e) => updateScheduleField(key, 'times', e.target.value)}
                     disabled={!row.enabled}
                     className={styles.input}
-                  />
-                  <span className={styles.scheduleSep}>–</span>
-                  <input
-                    type="time"
-                    value={row.timeEnd}
-                    onChange={(e) => updateScheduleField(key, 'timeEnd', e.target.value)}
-                    disabled={!row.enabled}
-                    className={styles.input}
+                    placeholder="09:00, 10:30, 12:00"
                   />
                 </div>
 
@@ -496,4 +502,3 @@ async function onSubmit(event: FormEvent<HTMLFormElement>) {
     </form>
   )
 }
-

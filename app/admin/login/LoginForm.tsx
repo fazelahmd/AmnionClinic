@@ -4,7 +4,6 @@ import { useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import {
-  ArrowRight,
   Envelope,
   Eye,
   EyeSlash,
@@ -126,7 +125,6 @@ export function LoginForm({ next }: LoginFormProps) {
             disabled={submitting}
           >
             {submitting ? 'Memverifikasi…' : 'Masuk'}
-            {!submitting ? <ArrowRight weight="regular" /> : null}
           </Button>
 
           <p className={styles.hint}>

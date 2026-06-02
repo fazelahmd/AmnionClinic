@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ArrowRight, CalendarCheck } from '@phosphor-icons/react/dist/ssr'
+import { CalendarCheck } from '@phosphor-icons/react/dist/ssr'
 import { Hero } from '@/components/public/Hero'
 import { ContentTitle } from '@/components/public/ContentTitle'
 import { SectionHeader } from '@/components/public/SectionHeader'
@@ -40,7 +40,6 @@ export default async function DokterPage() {
         secondaryCta={{
           href: '#daftar-dokter',
           label: 'Lihat Jadwal',
-          icon: <ArrowRight weight="regular" />,
         }}
         trust={[
           { value: '3', label: 'Pilar layanan' },

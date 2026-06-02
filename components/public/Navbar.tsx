@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { CalendarCheck, CaretDown, Clock, List, MapPin, X } from '@phosphor-icons/react/dist/ssr'
-import { useLanguage } from '@/components/public/LanguageProvider'
+import { Button } from '@/components/ui/Button'
 import { SERVICE_NAV_LINKS, SITE_NAV_LINKS } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
 import styles from '@/styles/components/Navbar.module.css'
@@ -72,7 +72,6 @@ export function Navbar({
   siteNavLinks = [...SITE_NAV_LINKS],
 }: NavbarProps) {
   const pathname = usePathname()
-  const { language, toggleLanguage } = useLanguage()
   const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
@@ -147,17 +146,9 @@ export function Navbar({
           </ul>
 
           <div className={styles.cta}>
-            <button
-              type="button"
-              className={styles.langToggle}
-              onClick={toggleLanguage}
-              aria-label={language === 'id' ? 'Switch content to English' : 'Ganti konten ke Bahasa Indonesia'}
-            >
-              {language === 'id' ? 'EN' : 'ID'}
-            </button>
-            <Link href="/booking" className={styles.bookingButton}>
+            <Button href="/booking" variant="primary" size="sm" className={styles.bookingButton}>
               {bookingLabel}
-            </Link>
+            </Button>
           </div>
 
           <button
@@ -233,17 +224,9 @@ export function Navbar({
             </div>
 
             <div className={styles.drawerCta}>
-              <button
-                type="button"
-                className={styles.drawerLangToggle}
-                onClick={toggleLanguage}
-                aria-label={language === 'id' ? 'Switch content to English' : 'Ganti konten ke Bahasa Indonesia'}
-              >
-                {language === 'id' ? 'English' : 'Indonesia'}
-              </button>
-              <Link href="/booking" className={styles.drawerBookingButton}>
+              <Button href="/booking" variant="primary" size="md" className={styles.drawerBookingButton}>
                 {bookingLabel}
-              </Link>
+              </Button>
             </div>
           </div>
         </aside>

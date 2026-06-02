@@ -87,7 +87,7 @@
 .portrait {
   object-fit: contain;
   object-position: bottom center;
-  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .card:hover .portrait {
@@ -117,7 +117,7 @@
   position: absolute;
   inset: 0;
   border-radius: var(--card-radius);
-  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.86s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: transform;
   z-index: 2;
 }
@@ -174,8 +174,8 @@
   opacity: 0;
   transform: translateY(20px);
   transition:
-    opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1) 0.1s,
-    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+    opacity 0.68s cubic-bezier(0.4, 0, 0.2, 1) 0.14s,
+    transform 0.68s cubic-bezier(0.4, 0, 0.2, 1) 0.14s;
   pointer-events: none;
 }
 
@@ -258,7 +258,7 @@
 
 @media (max-width: 640px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--s4);
   }
 
@@ -266,8 +266,12 @@
     min-height: auto;
   }
 
+  .card:hover {
+    transform: none;
+  }
+
   .photo {
-    height: 340px;
+    height: 280px;
   }
 
   .bodyCta {
@@ -280,6 +284,20 @@
     transform: translateY(0);
     pointer-events: auto;
     background: linear-gradient(0deg, rgba(0,0,0,0.55) 0%, transparent 100%);
+  }
+
+  .hoverName {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 420px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo {
+    height: 320px;
   }
 }
 

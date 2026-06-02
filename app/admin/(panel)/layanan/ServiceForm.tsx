@@ -1,16 +1,22 @@
 'use client'
 
-import { useState, useTransition, type FormEvent } from 'react'
+import { useState, useTransition, type ChangeEvent, type FormEvent, type RefObject } from 'react'
 import { useRouter } from 'next/navigation'
+import Image from 'next/image'
 import { Pilar } from '@prisma/client'
 import {
   ArrowLeft,
   CheckCircle,
   FloppyDisk,
+  Image as ImageIcon,
+  ImageSquare,
+  Trash,
+  UploadSimple,
   WarningCircle,
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/Button'
 import { RichTextEditor } from '@/components/admin/RichTextEditor'
+import { useImageUpload } from '@/lib/hooks/useImageUpload'
 import { slugify } from '@/lib/utils'
 import styles from '@/styles/components/admin/DoctorForm.module.css'
 
@@ -21,6 +27,10 @@ export interface ServiceFormInitial {
   description: string
   content: string
   iconName: string
+  heroImageUrl: string
+  heroImageAlt: string
+  facilityImageUrl: string
+  facilityImageAlt: string
   isActive: boolean
   displayOrder: number
   originalSlug?: string
@@ -50,6 +60,10 @@ export function ServiceForm({ initial, mode }: ServiceFormProps) {
   const [description, setDescription] = useState(initial.description)
   const [content, setContent] = useState(initial.content)
   const [iconName, setIconName] = useState(initial.iconName)
+  const [heroImageUrl, setHeroImageUrl] = useState(initial.heroImageUrl)
+  const [heroImageAlt, setHeroImageAlt] = useState(initial.heroImageAlt)
+  const [facilityImageUrl, setFacilityImageUrl] = useState(initial.facilityImageUrl)
+  const [facilityImageAlt, setFacilityImageAlt] = useState(initial.facilityImageAlt)
   const [isActive, setIsActive] = useState(initial.isActive)
   const [displayOrder, setDisplayOrder] = useState(String(initial.displayOrder))
 
@@ -57,6 +71,37 @@ export function ServiceForm({ initial, mode }: ServiceFormProps) {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
+
+  function clearImageError(field: string) {
+    setErrors((prev) => {
+      if (!prev[field]) return prev
+      const next = { ...prev }
+      delete next[field]
+      return next
+    })
+  }
+
+  const heroUpload = useImageUpload({
+    folder: 'services',
+    onSuccess: setHeroImageUrl,
+    onError: setFormError,
+    onBeforeUpload: () => {
+      setFormError(null)
+      clearImageError('heroImageUrl')
+    },
+  })
+
+  const facilityUpload = useImageUpload({
+    folder: 'services',
+    onSuccess: setFacilityImageUrl,
+    onError: setFormError,
+    onBeforeUpload: () => {
+      setFormError(null)
+      clearImageError('facilityImageUrl')
+    },
+  })
+
+  const uploading = heroUpload.uploading || facilityUpload.uploading
 
   function onTitleChange(v: string) {
     setTitle(v)
@@ -70,7 +115,7 @@ export function ServiceForm({ initial, mode }: ServiceFormProps) {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (submitting) return
+    if (submitting || uploading) return
 
     setSubmitting(true)
     setFormError(null)
@@ -84,6 +129,10 @@ export function ServiceForm({ initial, mode }: ServiceFormProps) {
       description,
       content,
       iconName: iconName || null,
+      heroImageUrl: heroImageUrl || null,
+      heroImageAlt: heroImageAlt || null,
+      facilityImageUrl: facilityImageUrl || null,
+      facilityImageAlt: facilityImageAlt || null,
       isActive,
       displayOrder: Number(displayOrder) || 0,
     }
@@ -259,6 +308,40 @@ export function ServiceForm({ initial, mode }: ServiceFormProps) {
             />
           </Field>
 
+          <ImageUploadField
+            label="Foto hero layanan"
+            hint="Tampil sebagai background /layanan/[slug] dan kartu layanan. JPG/PNG/WebP/AVIF, maks 5 MB."
+            value={heroImageUrl}
+            altValue={heroImageAlt}
+            altLabel="Alt foto hero"
+            previewAlt={heroImageAlt || title || 'Preview foto hero layanan'}
+            uploading={heroUpload.uploading}
+            submitting={submitting}
+            fileInputRef={heroUpload.fileInputRef}
+            openPicker={heroUpload.openPicker}
+            uploadFromEvent={heroUpload.uploadFromEvent}
+            onChange={setHeroImageUrl}
+            onAltChange={setHeroImageAlt}
+            error={errors.heroImageUrl}
+          />
+
+          <ImageUploadField
+            label="Foto fasilitas"
+            hint="Tampil di section fasilitas pada detail layanan untuk 3 pilar utama."
+            value={facilityImageUrl}
+            altValue={facilityImageAlt}
+            altLabel="Alt foto fasilitas"
+            previewAlt={facilityImageAlt || title || 'Preview foto fasilitas layanan'}
+            uploading={facilityUpload.uploading}
+            submitting={submitting}
+            fileInputRef={facilityUpload.fileInputRef}
+            openPicker={facilityUpload.openPicker}
+            uploadFromEvent={facilityUpload.uploadFromEvent}
+            onChange={setFacilityImageUrl}
+            onAltChange={setFacilityImageAlt}
+            error={errors.facilityImageUrl}
+          />
+
           <Field label="Status">
             <label className={styles.checkboxRow}>
               <input
@@ -292,9 +375,9 @@ export function ServiceForm({ initial, mode }: ServiceFormProps) {
         >
           Batal
         </Button>
-        <Button type="submit" variant="primary" size="md" disabled={submitting}>
+        <Button type="submit" variant="primary" size="md" disabled={submitting || uploading}>
           <FloppyDisk weight="regular" />
-          {submitting
+          {submitting || uploading
             ? 'Menyimpan…'
             : mode === 'create'
               ? 'Tambah Layanan'
@@ -302,6 +385,131 @@ export function ServiceForm({ initial, mode }: ServiceFormProps) {
         </Button>
       </footer>
     </form>
+  )
+}
+
+interface ImageUploadFieldProps {
+  label: string
+  hint: string
+  value: string
+  altValue: string
+  altLabel: string
+  previewAlt: string
+  uploading: boolean
+  submitting: boolean
+  fileInputRef: RefObject<HTMLInputElement>
+  openPicker: () => void
+  uploadFromEvent: (event: ChangeEvent<HTMLInputElement>) => Promise<string | null>
+  onChange: (value: string) => void
+  onAltChange: (value: string) => void
+  error?: string
+}
+
+function ImageUploadField({
+  label,
+  hint,
+  value,
+  altValue,
+  altLabel,
+  previewAlt,
+  uploading,
+  submitting,
+  fileInputRef,
+  openPicker,
+  uploadFromEvent,
+  onChange,
+  onAltChange,
+  error,
+}: ImageUploadFieldProps) {
+  return (
+    <FormFieldLike label={label} error={error} hint={hint}>
+      <div className={styles.photoBlock}>
+        <div className={styles.photoPreview}>
+          {value ? (
+            <Image
+              src={value}
+              alt={previewAlt}
+              fill
+              sizes="320px"
+              className={styles.photoImg}
+            />
+          ) : (
+            <ImageSquare weight="regular" className={styles.photoPlaceholder} />
+          )}
+          {uploading ? (
+            <div className={styles.photoOverlay}>
+              <ImageIcon weight="regular" />
+              <span>Mengunggah…</span>
+            </div>
+          ) : null}
+        </div>
+
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/jpeg,image/jpg,image/png,image/webp,image/avif"
+          onChange={uploadFromEvent}
+          className={styles.fileInput}
+          aria-hidden
+        />
+
+        <div className={styles.photoActions}>
+          <button
+            type="button"
+            onClick={openPicker}
+            disabled={uploading || submitting}
+            className={styles.btnSecondary}
+          >
+            <UploadSimple weight="regular" />
+            {value ? 'Ganti Foto' : 'Unggah Foto'}
+          </button>
+          {value ? (
+            <button
+              type="button"
+              onClick={() => onChange('')}
+              disabled={uploading || submitting}
+              className={styles.btnGhost}
+            >
+              <Trash weight="regular" />
+              Hapus
+            </button>
+          ) : null}
+        </div>
+
+        <input
+          type="text"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder="/images/namafile.webp atau URL hasil upload"
+          className={styles.input}
+          maxLength={500}
+        />
+        <textarea
+          value={altValue}
+          onChange={(event) => onAltChange(event.target.value)}
+          placeholder={altLabel}
+          className={styles.textarea}
+          maxLength={220}
+          rows={2}
+        />
+      </div>
+    </FormFieldLike>
+  )
+}
+
+function FormFieldLike({
+  label,
+  hint,
+  error,
+  children,
+}: FieldComponentProps) {
+  return (
+    <div className={styles.field}>
+      <div className={styles.label}>{label}</div>
+      {children}
+      {error ? <p className={styles.errorMsg}>{error}</p> : null}
+      {hint && !error ? <p className={styles.hint}>{hint}</p> : null}
+    </div>
   )
 }
 

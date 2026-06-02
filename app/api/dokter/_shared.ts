@@ -6,7 +6,7 @@ import { slugify } from '@/lib/utils'
 export const VALID_PILAR = new Set<string>(Object.values(Pilar))
 export const VALID_SPEC = new Set<string>(Object.values(SpecType))
 export const VALID_DAY = new Set<string>(Object.values(DayOfWeek))
-export const TIME_RE = /^([01]\d|2[0-3]):([0-5]\d)$/
+export const TIME_SLOT_RE = /^([01]?\d|2[0-3])(?:(?::|\.)([0-5]\d))?$/
 
 export const DOCTOR_SELECT = {
   id: true,
@@ -36,6 +36,7 @@ export const DOCTOR_SELECT = {
 
 interface SchedulePayload {
   dayOfWeek?: unknown
+  times?: unknown
   timeStart?: unknown
   timeEnd?: unknown
   isAvailable?: unknown
@@ -74,6 +75,40 @@ export interface ParsedDoctor {
   }>
 }
 
+function normalizeTimeSlot(raw: string): string | null {
+  const token = raw.trim().replace(/[;,.]+$/g, '')
+  if (!token) return null
+
+  const match = token.match(TIME_SLOT_RE)
+  if (!match) return null
+
+  const hour = match[1].padStart(2, '0')
+  const minute = match[2] ?? '00'
+  return `${hour}:${minute}`
+}
+
+function parseTimeSlots(value: unknown) {
+  const raw = sanitizeText(value, { maxLength: 240, multiline: true })
+  const tokens = raw.split(/[\s,;]+/).filter(Boolean)
+  const slots: string[] = []
+  const invalid: string[] = []
+  const seen = new Set<string>()
+
+  for (const token of tokens) {
+    const slot = normalizeTimeSlot(token)
+    if (!slot) {
+      invalid.push(token)
+      continue
+    }
+    if (!seen.has(slot)) {
+      seen.add(slot)
+      slots.push(slot)
+    }
+  }
+
+  return { slots, invalid }
+}
+
 export function parseDoctorPayload(
   payload: DoctorPayload,
   errors: Record<string, string>,
@@ -94,7 +129,7 @@ export function parseDoctorPayload(
   if (name.length < 2) errors.name = 'Nama dokter minimal 2 karakter.'
   if (!titleField) errors.title = 'Gelar / title wajib diisi.'
   if (!specialization) errors.specialization = 'Spesialisasi wajib diisi.'
-  if (!specType) errors.specType = 'Spesialisasi (tipe) wajib dipilih.'
+  if (specTypeRaw && !specType) errors.specType = 'Kategori tampilan tidak valid.'
   if (!bio) errors.bio = 'Bio singkat wajib diisi.'
   if (!slug) errors.slug = 'Slug tidak valid.'
 
@@ -115,8 +150,8 @@ export function parseDoctorPayload(
     const item = schedulesRaw[i] as SchedulePayload
     const dayRaw =
       typeof item.dayOfWeek === 'string' ? item.dayOfWeek.toUpperCase() : ''
-    const timeStart = typeof item.timeStart === 'string' ? item.timeStart.trim() : ''
-    const timeEnd = typeof item.timeEnd === 'string' ? item.timeEnd.trim() : ''
+    const rawTimes = item.times ?? item.timeStart
+    const { slots, invalid } = parseTimeSlots(rawTimes)
     const isAvailable = item.isAvailable === undefined ? true : Boolean(item.isAvailable)
 
     if (!VALID_DAY.has(dayRaw)) {
@@ -128,17 +163,23 @@ export function parseDoctorPayload(
       errors[`schedules.${i}.dayOfWeek`] = 'Hari duplikat.'
       continue
     }
-    if (!TIME_RE.test(timeStart) || !TIME_RE.test(timeEnd)) {
-      errors[`schedules.${i}.time`] = 'Format waktu harus HH:MM (24 jam).'
+    if (slots.length === 0) {
+      errors[`schedules.${i}.time`] = 'Isi minimal satu jam praktik.'
       continue
     }
-    if (timeStart >= timeEnd) {
-      errors[`schedules.${i}.time`] = 'Waktu mulai harus lebih kecil dari waktu selesai.'
+    if (invalid.length > 0) {
+      errors[`schedules.${i}.time`] =
+        'Format jam praktik harus seperti 09:00, 10.30, atau 12.'
       continue
     }
 
     seenDays.add(day)
-    schedules.push({ dayOfWeek: day, timeStart, timeEnd, isAvailable })
+    schedules.push({
+      dayOfWeek: day,
+      timeStart: slots.join(', '),
+      timeEnd: '',
+      isAvailable,
+    })
   }
 
   return {

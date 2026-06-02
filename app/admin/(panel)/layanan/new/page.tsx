@@ -14,6 +14,10 @@ const EMPTY: ServiceFormInitial = {
   description: '',
   content: '',
   iconName: '',
+  heroImageUrl: '',
+  heroImageAlt: '',
+  facilityImageUrl: '',
+  facilityImageAlt: '',
   isActive: true,
   displayOrder: 0,
 }

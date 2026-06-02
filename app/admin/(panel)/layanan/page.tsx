@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Pilar, Prisma } from '@prisma/client'
 import {
@@ -75,6 +76,7 @@ async function loadData(pilar: Pilar | null, q: string) {
           title: true,
           description: true,
           iconName: true,
+          heroImageUrl: true,
           isActive: true,
           displayOrder: true,
         },
@@ -104,6 +106,7 @@ async function loadData(pilar: Pilar | null, q: string) {
         title: string
         description: string
         iconName: string | null
+        heroImageUrl: string | null
         isActive: boolean
         displayOrder: number
       }>,
@@ -167,7 +170,7 @@ export default async function AdminLayananPage({ searchParams }: PageProps) {
             </p>
             {data.dbAvailable ? (
               <Link href="/admin/layanan/new" className={dashStyles.emptyLink}>
-                Tambah layanan pertama →
+                Tambah layanan pertama
               </Link>
             ) : null}
           </div>
@@ -189,9 +192,19 @@ export default async function AdminLayananPage({ searchParams }: PageProps) {
                           : 'linear-gradient(160deg, var(--champagne-s), var(--champagne-l))',
                   }}
                 >
-                  <div className={styles.photoPlaceholder}>
-                    <PilarIcon weight="regular" />
-                  </div>
+                  {s.heroImageUrl ? (
+                    <Image
+                      src={s.heroImageUrl}
+                      alt={s.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className={styles.photoImg}
+                    />
+                  ) : (
+                    <div className={styles.photoPlaceholder}>
+                      <PilarIcon weight="regular" />
+                    </div>
+                  )}
                   <span className={`${styles.pilarBadge} ${styles[`pilar_${s.pilar}`]}`}>
                     {PILAR_LABEL[s.pilar]}
                   </span>

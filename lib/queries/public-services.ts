@@ -10,6 +10,10 @@ export interface PublicServiceOverride {
   /** HTML konten panjang (Tiptap output). Kosong kalau belum diisi. */
   content: string
   iconName: string | null
+  heroImageUrl: string | null
+  heroImageAlt: string | null
+  facilityImageUrl: string | null
+  facilityImageAlt: string | null
   pilar: string
 }
 
@@ -20,6 +24,10 @@ interface DbService {
   description: string
   content: string
   iconName: string | null
+  heroImageUrl: string | null
+  heroImageAlt: string | null
+  facilityImageUrl: string | null
+  facilityImageAlt: string | null
 }
 
 function toPublic(row: DbService): PublicServiceOverride {
@@ -30,6 +38,37 @@ function toPublic(row: DbService): PublicServiceOverride {
     description: row.description,
     content: row.content,
     iconName: row.iconName,
+    heroImageUrl: row.heroImageUrl,
+    heroImageAlt: row.heroImageAlt,
+    facilityImageUrl: row.facilityImageUrl,
+    facilityImageAlt: row.facilityImageAlt,
+  }
+}
+
+export async function getPublicServices(): Promise<PublicServiceOverride[]> {
+  try {
+    const prisma = getPrisma()
+    const rows = await withPublicQueryTimeout(
+      prisma.service.findMany({
+        where: { isActive: true },
+        orderBy: [{ displayOrder: 'asc' }, { title: 'asc' }],
+        select: {
+          slug: true,
+          pilar: true,
+          title: true,
+          description: true,
+          content: true,
+          iconName: true,
+          heroImageUrl: true,
+          heroImageAlt: true,
+          facilityImageUrl: true,
+          facilityImageAlt: true,
+        },
+      }),
+    )
+    return rows.map(toPublic)
+  } catch {
+    return []
   }
 }
 
@@ -50,6 +89,10 @@ export async function getPublicServiceBySlug(slug: string): Promise<PublicServic
           description: true,
           content: true,
           iconName: true,
+          heroImageUrl: true,
+          heroImageAlt: true,
+          facilityImageUrl: true,
+          facilityImageAlt: true,
           isActive: true,
         },
       }),

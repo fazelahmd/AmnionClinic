@@ -159,7 +159,7 @@ export default async function AdminDokterPage({ searchParams }: PageProps) {
             </p>
             {data.dbAvailable ? (
               <Link href="/admin/dokter/new" className={dashStyles.emptyLink}>
-                Tambah dokter pertama →
+                Tambah dokter pertama
               </Link>
             ) : null}
           </div>

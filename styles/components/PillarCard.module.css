@@ -32,7 +32,7 @@
   cursor: pointer;
   text-decoration: none;
   color: var(--ivory);
-  transition: flex 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: flex 0.9s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: inset -1px 0 0 rgba(250, 246, 241, 0.1);
 }
 
@@ -55,7 +55,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .panel:hover .panelImage,
@@ -69,7 +69,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.75s ease;
 }
 
 /* Tone-specific overlays */
@@ -137,7 +137,7 @@
   height: 3px;
   margin-top: 1.5rem;
   background: var(--rose);
-  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width 0.78s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .panel.expanded .panelLine {
@@ -151,9 +151,9 @@
   opacity: 0;
   transform: translateY(12px);
   transition:
-    max-height 0.55s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 0.45s ease 0.1s,
-    transform 0.45s ease 0.1s;
+    max-height 0.82s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.68s ease 0.14s,
+    transform 0.68s ease 0.14s;
 }
 
 .panel.expanded .panelDesc {
@@ -174,20 +174,10 @@
 .panelLink {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
   font-size: 13px;
   font-weight: 600;
   color: var(--rose-l);
   letter-spacing: 0.02em;
-  transition: gap 0.3s ease;
-}
-
-.panel:hover .panelLink {
-  gap: 0.75rem;
-}
-
-.panelLink svg {
-  font-size: 16px;
 }
 
 /* ── Responsive ── */
@@ -201,26 +191,50 @@
 
   .panel {
     flex: none !important;
-    height: 220px;
-    padding: 2rem 1.5rem;
+    height: 180px;
+    padding: 1.5rem;
   }
 
   .panel.expanded {
-    height: 340px;
+    height: 300px;
     flex: none !important;
   }
 
   .panelHeading {
-    font-size: 28px;
+    font-size: 26px;
+  }
+
+  .panelLabel {
+    font-size: 10px;
+    letter-spacing: 0.3em;
   }
 
   .panelLine {
-    width: 4rem;
-    margin-top: 1rem;
+    width: 3rem;
+    margin-top: 0.8rem;
   }
 
   .panel.expanded .panelLine {
-    width: 8rem;
+    width: 6rem;
+  }
+
+  .panelDesc p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .panel {
+    height: 160px;
+    padding: 1.25rem;
+  }
+
+  .panel.expanded {
+    height: 280px;
+  }
+
+  .panelHeading {
+    font-size: 22px;
   }
 }
 

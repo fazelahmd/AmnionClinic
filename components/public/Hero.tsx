@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import Image from 'next/image'
 import {
-  ArrowRight,
   CalendarCheck,
 } from '@phosphor-icons/react/dist/ssr'
 import { ContentTitle } from '@/components/public/ContentTitle'
@@ -45,6 +44,7 @@ export interface HeroProps {
   trust?: HeroTrustItem[]
   /** Strip gelap melengkung di bagian bawah hero. */
   ribbon?: HeroRibbonItem[]
+  variant?: 'page' | 'home'
 }
 
 export function Hero({
@@ -52,12 +52,15 @@ export function Hero({
   mobileBackground,
   eyebrow,
   title,
-  desc,
+  variant = 'page',
 }: HeroProps) {
   const hasMobileBackground = Boolean(mobileBackground)
 
   return (
-    <section className={styles.hero} aria-label="Hero">
+    <section
+      className={`${styles.hero} ${variant === 'home' ? styles.homeHero : styles.pageHero}`}
+      aria-label="Hero"
+    >
       <div className={styles.stage}>
         <div className={styles.bg}>
           <Image
@@ -95,8 +98,6 @@ export function Hero({
             </div>
 
             <h1 className={styles.title}>{title}</h1>
-
-            <p className={styles.desc}>{desc}</p>
           </div>
         </div>
       </div>
@@ -125,6 +126,7 @@ const DEFAULT_HOME_HERO: HeroContent = {
 export function HomeHero({ content = DEFAULT_HOME_HERO }: HomeHeroProps) {
   return (
     <Hero
+      variant="home"
       background={{
         src: content.backgroundSrc,
         alt: content.backgroundAlt,
@@ -148,7 +150,6 @@ export function HomeHero({ content = DEFAULT_HOME_HERO }: HomeHeroProps) {
       secondaryCta={{
         href: '#layanan',
         label: 'Lihat Semua Layanan',
-        icon: <ArrowRight weight="regular" />,
       }}
     />
   )

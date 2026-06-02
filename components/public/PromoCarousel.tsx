@@ -45,36 +45,51 @@ function PromoCard({ promo, waNumber, keyPrefix, duplicate }: PromoCardProps) {
       role={duplicate ? undefined : 'listitem'}
       aria-hidden={duplicate ? true : undefined}
       aria-label={duplicate ? undefined : promo.title}
+      tabIndex={duplicate ? -1 : 0}
     >
-      <div className={styles.photoWrap}>
-        <PromoPhotoSlider photos={promo.photos} alt={promo.title} />
+      <div className={styles.media}>
+        <PromoPhotoSlider photos={promo.photos} alt={promo.title} interactive={!duplicate} />
       </div>
 
-      <div className={styles.body}>
-        {eventLabel ? (
-          <span className={styles.eventChip}>
-            <CalendarBlank weight="regular" />
-            {eventLabel}
-          </span>
-        ) : null}
+      <div className={styles.overlay} aria-hidden />
 
-        <h3 className={styles.title}>{promo.title}</h3>
-        <p className={styles.caption}>{promo.caption}</p>
+      <div className={styles.borderPanel}>
+        <div className={styles.body}>
+          <div className={styles.hoverHead}>
+            {eventLabel ? (
+              <span className={styles.eventChip}>
+                <CalendarBlank weight="regular" />
+                {eventLabel}
+              </span>
+            ) : null}
 
-        <div className={styles.footer}>
-          <Button
-            href={href}
-            variant="primary"
-            size="sm"
-            target="_blank"
-            rel="noopener noreferrer"
-            full
-            tabIndex={duplicate ? -1 : undefined}
-          >
-            <WhatsappLogo weight="fill" />
-            {promo.ctaLabel}
-          </Button>
+            <h3 className={styles.hoverTitle}>{promo.title}</h3>
+          </div>
+
+          <div className={styles.hoverBottom}>
+            <p className={styles.caption}>{promo.caption}</p>
+
+            <div className={styles.footer}>
+              <Button
+                href={href}
+                variant="primary"
+                size="sm"
+                target="_blank"
+                rel="noopener noreferrer"
+                full
+                tabIndex={duplicate ? -1 : undefined}
+              >
+                <WhatsappLogo weight="fill" />
+                {promo.ctaLabel}
+              </Button>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <div className={styles.titleLayer} aria-hidden>
+        <span className={styles.kicker}>{eventLabel ?? 'Promo Klinik'}</span>
+        <h3 className={styles.title}>{promo.title}</h3>
       </div>
     </article>
   )
@@ -100,7 +115,7 @@ export function PromoCarousel({ promos, waNumber, header = DEFAULT_HEADER }: Pro
         />
       </div>
 
-      <PromoMarquee>
+      <PromoMarquee pxPerSec={28}>
         {promos.map((promo) => (
           <PromoCard
             key={`a-${promo.id}`}

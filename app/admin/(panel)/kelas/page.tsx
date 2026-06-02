@@ -176,7 +176,7 @@ export default async function AdminKelasPage({ searchParams }: PageProps) {
             </p>
             {data.dbAvailable ? (
               <Link href="/admin/kelas/new" className={dashStyles.emptyLink}>
-                Tambah kelas pertama →
+                Tambah kelas pertama
               </Link>
             ) : null}
           </div>

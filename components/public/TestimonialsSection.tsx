@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import { Star, Quotes } from '@phosphor-icons/react/dist/ssr'
 import { ContentTitle } from '@/components/public/ContentTitle'
 import { SectionHeader } from '@/components/public/SectionHeader'
@@ -75,7 +76,12 @@ export function TestimonialsSection({ testimonials, header = DEFAULT_HEADER }: T
 
   return (
     <section className={cn('section', styles.section)} id="testimoni">
-      <WavyDivider position="top" />
+      <WavyDivider
+        position="top"
+        color="rgb(45, 74, 62)"
+        attached
+        className={styles.greenWave}
+      />
 
       <div className={styles.headerWrap}>
         <div className="container">
@@ -161,7 +167,17 @@ export function TestimonialsSection({ testimonials, header = DEFAULT_HEADER }: T
 
                           <div className={styles.author}>
                             <div className={cn(styles.av, styles[toneToAv[t.tone] as keyof typeof styles])}>
-                              {t.initials}
+                              {t.avatarUrl ? (
+                                <Image
+                                  src={t.avatarUrl}
+                                  alt={`Foto ${t.name}`}
+                                  fill
+                                  sizes="52px"
+                                  className={styles.avImg}
+                                />
+                              ) : (
+                                t.initials
+                              )}
                             </div>
                             <div>
                               <div className={styles.authorName}>{t.name}</div>

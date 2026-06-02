@@ -24,14 +24,20 @@ export type UploadFolder =
   | 'doctors'
   | 'classes'
   | 'articles'
+  | 'services'
+  | 'promos'
   | 'testimonials'
+  | 'public-content'
   | 'misc'
 
 export const VALID_FOLDERS: UploadFolder[] = [
   'doctors',
   'classes',
   'articles',
+  'services',
+  'promos',
   'testimonials',
+  'public-content',
   'misc',
 ]
 

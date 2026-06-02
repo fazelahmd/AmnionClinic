@@ -1,13 +1,16 @@
 'use client'
 
-import { useMemo, useState, useTransition, type FormEvent } from 'react'
+import { useMemo, useRef, useState, useTransition, type ChangeEvent, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import { FloppyDisk } from '@phosphor-icons/react'
+import Image from 'next/image'
+import { FloppyDisk, ImageSquare, Spinner, Trash, UploadSimple } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/Button'
 import { FormAlerts } from '@/components/admin/FormAlerts'
 import { FormField } from '@/components/admin/FormField'
 import { PUBLIC_CONTENT_SECTIONS, type PublicContentField, type PublicSiteContent } from '@/lib/public-content/defaults'
 import { useApiFormSubmit } from '@/lib/hooks/useApiFormSubmit'
+import { useImageUpload } from '@/lib/hooks/useImageUpload'
+import { cn } from '@/lib/utils'
 import formStyles from '@/styles/components/admin/DoctorForm.module.css'
 import styles from '@/styles/components/admin/AboutForm.module.css'
 
@@ -80,6 +83,8 @@ function textToFieldValue(text: string, field: PublicContentField): unknown {
 export function PublicContentForm({ initial }: PublicContentFormProps) {
   const router = useRouter()
   const [, startTransition] = useTransition()
+  const uploadTargetRef = useRef<PublicContentField | null>(null)
+  const [uploadTargetPath, setUploadTargetPath] = useState<string | null>(null)
   const [content, setContent] = useState<DraftContent>(() => clone(initial) as unknown as DraftContent)
   const [jsonDrafts, setJsonDrafts] = useState<Record<string, string>>(() => {
     const drafts: Record<string, string> = {}
@@ -100,9 +105,32 @@ export function PublicContentForm({ initial }: PublicContentFormProps) {
     fieldErrors,
     success,
     setSubmitting,
+    setFormError,
+    clearFieldError,
     submit,
   } = useApiFormSubmit<PublicSiteContent>({
     defaultErrorMessage: 'Gagal menyimpan konten publik.',
+  })
+
+  const {
+    uploading,
+    fileInputRef,
+    openPicker,
+    uploadFromEvent,
+  } = useImageUpload({
+    folder: 'public-content',
+    onSuccess: (url) => {
+      const target = uploadTargetRef.current
+      if (!target) return
+      updateField(target, url)
+      setUploadTargetPath(null)
+    },
+    onError: setFormError,
+    onBeforeUpload: () => {
+      const target = uploadTargetRef.current
+      if (target) clearFieldError(target.path)
+      setFormError(null)
+    },
   })
 
   const errors = useMemo(
@@ -126,6 +154,24 @@ export function PublicContentForm({ initial }: PublicContentFormProps) {
     setContent((prev) => setByPath(prev, field.path, textToFieldValue(text, field)))
   }
 
+  function openImagePicker(field: PublicContentField) {
+    uploadTargetRef.current = field
+    setUploadTargetPath(field.path)
+    openPicker()
+  }
+
+  async function onImageSelected(event: ChangeEvent<HTMLInputElement>) {
+    await uploadFromEvent(event)
+    setUploadTargetPath(null)
+  }
+
+  function clearImageField(field: PublicContentField) {
+    uploadTargetRef.current = null
+    setUploadTargetPath(null)
+    updateField(field, '')
+    clearFieldError(field.path)
+  }
+
   function buildPayload(): DraftContent | null {
     let payload = clone(content)
     const nextErrors: Record<string, string> = {}
@@ -144,7 +190,7 @@ export function PublicContentForm({ initial }: PublicContentFormProps) {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (submitting) return
+    if (submitting || uploading) return
 
     const payload = buildPayload()
     if (!payload) return
@@ -201,33 +247,94 @@ export function PublicContentForm({ initial }: PublicContentFormProps) {
                     ? jsonDrafts[field.path] ?? fieldValueToText(value, field)
                     : fieldValueToText(value, field)
                 const multiline = field.type === 'textarea' || field.type === 'lines' || field.type === 'json'
+                const isImage = field.type === 'image'
+                const isUploadingThis = uploading && uploadTargetPath === field.path
 
                 return (
-                  <FormField
+                  <div
                     key={field.path}
-                    label={field.label}
-                    hint={field.hint}
-                    error={errors[field.path]}
+                    className={cn(isImage && styles.imageField)}
                   >
-                    {multiline ? (
-                      <textarea
-                        value={fieldText}
-                        onChange={(e) => updateField(field, e.target.value)}
-                        className={formStyles.textarea}
-                        rows={field.rows ?? (field.type === 'lines' ? 5 : 3)}
-                        maxLength={field.maxLength}
-                        spellCheck={field.type !== 'json'}
-                      />
-                    ) : (
-                      <input
-                        type={field.type === 'image' ? 'text' : 'text'}
-                        value={fieldText}
-                        onChange={(e) => updateField(field, e.target.value)}
-                        className={formStyles.input}
-                        maxLength={field.maxLength}
-                      />
-                    )}
-                  </FormField>
+                    <FormField
+                      label={field.label}
+                      hint={field.hint}
+                      error={errors[field.path]}
+                    >
+                      {isImage ? (
+                        <div className={styles.imageControl}>
+                          <div className={styles.imagePreview}>
+                            {fieldText ? (
+                              <Image
+                                src={fieldText}
+                                alt={`Preview ${field.label}`}
+                                fill
+                                sizes="(max-width: 720px) 100vw, 520px"
+                                className={styles.imagePreviewImg}
+                              />
+                            ) : (
+                              <ImageSquare weight="regular" className={styles.imagePlaceholder} />
+                            )}
+                            {isUploadingThis ? (
+                              <div className={styles.imageOverlay}>
+                                <Spinner weight="regular" />
+                                <span>Mengunggah...</span>
+                              </div>
+                            ) : null}
+                          </div>
+
+                          <div className={styles.imageActions}>
+                            <button
+                              type="button"
+                              onClick={() => openImagePicker(field)}
+                              disabled={submitting || uploading}
+                              className={formStyles.btnSecondary}
+                            >
+                              <UploadSimple weight="regular" />
+                              {fieldText ? 'Ganti Foto' : 'Unggah Foto'}
+                            </button>
+                            {fieldText ? (
+                              <button
+                                type="button"
+                                onClick={() => clearImageField(field)}
+                                disabled={submitting || uploading}
+                                className={formStyles.btnGhost}
+                              >
+                                <Trash weight="regular" />
+                                Hapus
+                              </button>
+                            ) : null}
+                          </div>
+
+                          <input
+                            type="text"
+                            value={fieldText}
+                            onChange={(e) => updateField(field, e.target.value)}
+                            className={formStyles.input}
+                            maxLength={field.maxLength}
+                            placeholder="/images/namafile.webp atau URL hasil upload"
+                          />
+                          <p className={formStyles.hint}>JPG/PNG/WebP/AVIF, maks 5 MB. URL masih bisa diisi manual bila perlu.</p>
+                        </div>
+                      ) : multiline ? (
+                        <textarea
+                          value={fieldText}
+                          onChange={(e) => updateField(field, e.target.value)}
+                          className={formStyles.textarea}
+                          rows={field.rows ?? (field.type === 'lines' ? 5 : 3)}
+                          maxLength={field.maxLength}
+                          spellCheck={field.type !== 'json'}
+                        />
+                      ) : (
+                        <input
+                          type="text"
+                          value={fieldText}
+                          onChange={(e) => updateField(field, e.target.value)}
+                          className={formStyles.input}
+                          maxLength={field.maxLength}
+                        />
+                      )}
+                    </FormField>
+                  </div>
                 )
               })}
             </div>
@@ -236,9 +343,18 @@ export function PublicContentForm({ initial }: PublicContentFormProps) {
       </div>
 
       <footer className={formStyles.footer}>
-        <Button type="submit" variant="primary" size="md" disabled={submitting}>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/jpeg,image/jpg,image/png,image/webp,image/avif"
+          onChange={onImageSelected}
+          className={formStyles.fileInput}
+          aria-hidden
+        />
+
+        <Button type="submit" variant="primary" size="md" disabled={submitting || uploading}>
           <FloppyDisk weight="regular" />
-          {submitting ? 'Menyimpan...' : 'Simpan Konten Publik'}
+          {submitting ? 'Menyimpan...' : uploading ? 'Mengunggah...' : 'Simpan Konten Publik'}
         </Button>
       </footer>
     </form>

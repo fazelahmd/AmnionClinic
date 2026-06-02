@@ -59,7 +59,7 @@ export function Footer({
 }: FooterProps) {
   return (
     <footer className={styles.footer}>
-      <WavyDivider position="top" flip />
+      <WavyDivider position="top" color="var(--forest)" attached flip />
 
       <div className="container">
         <div className={styles.top}>

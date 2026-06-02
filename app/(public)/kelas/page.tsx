@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ArrowRight, CalendarBlank, CalendarCheck, Clock, Users, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
+import { CalendarBlank, CalendarCheck, Clock, Users, WhatsappLogo } from '@phosphor-icons/react/dist/ssr'
 import { Hero } from '@/components/public/Hero'
 import { ContentTitle } from '@/components/public/ContentTitle'
 import { SectionHeader } from '@/components/public/SectionHeader'
@@ -42,7 +42,6 @@ export default async function KelasPage() {
         primaryCta={{
           href: `#kelas-aktif`,
           label: 'Lihat Kelas Aktif',
-          icon: <ArrowRight weight="regular" />,
         }}
         secondaryCta={{
           href: whatsappUrl(

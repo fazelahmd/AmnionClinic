@@ -12,6 +12,10 @@ export const SERVICE_SELECT = {
   description: true,
   content: true,
   iconName: true,
+  heroImageUrl: true,
+  heroImageAlt: true,
+  facilityImageUrl: true,
+  facilityImageAlt: true,
   isActive: true,
   displayOrder: true,
   updatedAt: true,
@@ -24,6 +28,10 @@ export interface ServicePayload {
   description?: unknown
   content?: unknown
   iconName?: unknown
+  heroImageUrl?: unknown
+  heroImageAlt?: unknown
+  facilityImageUrl?: unknown
+  facilityImageAlt?: unknown
   isActive?: unknown
   displayOrder?: unknown
 }
@@ -35,6 +43,10 @@ export interface ParsedService {
   description: string
   content: string
   iconName: string | null
+  heroImageUrl: string | null
+  heroImageAlt: string | null
+  facilityImageUrl: string | null
+  facilityImageAlt: string | null
   isActive: boolean
   displayOrder: number
 }
@@ -47,6 +59,10 @@ export function parseServicePayload(
   const description = sanitizeText(payload.description, { maxLength: 600, multiline: true })
   const content = sanitizeHtml(payload.content, { maxLength: 50_000 })
   const iconRaw = sanitizeText(payload.iconName, { maxLength: 60 })
+  const heroImageUrl = sanitizeText(payload.heroImageUrl, { maxLength: 500 })
+  const heroImageAlt = sanitizeText(payload.heroImageAlt, { maxLength: 220, multiline: true })
+  const facilityImageUrl = sanitizeText(payload.facilityImageUrl, { maxLength: 500 })
+  const facilityImageAlt = sanitizeText(payload.facilityImageAlt, { maxLength: 220, multiline: true })
   const slugRaw = sanitizeText(payload.slug, { maxLength: 120 })
   const slug = slugRaw ? slugify(slugRaw) : slugify(title)
   const pilarRaw = sanitizeText(payload.pilar, { maxLength: 32 }).toUpperCase()
@@ -83,6 +99,10 @@ export function parseServicePayload(
     description,
     content,
     iconName,
+    heroImageUrl: heroImageUrl || null,
+    heroImageAlt: heroImageAlt || null,
+    facilityImageUrl: facilityImageUrl || null,
+    facilityImageAlt: facilityImageAlt || null,
     isActive,
     displayOrder,
   }

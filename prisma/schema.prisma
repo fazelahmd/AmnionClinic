@@ -49,16 +49,20 @@ model DoctorSchedule {
 }
 
 model Service {
-  id           String   @id @default(uuid())
-  slug         String   @unique
-  pilar        Pilar
-  title        String
-  description  String   @db.Text
-  content      String   @db.Text
-  iconName     String?
-  isActive     Boolean  @default(true)
-  displayOrder Int      @default(0)
-  updatedAt    DateTime @updatedAt
+  id               String   @id @default(uuid())
+  slug             String   @unique
+  pilar            Pilar
+  title            String
+  description      String   @db.Text
+  content          String   @db.Text
+  iconName         String?
+  heroImageUrl     String?
+  heroImageAlt     String?
+  facilityImageUrl String?
+  facilityImageAlt String?
+  isActive         Boolean  @default(true)
+  displayOrder     Int      @default(0)
+  updatedAt        DateTime @updatedAt
 
   @@map("services")
 }
@@ -135,6 +139,7 @@ model Testimonial {
   role           String?
   content        String   @db.Text
   rating         Int      @default(5)
+  avatarUrl      String?
   avatarInitials String?
   isPublished    Boolean  @default(false)
   displayOrder   Int      @default(0)

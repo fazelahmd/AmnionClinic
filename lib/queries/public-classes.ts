@@ -38,12 +38,18 @@ const STATIC_BY_ID: Record<string, ClassItem> = Object.fromEntries(
 )
 
 const CLASS_PHOTO_BY_ID: Record<string, string> = {
-  'prenatal-yoga': '/images/yoga-class.webp',
-  'senam-hamil': '/images/yoga-class.webp',
-  'workshop-mpasi': '/images/child-lounge.webp',
-  'workshop-newborn': '/images/child-room-full-view.webp',
-  'kelas-laktasi': '/images/lounge2.webp',
-  'live-adhd-parenting': '/images/pediatric-room.webp',
+  'prenatal-yoga':
+    '/images/cards/classes/amnion-class-prenatal-yoga-trimester-2-3-1600x1200.webp',
+  'senam-hamil':
+    '/images/cards/classes/amnion-class-senam-hamil-28-minggu-plus-1600x1200.webp',
+  'workshop-mpasi':
+    '/images/cards/classes/amnion-class-workshop-mpasi-pertama-demo-masak-1600x1200.webp',
+  'workshop-newborn':
+    '/images/cards/classes/amnion-class-workshop-newborn-care-calon-orang-tua-1600x1200.webp',
+  'kelas-laktasi':
+    '/images/cards/classes/amnion-class-laktasi-menyusui-konselor-busui-1600x1200.webp',
+  'live-adhd-parenting':
+    '/images/cards/classes/amnion-class-live-adhd-parenting-psikolog-anak-1600x1200.webp',
 }
 
 function quotaLabel(quota: number, registered: number): number | string {

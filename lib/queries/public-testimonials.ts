@@ -11,6 +11,7 @@ export interface PublicTestimonial {
   role: string
   content: string
   rating: number
+  avatarUrl: string | null
   initials: string
   tone: TestimonialTone
 }
@@ -25,6 +26,7 @@ const STATIC_FALLBACK: PublicTestimonial[] = [
     content:
       'Sistem by appointment-nya luar biasa. Tidak perlu antri, dokternya langsung ada, dan suasana kliniknya sangat nyaman untuk ibu hamil. Suami juga betah nemenin.',
     rating: 5,
+    avatarUrl: null,
     initials: 'AS',
     tone: 'rose',
   },
@@ -35,6 +37,7 @@ const STATIC_FALLBACK: PublicTestimonial[] = [
     content:
       'Workshop MPASI-nya sangat informatif. Anak saya jadi lebih lahap makan setelah mengikuti panduan dari dokter anak di sini. Ruang anaknya juga menyenangkan banget.',
     rating: 5,
+    avatarUrl: null,
     initials: 'RW',
     tone: 'sage',
   },
@@ -45,6 +48,7 @@ const STATIC_FALLBACK: PublicTestimonial[] = [
     content:
       'Treatment beauty-nya aman untuk bumil dan hasilnya nyata. Tidak perlu khawatir soal kandungan produk — semua sudah dikurasi dokter dan dijelaskan satu per satu.',
     rating: 5,
+    avatarUrl: null,
     initials: 'DP',
     tone: 'champagne',
   },
@@ -70,6 +74,7 @@ export async function getPublicTestimonials(options: Options = {}): Promise<Publ
           role: true,
           content: true,
           rating: true,
+          avatarUrl: true,
           avatarInitials: true,
         },
       }),
@@ -83,6 +88,7 @@ export async function getPublicTestimonials(options: Options = {}): Promise<Publ
       role: row.role ?? '',
       content: row.content,
       rating: row.rating,
+      avatarUrl: row.avatarUrl,
       initials: row.avatarInitials || getInitials(row.name),
       tone: TONE_CYCLE[index % TONE_CYCLE.length],
     }))

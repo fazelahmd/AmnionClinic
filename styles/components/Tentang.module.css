@@ -1,56 +1,166 @@
 .philosophyGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--s5);
 }
 
-.philosophyCard {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--s4);
-  padding: var(--s6) 0 0;
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--line2);
-  border-radius: var(--card-radius);
-  overflow: visible;
-  isolation: isolate;
-  box-shadow: none;
-  transition:
-    border-color var(--dur-fast) var(--ease-out);
-}
-
-.philosophyCard:hover {
-  transform: none;
-  border-color: rgba(207, 138, 64, 0.52);
-  box-shadow: none;
-}
-
-.philosophyCard:nth-child(even) {
+.philosophyGrid .flipCard:nth-child(even) {
   margin-top: var(--s5);
 }
 
-.philosophyCard::after {
-  display: none;
-}
-
-.philosophyIcon {
+.flipCard {
   position: relative;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--rose-s);
-  color: var(--rose-d);
-  border: 1px solid rgba(46, 74, 112, 0.10);
-  box-shadow: 0 8px 18px -14px rgba(207, 138, 64, 0.38);
+  min-height: 340px;
+  border-radius: var(--card-radius);
+  perspective: 1200px;
+  outline: none;
 }
 
-.philosophyIcon svg {
+.featureList .flipCard {
+  min-height: 220px;
+}
+
+.flipCard:focus-visible {
+  outline: 2px solid rgba(45, 74, 62, 0.56);
+  outline-offset: 4px;
+}
+
+.flipInner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 980ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flipCard:hover .flipInner,
+.flipCard:focus-visible .flipInner {
+  transform: rotateX(180deg);
+}
+
+.flipFace {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 16px 46px rgba(45, 74, 62, 0.12);
+}
+
+.flipFront {
+  background: var(--forest);
+}
+
+.flipFront::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(14, 31, 25, 0.03), rgba(14, 31, 25, 0.34)),
+    linear-gradient(120deg, rgba(14, 31, 25, 0.28), transparent 60%);
+  pointer-events: none;
+}
+
+.flipImage {
+  object-fit: cover;
+  transform: scale(1.01);
+  transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flipCard:hover .flipImage,
+.flipCard:focus-visible .flipImage {
+  transform: scale(1.06);
+}
+
+.flipBack {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--s6);
+  color: var(--ivory);
+  background:
+    linear-gradient(180deg, rgba(250, 246, 241, 0.08), transparent 34%),
+    linear-gradient(145deg, #865d5e 0%, #2d4a3e 100%);
+  transform: rotateX(180deg);
+}
+
+.featureList .flipBack {
+  background:
+    linear-gradient(180deg, rgba(250, 246, 241, 0.08), transparent 34%),
+    linear-gradient(145deg, #6c8a70 0%, #244839 100%);
+}
+
+.flipBack::before {
+  content: '';
+  position: absolute;
+  right: -8%;
+  bottom: -18%;
+  left: -8%;
+  height: 42%;
+  background:
+    linear-gradient(165deg, transparent 0 18%, rgba(250, 246, 241, 0.13) 18% 24%, transparent 24% 100%),
+    linear-gradient(12deg, transparent 0 42%, rgba(250, 246, 241, 0.09) 42% 48%, transparent 48% 100%);
+  pointer-events: none;
+}
+
+.flipFront::before,
+.flipBack::after {
+  content: '';
+  position: absolute;
+  inset: var(--s4);
+  z-index: 2;
+  border: 1px solid rgba(250, 246, 241, 0.18);
+  border-radius: calc(var(--card-radius) - var(--s2));
+  pointer-events: none;
+}
+
+.flipBack > * {
+  position: relative;
+  z-index: 1;
+}
+
+.flipKicker {
+  display: block;
+  margin-bottom: var(--s3);
+  color: rgba(250, 246, 241, 0.78);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.flipBack h3 {
+  max-width: 12ch;
+  margin: 0;
+  color: var(--ivory);
+  font-family: var(--f-heading);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.featureList .flipBack h3 {
+  max-width: 16ch;
   font-size: 24px;
+  line-height: 1.08;
+}
+
+.flipBack p {
+  max-width: 340px;
+  margin: var(--s4) 0 0;
+  color: rgba(250, 246, 241, 0.82);
+  font-size: 14px;
+  line-height: 1.64;
+}
+
+.featureList .flipBack p {
+  margin-top: var(--s3);
+  font-size: 13px;
+  line-height: 1.58;
 }
 
 .philosophyTitle {
@@ -62,18 +172,10 @@
   line-height: 1.2;
 }
 
-.philosophyDesc {
-  position: relative;
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--ink3);
-}
-
 .visionGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: var(--s12);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s8);
 }
 
 .visionContent {
@@ -90,72 +192,20 @@
 }
 
 .featureList {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--s5);
-}
-
-.featureRow {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--s4);
-}
-
-.featureIcon {
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--card-radius);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--rose-s);
-  color: var(--rose-d);
-  border: 1px solid rgba(46, 74, 112, 0.10);
-  box-shadow: 0 6px 14px -10px rgba(207, 138, 64, 0.38);
-}
-
-.featureIcon svg {
-  font-size: 20px;
-}
-
-.featureText h4 {
-  font-family: var(--f-body);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.3;
-  margin-bottom: 4px;
-  letter-spacing: 0.01em;
-}
-
-.featureText p {
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--ink3);
-}
-
-.visionImage {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--card-radius);
-  overflow: hidden;
-  border: 1px solid rgba(46, 74, 112, 0.10);
-  box-shadow: 0 12px 26px -24px rgba(46, 74, 112, 0.38);
-}
-
-.visionImage img {
-  object-fit: cover;
 }
 
 @media (max-width: 960px) {
   .philosophyGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s4);
   }
-  .visionGrid {
-    grid-template-columns: 1fr;
-    gap: var(--s8);
+
+  .featureList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s4);
   }
 }
 
@@ -163,11 +213,114 @@
   .philosophyGrid {
     grid-template-columns: 1fr;
   }
-  .philosophyCard {
-    padding: var(--s6) 0 0;
+
+  .featureList {
+    grid-template-columns: 1fr;
+  }
+
+  .philosophyGrid .flipCard:nth-child(even) {
     margin-top: 0;
   }
+
+  .flipCard {
+    min-height: 280px;
+  }
+
+  .featureList .flipCard {
+    min-height: 220px;
+  }
+
+  .flipBack {
+    padding: var(--s5);
+  }
+
+  .flipBack h3 {
+    font-size: 26px;
+  }
+
+  .visionDesc {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 420px) {
+  .flipCard {
+    min-height: 240px;
+  }
+
+  .featureList .flipCard {
+    min-height: 200px;
+  }
+
+  .flipBack {
+    padding: var(--s4);
+  }
+
+  .flipBack h3 {
+    font-size: 22px;
+  }
+
+  .flipBack p {
+    font-size: 13px;
+  }
+
+  .visionDesc {
+    font-size: 14px;
+  }
+
   .philosophyTitle {
-    font-size: 21px;
+    font-size: 20px;
+  }
+}
+
+@media (hover: none) {
+  .flipCard,
+  .featureList .flipCard {
+    min-height: auto;
+    perspective: none;
+  }
+
+  .flipInner,
+  .flipCard:hover .flipInner,
+  .flipCard:focus-visible .flipInner {
+    position: relative;
+    transform: none;
+  }
+
+  .flipFace {
+    position: relative;
+    inset: auto;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+  }
+
+  .flipFront {
+    min-height: 280px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .featureList .flipFront {
+    min-height: 210px;
+  }
+
+  .flipBack {
+    min-height: 0;
+    margin-top: -1px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flipInner,
+  .flipImage {
+    transition: none;
+  }
+
+  .flipCard:hover .flipInner,
+  .flipCard:focus-visible .flipInner {
+    transform: none;
   }
 }

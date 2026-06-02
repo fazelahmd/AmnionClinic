@@ -1,13 +1,11 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import {
-  ArrowRight,
   CalendarCheck,
 } from '@phosphor-icons/react/dist/ssr'
 import { Hero } from '@/components/public/Hero'
 import { SectionHeader } from '@/components/public/SectionHeader'
 import { CtaBanner } from '@/components/public/CtaBanner'
-import { resolveIcon } from '@/lib/about-icons'
 import { getPublicAbout } from '@/lib/queries/public-about'
 import { getPublicContent } from '@/lib/queries/public-content'
 import styles from '@/styles/components/Tentang.module.css'
@@ -22,18 +20,79 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
+const PHILOSOPHY_IMAGES = [
+  {
+    src: '/images/nature-view-room.webp',
+    alt: 'Ruang konsultasi Amnion Clinic dengan cahaya natural',
+  },
+  {
+    src: '/images/child-room-full-view.webp',
+    alt: 'Ruang anak Amnion Clinic yang ramah keluarga',
+  },
+  {
+    src: '/images/lounge3.webp',
+    alt: 'Area lounge Amnion Clinic yang tenang',
+  },
+]
+
+const VISION_IMAGES = [
+  {
+    src: '/images/bed-view-ambience.webp',
+    alt: 'Ruang pemeriksaan Amnion Clinic yang privat',
+  },
+  {
+    src: '/images/child-lounge-ambience.webp',
+    alt: 'Lounge anak Amnion Clinic bertema taman',
+  },
+  {
+    src: '/images/front-office-ambience.webp',
+    alt: 'Front office Amnion Clinic dengan suasana hangat',
+  },
+]
+
+interface AboutFlipCardProps {
+  title: string
+  desc: string
+  image: { src: string; alt: string }
+  label: string
+}
+
+function AboutFlipCard({ title, desc, image, label }: AboutFlipCardProps) {
+  return (
+    <article className={styles.flipCard} tabIndex={0}>
+      <div className={styles.flipInner}>
+        <div className={`${styles.flipFace} ${styles.flipFront}`}>
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes="(max-width: 960px) 100vw, 33vw"
+            className={styles.flipImage}
+          />
+        </div>
+        <div className={`${styles.flipFace} ${styles.flipBack}`}>
+          <span className={styles.flipKicker}>{label}</span>
+          <h3>{title}</h3>
+          <p>{desc}</p>
+        </div>
+      </div>
+    </article>
+  )
+}
+
 export default async function TentangKlinikPage() {
   const [about, content] = await Promise.all([
     getPublicAbout(),
     getPublicContent(),
   ])
+  const tentang = content.tentang
 
   return (
     <>
       <Hero
         background={{
-          src: '/images/lounge2.webp',
-          alt: 'Area lounge Amnion Clinic dengan sofa, jendela besar, dan cahaya alami',
+          src: tentang.heroBackgroundSrc,
+          alt: tentang.heroBackgroundAlt,
         }}
         eyebrow={about.heroEyebrow}
         title={
@@ -47,13 +106,12 @@ export default async function TentangKlinikPage() {
         desc={about.heroDesc}
         primaryCta={{
           href: '#booking',
-          label: 'Jadwalkan Kunjungan',
+          label: tentang.primaryCtaLabel,
           icon: <CalendarCheck weight="regular" />,
         }}
         secondaryCta={{
           href: '#filosofi',
-          label: 'Filosofi Kami',
-          icon: <ArrowRight weight="regular" />,
+          label: tentang.secondaryCtaLabel,
         }}
         trust={about.trustStats}
       />
@@ -75,18 +133,15 @@ export default async function TentangKlinikPage() {
           />
 
           <div className={styles.philosophyGrid}>
-            {about.philosophyItems.map((item, idx) => {
-              const Icon = resolveIcon(item.iconKey)
-              return (
-                <article key={idx} className={styles.philosophyCard}>
-                  <span className={styles.philosophyIcon} aria-hidden>
-                    <Icon weight="regular" />
-                  </span>
-                  <h3 className={styles.philosophyTitle}>{item.title}</h3>
-                  <p className={styles.philosophyDesc}>{item.desc}</p>
-                </article>
-              )
-            })}
+            {about.philosophyItems.map((item, idx) => (
+              <AboutFlipCard
+                key={`${item.title}-${idx}`}
+                title={item.title}
+                desc={item.desc}
+                image={PHILOSOPHY_IMAGES[idx % PHILOSOPHY_IMAGES.length]}
+                label="Filosofi"
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -109,31 +164,18 @@ export default async function TentangKlinikPage() {
               <p className={styles.visionDesc}>{about.visionDesc}</p>
 
               <div className={styles.featureList}>
-                {about.visionFeatures.map((f, idx) => {
-                  const Icon = resolveIcon(f.iconKey)
-                  return (
-                    <div key={idx} className={styles.featureRow}>
-                      <span className={styles.featureIcon} aria-hidden>
-                        <Icon weight="regular" />
-                      </span>
-                      <div className={styles.featureText}>
-                        <h4>{f.title}</h4>
-                        <p>{f.desc}</p>
-                      </div>
-                    </div>
-                  )
-                })}
+                {about.visionFeatures.map((f, idx) => (
+                  <AboutFlipCard
+                    key={`${f.title}-${idx}`}
+                    title={f.title}
+                    desc={f.desc}
+                    image={VISION_IMAGES[idx % VISION_IMAGES.length]}
+                    label="Visi"
+                  />
+                ))}
               </div>
             </div>
 
-            <div className={styles.visionImage}>
-              <Image
-                src="/images/nature-view-room.webp"
-                alt="Ruang konsultasi Amnion Clinic dengan view alam"
-                fill
-                sizes="(max-width: 960px) 100vw, 50vw"
-              />
-            </div>
           </div>
         </div>
       </section>

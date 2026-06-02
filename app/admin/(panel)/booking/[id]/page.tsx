@@ -77,8 +77,10 @@ async function loadBooking(id: string) {
 
     let doctor: { name: string; title: string } | null = null
     if (booking.doctorId) {
-      doctor = await prisma.doctor.findUnique({
-        where: { id: booking.doctorId },
+      doctor = await prisma.doctor.findFirst({
+        where: {
+          OR: [{ id: booking.doctorId }, { slug: booking.doctorId }],
+        },
         select: { name: true, title: true },
       })
     }

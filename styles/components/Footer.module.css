@@ -2,6 +2,7 @@
 .footer {
   position: relative;
   background: var(--forest);
+  margin-top: clamp(52px, 6vw, 92px);
   padding: 7em 0 2em;
   color: var(--ivory);
   border-top: 0;
@@ -149,17 +150,66 @@
 
 @media (max-width: 640px) {
   .footer {
-    padding: 5em 0 2em;
+    padding: 4em 0 1.5em;
   }
 
   .top {
     grid-template-columns: 1fr;
-    gap: var(--s8);
+    gap: var(--s6);
+  }
+
+  .logoImg {
+    height: 48px;
+  }
+
+  .brandDesc {
+    font-size: 13px;
   }
 
   .bottom {
     flex-direction: column;
     gap: var(--s4);
     text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer {
+    padding: 3em 0 1.5em;
+  }
+
+  .top {
+    gap: var(--s5);
+  }
+
+  .logoImg {
+    height: 42px;
+  }
+
+  .col h5 {
+    font-size: 12px;
+    margin-bottom: var(--s3);
+  }
+
+  .col a {
+    font-size: 13px;
+  }
+
+  .contactRow {
+    font-size: 12px;
+  }
+
+  .social a {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+
+  .bottom {
+    font-size: 11px;
+  }
+
+  .bottomLinks {
+    gap: var(--s4);
   }
 }

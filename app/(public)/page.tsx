@@ -14,7 +14,7 @@ import { ClassCard, ClassGrid } from '@/components/public/ClassCard'
 import { ClassIcon } from '@/components/public/ClassIcon'
 import { TestimonialsSection } from '@/components/public/TestimonialsSection'
 import { CtaBanner } from '@/components/public/CtaBanner'
-import { CLASSES } from '@/lib/data/classes'
+import { getPublicClasses } from '@/lib/queries/public-classes'
 import { getPublicContent } from '@/lib/queries/public-content'
 import { getPublicPromos } from '@/lib/queries/public-promos'
 import { getPublicSettings } from '@/lib/queries/public-settings'
@@ -23,18 +23,23 @@ import { getPublicTestimonials } from '@/lib/queries/public-testimonials'
 export const revalidate = 300
 
 const BERANDA_CLASS_IDS = ['prenatal-yoga', 'workshop-mpasi', 'kelas-laktasi'] as const
-const BERANDA_CLASSES = BERANDA_CLASS_IDS
-  .map((id) => CLASSES.find((c) => c.id === id))
-  .filter((c): c is NonNullable<typeof c> => Boolean(c))
+const BERANDA_CLASS_ID_SET = new Set<string>(BERANDA_CLASS_IDS)
 
 export default async function HomePage() {
-  const [content, testimonials, promos, settings] = await Promise.all([
+  const [content, testimonials, promos, settings, classes] = await Promise.all([
     getPublicContent(),
     getPublicTestimonials({ limit: 3 }),
     getPublicPromos({ limit: 8 }),
     getPublicSettings(),
+    getPublicClasses(),
   ])
   const home = content.home
+  const featuredClasses = [
+    ...BERANDA_CLASS_IDS
+      .map((id) => classes.find((c) => c.id === id))
+      .filter((c): c is NonNullable<typeof c> => Boolean(c)),
+    ...classes.filter((c) => !BERANDA_CLASS_ID_SET.has(c.id)),
+  ].slice(0, 3)
 
   const pillarItems = [
     {
@@ -43,6 +48,7 @@ export default async function HomePage() {
       badge: home.pillars.kehamilan.badge,
       title: home.pillars.kehamilan.title,
       description: home.pillars.kehamilan.description,
+      image: home.pillars.kehamilan.imageSrc,
       items: home.pillars.kehamilan.items,
       linkLabel: home.pillars.kehamilan.linkLabel,
       href: '/layanan/kehamilan',
@@ -54,6 +60,7 @@ export default async function HomePage() {
       badge: home.pillars.anak.badge,
       title: home.pillars.anak.title,
       description: home.pillars.anak.description,
+      image: home.pillars.anak.imageSrc,
       items: home.pillars.anak.items,
       linkLabel: home.pillars.anak.linkLabel,
       href: '/layanan/anak',
@@ -65,6 +72,7 @@ export default async function HomePage() {
       badge: home.pillars.beauty.badge,
       title: home.pillars.beauty.title,
       description: home.pillars.beauty.description,
+      image: home.pillars.beauty.imageSrc,
       items: home.pillars.beauty.items,
       linkLabel: home.pillars.beauty.linkLabel,
       href: '/layanan/beauty',
@@ -74,7 +82,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <HomeAnimatedHero />
+      <HomeAnimatedHero content={home.hero} />
       <MarqueeStrip items={home.marqueeItems} />
 
       {/* ── 3 Pilar Layanan — Horizontal Accordion ── */}
@@ -110,7 +118,7 @@ export default async function HomePage() {
           />
 
           <ClassGrid>
-            {BERANDA_CLASSES.map((c) => (
+            {featuredClasses.map((c) => (
               <ClassCard
                 key={c.id}
                 {...c}

@@ -165,7 +165,7 @@ export default async function AdminPromoPage({ searchParams }: PageProps) {
             </p>
             {data.dbAvailable ? (
               <Link href="/admin/promo/new" className={dashStyles.emptyLink}>
-                Tambah promo pertama →
+                Tambah promo pertama
               </Link>
             ) : null}
           </div>

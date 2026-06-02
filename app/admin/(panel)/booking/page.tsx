@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BookingStatus, Prisma } from '@prisma/client'
 import {
-  ArrowRight,
   CalendarBlank,
   MagnifyingGlass,
 } from '@phosphor-icons/react/dist/ssr'
@@ -239,7 +238,6 @@ export default async function AdminBookingListPage({ searchParams }: PageProps) 
                   <td className={styles.rowAction}>
                     <Link href={`/admin/booking/${b.id}`} className={styles.detailLink}>
                       Detail
-                      <ArrowRight weight="regular" />
                     </Link>
                   </td>
                 </tr>
