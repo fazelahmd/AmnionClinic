@@ -57,9 +57,13 @@ export const POST = withApiHandler(
       )
     }
 
-    await prisma.adminUser.update({
+    // Jangan gagalkan login hanya karena metadata audit gagal tersimpan.
+    // Di serverless, write tambahan ini bisa sesekali kena transient DB error.
+    void prisma.adminUser.update({
       where: { id: user.id },
       data: { lastLogin: new Date() },
+    }).catch((error) => {
+      console.error('Failed to update admin lastLogin', error)
     })
 
     let token: string

@@ -24,6 +24,15 @@ interface ApiHandlerOptions {
 const DEFAULT_FALLBACK = 'Terjadi kesalahan pada server.'
 const DEFAULT_DB_UNAVAILABLE = 'Database belum dikonfigurasi.'
 
+function isDynamicServerUsageError(error: unknown) {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'digest' in error &&
+    (error as { digest?: unknown }).digest === 'DYNAMIC_SERVER_USAGE'
+  )
+}
+
 /**
  * Bungkus route handler dengan error-handling konsisten:
  *  - ApiError → status yang dibawa error (mis. 401 dari requireAdmin)
@@ -50,7 +59,11 @@ export function withApiHandler<P = Record<string, string>>(
       if (error instanceof Error && error.message === 'DATABASE_URL is not configured') {
         return NextResponse.json({ error: dbUnavailable }, { status: 503 })
       }
-      options.onUnexpectedError?.(error)
+      if (options.onUnexpectedError) {
+        options.onUnexpectedError(error)
+      } else if (!isDynamicServerUsageError(error)) {
+        console.error('Unexpected API error', error)
+      }
       return NextResponse.json({ error: fallback }, { status: 500 })
     }
   }

@@ -15,38 +15,36 @@ interface PageProps {
 }
 
 async function loadDoctor(id: string): Promise<DoctorFormInitial | null> {
-  try {
-    const prisma = getPrisma()
-    const doctor = await prisma.doctor.findUnique({
-      where: { id },
-      select: {
-        id: true,
-        slug: true,
-        name: true,
-        title: true,
-        specialization: true,
-        pilar: true,
-        specType: true,
-        bio: true,
-        photoUrl: true,
-        isActive: true,
-        displayOrder: true,
-        schedules: {
-          select: {
-            dayOfWeek: true,
-            timeStart: true,
-            timeEnd: true,
-            isAvailable: true,
-          },
-          orderBy: { dayOfWeek: 'asc' },
+  const prisma = getPrisma()
+  const doctor = await prisma.doctor.findFirst({
+    where: {
+      OR: [{ id }, { slug: id }],
+    },
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      title: true,
+      specialization: true,
+      pilar: true,
+      specType: true,
+      bio: true,
+      photoUrl: true,
+      isActive: true,
+      displayOrder: true,
+      schedules: {
+        select: {
+          dayOfWeek: true,
+          timeStart: true,
+          timeEnd: true,
+          isAvailable: true,
         },
+        orderBy: { dayOfWeek: 'asc' },
       },
-    })
-    if (!doctor) return null
-    return doctor
-  } catch {
-    return null
-  }
+    },
+  })
+  if (!doctor) return null
+  return doctor
 }
 
 export default async function AdminDokterEditPage({ params }: PageProps) {
