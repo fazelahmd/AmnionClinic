@@ -3,6 +3,7 @@ interface SanitizeOptions {
   multiline?: boolean
 }
 
+
 const ENTITY_MAP: Record<string, string> = {
   amp: '&',
   lt: '<',
