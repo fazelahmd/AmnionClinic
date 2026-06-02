@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { CaretLeft, CaretRight } from '@phosphor-icons/react'
 import styles from '@/styles/components/PromoCarousel.module.css'
@@ -33,13 +33,15 @@ export function PromoPhotoSlider({
   autoplayMs = 4000,
   interactive = true,
 }: PromoPhotoSliderProps) {
+  const rootRef = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
   const [hoverPaused, setHoverPaused] = useState(false)
   const [userPaused, setUserPaused] = useState(false)
+  const [visibilityPaused, setVisibilityPaused] = useState(false)
   const count = photos.length
   const reducedMotion = useReducedMotion()
 
-  const playing = count > 1 && !hoverPaused && !userPaused && !reducedMotion
+  const playing = count > 1 && !hoverPaused && !userPaused && !visibilityPaused && !reducedMotion
 
   const goPrev = useCallback(() => {
     setIndex((i) => (i - 1 + count) % count)
@@ -65,11 +67,34 @@ export function PromoPhotoSlider({
     return () => window.clearInterval(id)
   }, [playing, count, autoplayMs])
 
+  // The hover overlay sits above the photo, so pause from the whole card.
+  useEffect(() => {
+    if (count <= 1) return
+    const root = rootRef.current
+    const card = root?.closest('article')
+    if (!card) return
+
+    const pause = () => setHoverPaused(true)
+    const resume = () => setHoverPaused(false)
+
+    card.addEventListener('mouseenter', pause)
+    card.addEventListener('mouseleave', resume)
+    card.addEventListener('focusin', pause)
+    card.addEventListener('focusout', resume)
+
+    return () => {
+      card.removeEventListener('mouseenter', pause)
+      card.removeEventListener('mouseleave', resume)
+      card.removeEventListener('focusin', pause)
+      card.removeEventListener('focusout', resume)
+    }
+  }, [count])
+
   // Pause when tab is hidden — saves CPU and avoids skipping forward when user returns.
   useEffect(() => {
     if (count <= 1) return
     function onVisibilityChange() {
-      setHoverPaused(document.hidden)
+      setVisibilityPaused(document.hidden)
     }
     document.addEventListener('visibilitychange', onVisibilityChange)
     return () => document.removeEventListener('visibilitychange', onVisibilityChange)
@@ -77,9 +102,8 @@ export function PromoPhotoSlider({
 
   return (
     <div
+      ref={rootRef}
       className={styles.photo}
-      onMouseEnter={() => setHoverPaused(true)}
-      onMouseLeave={() => setHoverPaused(false)}
       onTouchStart={pauseFromUserInteraction}
       onClick={pauseFromUserInteraction}
     >
