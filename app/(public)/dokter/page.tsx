@@ -17,10 +17,8 @@ export const metadata: Metadata = {
 }
 
 export default async function DokterPage() {
-  const [content, doctors] = await Promise.all([
-    getPublicContent(),
-    getPublicDoctors(),
-  ])
+  const content = await getPublicContent()
+  const doctors = await getPublicDoctors()
   const dokter = content.dokter
   return (
     <>

@@ -36,10 +36,8 @@ function formatDate(date: string) {
 }
 
 export default async function BlogDetailPage({ params }: { params: { slug: string } }) {
-  const [content, article] = await Promise.all([
-    getPublicContent(),
-    getPublicArticleBySlug(params.slug),
-  ])
+  const content = await getPublicContent()
+  const article = await getPublicArticleBySlug(params.slug)
   if (!article) notFound()
   const blog = content.blog
 

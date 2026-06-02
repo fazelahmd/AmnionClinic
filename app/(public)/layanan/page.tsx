@@ -55,10 +55,8 @@ const PILLAR_ICON_BY_ENUM = {
 } as const
 
 export default async function LayananIndexPage() {
-  const [content, activeServices] = await Promise.all([
-    getPublicContent(),
-    getPublicServices(),
-  ])
+  const content = await getPublicContent()
+  const activeServices = await getPublicServices()
   const layanan = content.layanan
   const servicesBySlug = new Map(activeServices.map((service) => [service.slug, service]))
   const mainPillars = SERVICE_SLUGS.map((slug) => {

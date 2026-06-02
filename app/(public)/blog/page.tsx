@@ -28,10 +28,8 @@ function formatDate(date: string) {
 }
 
 export default async function BlogPage() {
-  const [content, articles] = await Promise.all([
-    getPublicContent(),
-    getPublicArticles(),
-  ])
+  const content = await getPublicContent()
+  const articles = await getPublicArticles()
   const blog = content.blog
 
   return (

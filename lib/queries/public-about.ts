@@ -1,7 +1,10 @@
 import 'server-only'
 import { getPrisma } from '@/lib/db'
 import { isAboutIconKey } from '@/lib/about-icons'
-import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
+import {
+  rethrowTransientPublicQueryError,
+  withPublicQueryTimeout,
+} from '@/lib/queries/public-query-timeout'
 import {
   ABOUT_DEFAULTS,
   ABOUT_PAGE_ID,
@@ -77,7 +80,8 @@ export async function getPublicAbout(): Promise<PublicAboutContent> {
       visionDesc: asString(row.visionDesc, ABOUT_DEFAULTS.visionDesc),
       visionFeatures: asAboutItems(row.visionFeatures, ABOUT_DEFAULTS.visionFeatures),
     }
-  } catch {
+  } catch (error) {
+    rethrowTransientPublicQueryError(error)
     return ABOUT_DEFAULTS
   }
 }

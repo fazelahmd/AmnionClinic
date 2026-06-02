@@ -1,6 +1,9 @@
 import 'server-only'
 import { getPrisma } from '@/lib/db'
-import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
+import {
+  rethrowTransientPublicQueryError,
+  withPublicQueryTimeout,
+} from '@/lib/queries/public-query-timeout'
 
 export interface PublicPromo {
   id: string
@@ -52,7 +55,8 @@ export async function getPublicPromos(options: Options = {}): Promise<PublicProm
       eventDate: row.eventDate,
       displayOrder: row.displayOrder,
     }))
-  } catch {
+  } catch (error) {
+    rethrowTransientPublicQueryError(error)
     return []
   }
 }

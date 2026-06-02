@@ -81,10 +81,8 @@ function AboutFlipCard({ title, desc, image, label }: AboutFlipCardProps) {
 }
 
 export default async function TentangKlinikPage() {
-  const [about, content] = await Promise.all([
-    getPublicAbout(),
-    getPublicContent(),
-  ])
+  const about = await getPublicAbout()
+  const content = await getPublicContent()
   const tentang = content.tentang
 
   return (

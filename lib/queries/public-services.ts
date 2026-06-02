@@ -1,6 +1,9 @@
 import 'server-only'
 import { getPrisma } from '@/lib/db'
-import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
+import {
+  rethrowTransientPublicQueryError,
+  withPublicQueryTimeout,
+} from '@/lib/queries/public-query-timeout'
 
 export interface PublicServiceOverride {
   slug: string
@@ -67,7 +70,8 @@ export async function getPublicServices(): Promise<PublicServiceOverride[]> {
       }),
     )
     return rows.map(toPublic)
-  } catch {
+  } catch (error) {
+    rethrowTransientPublicQueryError(error)
     return []
   }
 }
@@ -99,7 +103,8 @@ export async function getPublicServiceBySlug(slug: string): Promise<PublicServic
     )
     if (!row || !row.isActive) return null
     return toPublic(row)
-  } catch {
+  } catch (error) {
+    rethrowTransientPublicQueryError(error)
     return null
   }
 }

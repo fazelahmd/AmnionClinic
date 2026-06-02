@@ -27,10 +27,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }))
 
-  const [doctors, articles] = await Promise.all([
-    getPublicDoctors(),
-    getPublicArticles(),
-  ])
+  const doctors = await getPublicDoctors()
+  const articles = await getPublicArticles()
 
   const doctorRoutes: MetadataRoute.Sitemap = doctors.map((doctor) => ({
     url: `${baseUrl}/dokter/${doctor.slug}`,

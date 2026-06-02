@@ -18,10 +18,8 @@ function shortLocation(address: string): string {
 }
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
-  const [settings, publicContent] = await Promise.all([
-    getPublicSettings(),
-    getPublicContent(),
-  ])
+  const settings = await getPublicSettings()
+  const publicContent = await getPublicContent()
   const chatbotEndpoint = process.env.NEXT_PUBLIC_CHATBOT_ENDPOINT
   const layoutContent = publicContent.layout
   const serviceNavLinks = [

@@ -48,10 +48,8 @@ const dbHeroBackgroundByPilar: Record<string, { src: string; alt: string }> = {
 }
 
 export default async function ServiceDetailPage({ params }: { params: { slug: string } }) {
-  const [content, dbService] = await Promise.all([
-    getPublicContent(),
-    getPublicServiceBySlug(params.slug),
-  ])
+  const content = await getPublicContent()
+  const dbService = await getPublicServiceBySlug(params.slug)
   const staticService = SERVICES[params.slug as ServiceSlug]
   if (!staticService && !dbService) notFound()
 

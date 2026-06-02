@@ -22,10 +22,8 @@ export const revalidate = 300
 
 export default async function KelasPage() {
   const waNumber = process.env.NEXT_PUBLIC_WA_NUMBER ?? '6287778108320'
-  const [content, classes] = await Promise.all([
-    getPublicContent(),
-    getPublicClasses(),
-  ])
+  const content = await getPublicContent()
+  const classes = await getPublicClasses()
   const kelas = content.kelas
   const recurringClasses = pickRecurring(classes)
 

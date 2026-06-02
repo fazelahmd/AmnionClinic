@@ -1,7 +1,10 @@
 import 'server-only'
 import { SettingKey } from '@prisma/client'
 import { getPrisma } from '@/lib/db'
-import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
+import {
+  rethrowTransientPublicQueryError,
+  withPublicQueryTimeout,
+} from '@/lib/queries/public-query-timeout'
 
 export interface PublicSettings {
   clinicName: string
@@ -59,7 +62,8 @@ export async function getPublicSettings(): Promise<PublicSettings> {
       if (field) result[field] = row.value
     }
     return result
-  } catch {
+  } catch (error) {
+    rethrowTransientPublicQueryError(error)
     return FALLBACK
   }
 }

@@ -1,6 +1,9 @@
 import 'server-only'
 import { getPrisma } from '@/lib/db'
-import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
+import {
+  rethrowTransientPublicQueryError,
+  withPublicQueryTimeout,
+} from '@/lib/queries/public-query-timeout'
 import { PUBLIC_CONTENT_KEY } from '@/lib/public-content/defaults'
 import {
   mergePublicContent,
@@ -17,7 +20,8 @@ export async function getPublicContent(): Promise<PublicSiteContent> {
       }),
     )
     return mergePublicContent(row?.value)
-  } catch {
+  } catch (error) {
+    rethrowTransientPublicQueryError(error)
     return mergePublicContent(null)
   }
 }

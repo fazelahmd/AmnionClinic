@@ -2,7 +2,10 @@ import 'server-only'
 import { ArticleCategory } from '@prisma/client'
 import { getPrisma } from '@/lib/db'
 import { ARTICLES as STATIC_ARTICLES } from '@/lib/data/articles'
-import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
+import {
+  rethrowTransientPublicQueryError,
+  withPublicQueryTimeout,
+} from '@/lib/queries/public-query-timeout'
 import type { ServiceTone } from '@/lib/data/services'
 
 export interface PublicArticle {
@@ -172,7 +175,8 @@ export async function getPublicArticles(): Promise<PublicArticle[]> {
     )
     if (rows.length === 0) return staticFallback()
     return rows.map(dbToPublic)
-  } catch {
+  } catch (error) {
+    rethrowTransientPublicQueryError(error)
     return staticFallback()
   }
 }
@@ -203,7 +207,8 @@ export async function getPublicArticleBySlug(slug: string): Promise<PublicArticl
       return staticFallback().find((a) => a.slug === slug) ?? null
     }
     return dbToPublic(row)
-  } catch {
+  } catch (error) {
+    rethrowTransientPublicQueryError(error)
     const fallback = STATIC_ARTICLES.find((a) => a.slug === slug)
     if (!fallback) return null
     return staticFallback().find((a) => a.slug === slug) ?? null

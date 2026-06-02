@@ -1,7 +1,10 @@
 import 'server-only'
 import { getPrisma } from '@/lib/db'
 import { CLASSES as STATIC_CLASSES, type ClassItem } from '@/lib/data/classes'
-import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
+import {
+  rethrowTransientPublicQueryError,
+  withPublicQueryTimeout,
+} from '@/lib/queries/public-query-timeout'
 import type { ClassCardData } from '@/components/public/ClassCard'
 
 export interface PublicClass extends Omit<ClassCardData, 'imageIcon'> {
@@ -130,7 +133,8 @@ export async function getPublicClasses(): Promise<PublicClass[]> {
     )
     if (rows.length === 0) return staticFallback()
     return rows.map(dbToPublic)
-  } catch {
+  } catch (error) {
+    rethrowTransientPublicQueryError(error)
     return staticFallback()
   }
 }

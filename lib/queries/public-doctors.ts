@@ -3,7 +3,10 @@ import type { DayOfWeek, SpecType } from '@prisma/client'
 import { getPrisma } from '@/lib/db'
 import { DOCTORS as STATIC_DOCTORS } from '@/lib/data/doctors'
 import { SPEC_CONFIG } from '@/lib/data/doctor-spec'
-import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
+import {
+  rethrowTransientPublicQueryError,
+  withPublicQueryTimeout,
+} from '@/lib/queries/public-query-timeout'
 import type { DoctorCardData } from '@/components/public/DoctorCard'
 
 export interface PublicDoctor extends DoctorCardData {
@@ -171,7 +174,8 @@ export async function getPublicDoctors(): Promise<PublicDoctor[]> {
     )
     if (rows.length === 0) return staticFallback()
     return rows.map(dbToPublic)
-  } catch {
+  } catch (error) {
+    rethrowTransientPublicQueryError(error)
     return staticFallback()
   }
 }
@@ -210,7 +214,8 @@ export async function getPublicDoctorBySlug(slug: string): Promise<PublicDoctor 
       return staticFallback().find((d) => d.slug === slug) ?? null
     }
     return dbToPublic(row)
-  } catch {
+  } catch (error) {
+    rethrowTransientPublicQueryError(error)
     return staticFallback().find((d) => d.slug === slug) ?? null
   }
 }

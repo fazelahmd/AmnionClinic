@@ -62,10 +62,8 @@ export async function generateMetadata({
 }
 
 export default async function DoctorDetailPage({ params }: { params: { slug: string } }) {
-  const [content, doctor] = await Promise.all([
-    getPublicContent(),
-    getPublicDoctorBySlug(params.slug),
-  ])
+  const content = await getPublicContent()
+  const doctor = await getPublicDoctorBySlug(params.slug)
   if (!doctor) notFound()
 
   const dokter = content.dokter

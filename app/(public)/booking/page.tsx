@@ -28,10 +28,8 @@ function firstParam(value: string | string[] | undefined) {
 export default async function BookingPage({ searchParams }: BookingPageProps) {
   const waNumber = process.env.NEXT_PUBLIC_WA_NUMBER ?? '6287778108320'
   const doctorId = firstParam(searchParams?.dokter)
-  const [content, activeServices] = await Promise.all([
-    getPublicContent(),
-    getPublicServices(),
-  ])
+  const content = await getPublicContent()
+  const activeServices = await getPublicServices()
   const booking = content.booking
   const bookingServices =
     activeServices.length > 0

@@ -37,10 +37,8 @@ function instagramHandle(url: string): string {
 }
 
 export default async function KontakPage() {
-  const [content, settings] = await Promise.all([
-    getPublicContent(),
-    getPublicSettings(),
-  ])
+  const content = await getPublicContent()
+  const settings = await getPublicSettings()
   const kontak = content.kontak
   const waHref = whatsappUrl(
     settings.whatsappNumber,

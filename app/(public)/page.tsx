@@ -26,13 +26,11 @@ const BERANDA_CLASS_IDS = ['prenatal-yoga', 'workshop-mpasi', 'kelas-laktasi'] a
 const BERANDA_CLASS_ID_SET = new Set<string>(BERANDA_CLASS_IDS)
 
 export default async function HomePage() {
-  const [content, testimonials, promos, settings, classes] = await Promise.all([
-    getPublicContent(),
-    getPublicTestimonials({ limit: 3 }),
-    getPublicPromos({ limit: 8 }),
-    getPublicSettings(),
-    getPublicClasses(),
-  ])
+  const content = await getPublicContent()
+  const settings = await getPublicSettings()
+  const testimonials = await getPublicTestimonials({ limit: 3 })
+  const promos = await getPublicPromos({ limit: 8 })
+  const classes = await getPublicClasses()
   const home = content.home
   const featuredClasses = [
     ...BERANDA_CLASS_IDS

@@ -1,6 +1,9 @@
 import 'server-only'
 import { getPrisma } from '@/lib/db'
-import { withPublicQueryTimeout } from '@/lib/queries/public-query-timeout'
+import {
+  rethrowTransientPublicQueryError,
+  withPublicQueryTimeout,
+} from '@/lib/queries/public-query-timeout'
 import { getInitials } from '@/lib/utils'
 
 export type TestimonialTone = 'rose' | 'sage' | 'champagne'
@@ -92,7 +95,8 @@ export async function getPublicTestimonials(options: Options = {}): Promise<Publ
       initials: row.avatarInitials || getInitials(row.name),
       tone: TONE_CYCLE[index % TONE_CYCLE.length],
     }))
-  } catch {
+  } catch (error) {
+    rethrowTransientPublicQueryError(error)
     return limit ? STATIC_FALLBACK.slice(0, limit) : STATIC_FALLBACK
   }
 }
