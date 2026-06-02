@@ -114,7 +114,7 @@ export function AnimatedHero({
               priority
               sizes="100vw"
               className={styles.mobileImage}
-              style={{ objectFit: 'cover', objectPosition: 'center center' }}
+              style={{ objectFit: 'cover', objectPosition: '74% center' }}
             />
           ) : null}
         </div>
