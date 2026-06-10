@@ -19,12 +19,39 @@
   display: flex;
   flex-direction: column;
   box-shadow: 0 2px 16px rgba(45, 74, 62, 0.06);
-  transition: transform 0.65s var(--ease-out), box-shadow 0.65s var(--ease-out);
+  transition:
+    transform var(--dur-slow) var(--ease-spring),
+    box-shadow var(--dur-slow) var(--ease-spring);
 }
 
 .card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 40px rgba(45, 74, 62, 0.12);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 20px 48px rgba(45, 74, 62, 0.14),
+    0 8px 20px rgba(45, 74, 62, 0.08);
+}
+
+/* Shine effect on hover */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 45%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.2) 55%,
+    transparent 100%
+  );
+  transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  transition: transform 0.8s var(--ease-smooth);
+  pointer-events: none;
+}
+
+.card:hover::before {
+  transform: translateX(100%) translateY(100%) rotate(45deg);
 }
 
 /* ── Image area ── */
@@ -45,11 +72,11 @@
 
 .imgPhoto {
   object-fit: cover;
-  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 1.2s var(--ease-spring);
 }
 
 .card:hover .imgPhoto {
-  transform: scale(1.08);
+  transform: scale(1.1);
 }
 
 /* Color overlay on hover */
@@ -59,7 +86,7 @@
   z-index: 2;
   background: rgba(45, 74, 62, 0.45);
   opacity: 0;
-  transition: opacity 0.72s ease;
+  transition: opacity 0.8s var(--ease-smooth);
   pointer-events: none;
 }
 
@@ -113,13 +140,15 @@
   font-weight: 700;
   text-align: center;
   border-radius: var(--r-xs);
-  transform: scale(0);
+  transform: scale(0) rotate(-12deg);
   opacity: 0;
-  transition: transform 0.66s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.56s ease;
+  transition:
+    transform 0.7s var(--ease-spring),
+    opacity 0.6s var(--ease-smooth);
 }
 
 .card:hover .imgDate {
-  transform: scale(1);
+  transform: scale(1) rotate(0deg);
   opacity: 1;
 }
 
@@ -148,13 +177,15 @@
 
 /* Description slides up on hover */
 .descSlide {
-  transform: translateY(8px);
+  transform: translateY(12px) scale(0.98);
   opacity: 0.85;
-  transition: transform 0.65s var(--ease-out), opacity 0.65s var(--ease-out);
+  transition:
+    transform 0.7s var(--ease-spring),
+    opacity 0.7s var(--ease-smooth);
 }
 
 .card:hover .descSlide {
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
   opacity: 1;
 }
 

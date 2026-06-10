@@ -159,9 +159,22 @@
     rgba(255, 255, 255, 0.08);
   box-shadow:
     0 20px 48px rgba(16, 33, 27, 0.08),
+    0 8px 24px rgba(16, 33, 27, 0.04),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(6px) saturate(1.03);
   -webkit-backdrop-filter: blur(6px) saturate(1.03);
+  animation: formSlideIn 0.6s var(--ease-spring);
+}
+
+@keyframes formSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .img {
@@ -252,6 +265,14 @@
   letter-spacing: 0.08em;
   line-height: 1.3;
   text-transform: uppercase;
+  transition:
+    color 0.3s var(--ease-smooth),
+    transform 0.3s var(--ease-spring);
+}
+
+.field:focus-within .label {
+  color: var(--rose);
+  transform: translateX(2px);
 }
 
 .labelHint {
@@ -268,32 +289,43 @@
   width: 100%;
   padding: 11px 16px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 8px;
   outline: none;
   appearance: none;
   background-color: rgba(255, 255, 255, 0.94);
   color: var(--rose-d);
-  box-shadow: 0 12px 26px -24px rgba(45, 74, 62, 0.42);
+  box-shadow:
+    0 12px 26px -24px rgba(45, 74, 62, 0.42),
+    0 2px 8px -4px rgba(45, 74, 62, 0.1);
   font-family: var(--f-body);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.35;
   transition:
-    background-color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+    background-color 0.3s var(--ease-smooth),
+    box-shadow 0.4s var(--ease-spring),
+    transform 0.3s var(--ease-spring);
 }
 
 .input::placeholder,
 .textarea::placeholder {
   color: rgba(160, 107, 100, 0.7);
+  transition: color 0.3s var(--ease-smooth);
+}
+
+.input:hover::placeholder,
+.textarea:hover::placeholder {
+  color: rgba(160, 107, 100, 0.85);
 }
 
 .input:hover,
 .textarea:hover,
 .select:hover {
   background-color: var(--surface);
-  box-shadow: 0 16px 30px -24px rgba(45, 74, 62, 0.5);
+  box-shadow:
+    0 16px 32px -24px rgba(45, 74, 62, 0.5),
+    0 4px 12px -4px rgba(45, 74, 62, 0.15);
+  transform: translateY(-1px);
 }
 
 .input:focus,
@@ -301,8 +333,16 @@
 .select:focus {
   background-color: var(--surface);
   box-shadow:
-    0 0 0 3px rgba(196, 145, 138, 0.3),
-    0 16px 32px -24px rgba(45, 74, 62, 0.52);
+    0 0 0 3px rgba(196, 145, 138, 0.35),
+    0 16px 36px -24px rgba(45, 74, 62, 0.55),
+    0 4px 16px -4px rgba(196, 145, 138, 0.2);
+  transform: translateY(-2px) scale(1.005);
+}
+
+.input:active,
+.textarea:active,
+.select:active {
+  transform: translateY(0) scale(1);
 }
 
 .textarea {
@@ -321,14 +361,33 @@
 
 .error {
   box-shadow:
-    0 0 0 3px rgba(196, 145, 138, 0.34),
+    0 0 0 3px rgba(196, 145, 138, 0.4),
     0 16px 32px -24px rgba(45, 74, 62, 0.52) !important;
+  animation: shakeError 0.4s var(--ease-spring);
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
 }
 
 .fieldError {
   color: var(--danger-d);
   font-size: 12px;
   font-weight: 700;
+  animation: slideInError 0.3s var(--ease-spring);
+}
+
+@keyframes slideInError {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .actions {
@@ -370,8 +429,25 @@
   border-radius: 50%;
   background: rgba(237, 244, 238, 0.86);
   color: var(--success-d);
-  box-shadow: 0 16px 30px -22px rgba(45, 74, 62, 0.42);
+  box-shadow:
+    0 16px 30px -22px rgba(45, 74, 62, 0.42),
+    0 4px 12px -8px rgba(107, 143, 113, 0.3);
   font-size: 34px;
+  animation: successPop 0.6s var(--ease-spring);
+}
+
+@keyframes successPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-12deg);
+  }
+  60% {
+    transform: scale(1.1) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
 }
 
 .successTitle {
@@ -381,6 +457,18 @@
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.1;
+  animation: slideInTitle 0.5s var(--ease-spring) 0.2s both;
+}
+
+@keyframes slideInTitle {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .successBody {
@@ -388,6 +476,7 @@
   color: var(--ink2);
   font-size: 15px;
   line-height: 1.7;
+  animation: slideInTitle 0.5s var(--ease-spring) 0.35s both;
 }
 
 @media (max-width: 1024px) {

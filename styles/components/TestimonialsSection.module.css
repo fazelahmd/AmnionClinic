@@ -86,9 +86,9 @@
   border-left: 1px solid rgba(250, 246, 241, 0.18);
   color: rgba(250, 246, 241, 0.58);
   transition:
-    color var(--dur-base) var(--ease-out),
-    border-color var(--dur-base) var(--ease-out),
-    transform var(--dur-base) var(--ease-out);
+    color 0.3s var(--ease-smooth),
+    border-color 0.3s var(--ease-smooth),
+    transform 0.4s var(--ease-spring);
 }
 
 .menuLink::before {
@@ -101,7 +101,11 @@
   border-radius: var(--r-pill);
   background: var(--rose-l);
   opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-out);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition:
+    opacity 0.3s var(--ease-smooth),
+    transform 0.4s var(--ease-spring);
 }
 
 .menuLink:hover,
@@ -109,13 +113,14 @@
 .menuLinkActive {
   color: var(--ivory);
   border-left-color: rgba(250, 246, 241, 0.32);
-  transform: translateX(4px);
+  transform: translateX(6px);
 }
 
 .menuLink:hover::before,
 .menuLink:focus-visible::before,
 .menuLinkActive::before {
   opacity: 1;
+  transform: scaleY(1);
 }
 
 .menuNumber {
@@ -162,11 +167,11 @@
   z-index: 1;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(54px) scale(0.98);
+  transform: translateY(54px) scale(0.96);
   transform-origin: center center;
   transition:
-    opacity 680ms var(--ease-out),
-    transform 820ms var(--ease-out);
+    opacity 0.6s var(--ease-smooth),
+    transform 0.8s var(--ease-spring);
 }
 
 .testimonialCardActive {
@@ -178,12 +183,12 @@
 
 .testimonialCardPrevious {
   z-index: 1;
-  transform: translateY(-32px) scale(0.96);
+  transform: translateY(-32px) scale(0.94);
 }
 
 .testimonialCardNext {
   z-index: 2;
-  transform: translateY(48px) scale(0.985);
+  transform: translateY(48px) scale(0.97);
 }
 
 .stickyCard {
@@ -196,8 +201,10 @@
   border-radius: var(--card-radius);
   box-shadow:
     0 26px 70px rgba(14, 31, 25, 0.38),
+    0 8px 24px rgba(14, 31, 25, 0.2),
     0 1px 0 rgba(250, 246, 241, 0.06) inset;
   transform-origin: top center;
+  transition: box-shadow 0.5s var(--ease-smooth);
 }
 
 .cardRose {
@@ -235,6 +242,14 @@
   font-weight: 700;
   line-height: 0.9;
   color: rgba(250, 246, 241, 0.16);
+  transition:
+    color 0.4s var(--ease-smooth),
+    transform 0.4s var(--ease-spring);
+}
+
+.testimonialCardActive .stickyCard:hover .cardNumber {
+  color: rgba(250, 246, 241, 0.22);
+  transform: scale(1.05);
 }
 
 .asideMeta {
@@ -274,6 +289,14 @@
   height: 30px;
   color: var(--rose-l);
   opacity: 0.62;
+  transition:
+    opacity 0.3s var(--ease-smooth),
+    transform 0.3s var(--ease-spring);
+}
+
+.testimonialCardActive .stickyCard:hover .quoteIcon {
+  opacity: 0.8;
+  transform: scale(1.1) rotate(-3deg);
 }
 
 .stars {
@@ -281,6 +304,35 @@
   gap: 3px;
   color: var(--champagne-l);
   font-size: 16px;
+}
+
+.stars svg {
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.testimonialCardActive .stickyCard:hover .stars svg:nth-child(1) {
+  transform: scale(1.15) rotate(-8deg);
+  transition-delay: 0s;
+}
+
+.testimonialCardActive .stickyCard:hover .stars svg:nth-child(2) {
+  transform: scale(1.15) rotate(-4deg);
+  transition-delay: 0.05s;
+}
+
+.testimonialCardActive .stickyCard:hover .stars svg:nth-child(3) {
+  transform: scale(1.15) rotate(0deg);
+  transition-delay: 0.1s;
+}
+
+.testimonialCardActive .stickyCard:hover .stars svg:nth-child(4) {
+  transform: scale(1.15) rotate(4deg);
+  transition-delay: 0.15s;
+}
+
+.testimonialCardActive .stickyCard:hover .stars svg:nth-child(5) {
+  transform: scale(1.15) rotate(8deg);
+  transition-delay: 0.2s;
 }
 
 .text {
@@ -349,6 +401,14 @@
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.02em;
+  transition:
+    transform 0.3s var(--ease-spring),
+    border-color 0.3s var(--ease-smooth);
+}
+
+.testimonialCardActive .stickyCard:hover .av {
+  transform: scale(1.08);
+  border-color: rgba(250, 246, 241, 0.32);
 }
 
 .avImg {
@@ -387,14 +447,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .testimonialCardActive .stickyCard {
-    transition: box-shadow var(--dur-slow) var(--ease-out);
-  }
-
   .testimonialCardActive .stickyCard:hover {
     box-shadow:
-      0 32px 84px rgba(14, 31, 25, 0.42),
-      0 1px 0 rgba(250, 246, 241, 0.07) inset;
+      0 32px 84px rgba(14, 31, 25, 0.45),
+      0 12px 32px rgba(14, 31, 25, 0.25),
+      0 1px 0 rgba(250, 246, 241, 0.08) inset;
+    transform: translateY(-2px);
   }
 }
 

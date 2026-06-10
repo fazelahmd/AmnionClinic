@@ -26,7 +26,7 @@
   overflow: hidden;
   isolation: isolate;
   border: 1px solid var(--btn-border);
-  border-radius: var(--r-md);
+  border-radius: 12px;
   background: var(--btn-bg);
   color: var(--btn-color);
   box-shadow: 0 12px 24px -18px rgba(45, 74, 62, 0.48);
@@ -41,8 +41,29 @@
   white-space: nowrap;
   transition:
     border-color var(--btn-motion-fast) var(--btn-ease),
-    box-shadow var(--btn-motion) var(--btn-ease),
-    color var(--btn-motion-fast) var(--btn-ease);
+    box-shadow var(--btn-motion) var(--ease-spring),
+    color var(--btn-motion-fast) var(--btn-ease),
+    transform var(--dur-base) var(--ease-spring);
+}
+
+/* Ripple effect on click */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.6s var(--ease-smooth), opacity 0.4s var(--ease-smooth);
+}
+
+.btn:active::before {
+  transform: scale(2.5);
+  opacity: 1;
+  transition: 0s;
 }
 
 .insideBlock {
@@ -54,7 +75,7 @@
   pointer-events: none;
   transform: scale3d(0, 1, 1);
   transform-origin: left center;
-  transition: transform var(--btn-motion) var(--btn-ease);
+  transition: transform var(--btn-motion) var(--ease-spring);
 }
 
 .textWrapper {
@@ -69,7 +90,7 @@
   padding-left: var(--btn-line-space);
   color: currentColor;
   transform: translate3d(0, 0, 0);
-  transition: transform var(--btn-motion) var(--btn-ease);
+  transition: transform var(--btn-motion) var(--ease-spring);
 }
 
 .buttonLine {
@@ -85,8 +106,8 @@
   transform: translate3d(0, -50%, 0) scaleX(0);
   transform-origin: left center;
   transition:
-    opacity var(--btn-motion-fast) var(--btn-ease),
-    transform var(--btn-motion) var(--btn-ease);
+    opacity var(--btn-motion-fast) var(--ease-smooth),
+    transform var(--btn-motion) var(--ease-spring);
 }
 
 .buttonLine::after {
@@ -117,7 +138,10 @@
 .btn:hover {
   border-color: var(--btn-hover-border);
   color: var(--btn-hover-color);
-  box-shadow: 0 16px 30px -20px rgba(45, 74, 62, 0.54);
+  box-shadow:
+    0 16px 32px -20px rgba(45, 74, 62, 0.6),
+    0 8px 16px -8px rgba(196, 145, 138, 0.3);
+  transform: translateY(-2px) scale(1.02);
 }
 
 .btn:hover .insideBlock {
@@ -131,6 +155,12 @@
 .btn:hover .buttonLine {
   opacity: 1;
   transform: translate3d(0, -50%, 0) scaleX(1);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: var(--dur-instant);
+  box-shadow: 0 8px 16px -16px rgba(45, 74, 62, 0.5);
 }
 
 .btn:active .textWrapper {
@@ -154,6 +184,12 @@
   --btn-hover-color: var(--ink);
 }
 
+.primary:hover {
+  box-shadow:
+    0 16px 32px -20px rgba(196, 145, 138, 0.6),
+    0 8px 16px -8px rgba(196, 145, 138, 0.35);
+}
+
 .secondary,
 .success,
 .whatsapp {
@@ -165,6 +201,14 @@
   --btn-hover-color: var(--surface);
 }
 
+.secondary:hover,
+.success:hover,
+.whatsapp:hover {
+  box-shadow:
+    0 16px 32px -20px rgba(107, 143, 113, 0.6),
+    0 8px 16px -8px rgba(107, 143, 113, 0.3);
+}
+
 .champagne {
   --btn-bg: var(--champagne);
   --btn-border: var(--champagne);
@@ -174,6 +218,12 @@
   --btn-hover-color: var(--surface);
 }
 
+.champagne:hover {
+  box-shadow:
+    0 16px 32px -20px rgba(200, 169, 110, 0.6),
+    0 8px 16px -8px rgba(200, 169, 110, 0.35);
+}
+
 .surface {
   --btn-bg: var(--surface);
   --btn-border: var(--line2);
@@ -181,6 +231,12 @@
   --btn-fill: var(--ink);
   --btn-hover-border: var(--ink);
   --btn-hover-color: var(--surface);
+}
+
+.surface:hover {
+  box-shadow:
+    0 16px 32px -20px rgba(45, 74, 62, 0.5),
+    0 8px 16px -8px rgba(45, 74, 62, 0.2);
 }
 
 .ivory {
@@ -193,6 +249,12 @@
   box-shadow: none;
 }
 
+.ivory:hover {
+  box-shadow:
+    0 16px 32px -20px rgba(250, 246, 241, 0.4),
+    0 8px 16px -8px rgba(250, 246, 241, 0.2);
+}
+
 .ivorySolid {
   --btn-bg: var(--ivory);
   --btn-border: var(--ivory);
@@ -200,6 +262,12 @@
   --btn-fill: var(--ink);
   --btn-hover-border: var(--ink);
   --btn-hover-color: var(--ivory);
+}
+
+.ivorySolid:hover {
+  box-shadow:
+    0 16px 32px -20px rgba(250, 246, 241, 0.5),
+    0 8px 16px -8px rgba(250, 246, 241, 0.25);
 }
 
 .danger {
@@ -211,6 +279,12 @@
   --btn-hover-color: var(--danger-d);
 }
 
+.danger:hover {
+  box-shadow:
+    0 16px 32px -20px rgba(196, 145, 138, 0.6),
+    0 8px 16px -8px rgba(139, 94, 88, 0.3);
+}
+
 .ghost {
   --btn-bg: transparent;
   --btn-border: transparent;
@@ -219,6 +293,10 @@
   --btn-hover-border: transparent;
   --btn-hover-color: var(--rose-d);
   box-shadow: none;
+}
+
+.ghost:hover {
+  box-shadow: 0 8px 16px -12px rgba(196, 145, 138, 0.25);
 }
 
 /* Sizes */

@@ -23,12 +23,16 @@
   border: 0;
   border-radius: var(--card-radius);
   box-shadow: none;
-  transition: transform var(--dur-base) var(--ease-out);
+  transition:
+    transform var(--dur-slow) var(--ease-spring),
+    box-shadow var(--dur-slow) var(--ease-spring);
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  box-shadow: none;
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 20px 40px rgba(45, 74, 62, 0.15),
+    0 8px 16px rgba(45, 74, 62, 0.1);
 }
 
 /* Spec background classes (kept transparent on card level) */
@@ -47,6 +51,29 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--card-radius);
+}
+
+/* Shine effect on hover */
+.imageWrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 45%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0.15) 55%,
+    transparent 100%
+  );
+  transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  transition: transform 0.8s var(--ease-smooth);
+  pointer-events: none;
+}
+
+.card:hover .imageWrap::before {
+  transform: translateX(100%) translateY(100%) rotate(45deg);
 }
 
 /* ── Photo ── */
@@ -87,11 +114,11 @@
 .portrait {
   object-fit: contain;
   object-position: bottom center;
-  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 1.2s var(--ease-spring);
 }
 
 .card:hover .portrait {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 .stripes {
@@ -117,7 +144,7 @@
   position: absolute;
   inset: 0;
   border-radius: var(--card-radius);
-  transition: transform 0.86s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 1s var(--ease-spring);
   will-change: transform;
   z-index: 2;
 }
@@ -172,16 +199,16 @@
   
   /* Hidden by default — slides + fades in */
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(24px) scale(0.96);
   transition:
-    opacity 0.68s cubic-bezier(0.4, 0, 0.2, 1) 0.14s,
-    transform 0.68s cubic-bezier(0.4, 0, 0.2, 1) 0.14s;
+    opacity 0.7s var(--ease-smooth) 0.15s,
+    transform 0.8s var(--ease-spring) 0.15s;
   pointer-events: none;
 }
 
 .card:hover .hoverInfo {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
   pointer-events: auto;
 }
 

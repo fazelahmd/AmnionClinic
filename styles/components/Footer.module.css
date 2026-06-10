@@ -25,6 +25,14 @@
   height: 60px;
   width: auto;
   filter: brightness(0) invert(1);
+  transition:
+    transform 0.3s var(--ease-spring),
+    filter 0.3s var(--ease-smooth);
+}
+
+.logoImg:hover {
+  transform: scale(1.05);
+  filter: brightness(0) invert(1) drop-shadow(0 4px 8px rgba(250, 246, 241, 0.2));
 }
 
 .brandDesc {
@@ -52,14 +60,22 @@
   justify-content: center;
   font-size: 17px;
   transition:
-    background var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+    background 0.3s var(--ease-smooth),
+    transform 0.3s var(--ease-spring),
+    box-shadow 0.3s var(--ease-smooth);
 }
 
 .social a:hover {
   background: var(--rose);
   color: var(--ivory);
-  transform: translateY(-2px);
+  transform: translateY(-4px) scale(1.1);
+  box-shadow:
+    0 8px 16px rgba(196, 145, 138, 0.3),
+    0 4px 8px rgba(196, 145, 138, 0.2);
+}
+
+.social a:active {
+  transform: translateY(-2px) scale(1.05);
 }
 
 .col h5 {
@@ -81,11 +97,15 @@
 .col a {
   font-size: 14px;
   color: rgba(250, 246, 241, 0.68);
-  transition: color var(--dur-fast) var(--ease-out);
+  transition:
+    color 0.3s var(--ease-smooth),
+    transform 0.3s var(--ease-spring);
+  display: inline-block;
 }
 
 .col a:hover {
   color: var(--rose);
+  transform: translateX(4px);
 }
 
 .contactList {
@@ -105,6 +125,7 @@
 
 .contactRow a {
   color: rgba(250, 246, 241, 0.68);
+  transition: color 0.3s var(--ease-smooth);
 }
 
 .contactRow a:hover {
@@ -116,6 +137,11 @@
   font-size: 20px;
   flex-shrink: 0;
   margin-top: 2px;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.contactRow:hover svg {
+  transform: scale(1.15) rotate(-5deg);
 }
 
 .bottom {
@@ -134,11 +160,15 @@
 
 .bottomLinks a {
   color: rgba(250, 246, 241, 0.45);
-  transition: color var(--dur-fast);
+  transition:
+    color 0.3s var(--ease-smooth),
+    transform 0.3s var(--ease-spring);
+  display: inline-block;
 }
 
 .bottomLinks a:hover {
   color: var(--rose);
+  transform: translateY(-2px);
 }
 
 @media (max-width: 1024px) {
